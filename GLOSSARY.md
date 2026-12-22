@@ -1,0 +1,74 @@
+# clearhabits
+
+A plain habit app: people set up habits, check them off day by day and see how it is going. Terms marked "planned" are agreed but not part of version 1.0.
+
+## Language
+
+### Habits and goals
+
+**Habit**:
+Something a person wants to do, or stop doing, regularly.
+_Avoid_: Task, routine, activity
+
+**Kind**:
+How a **Habit** is recorded: check-off, or (planned) amount or **Abstinence**.
+_Avoid_: Type, category
+
+**Goal**:
+How often a **Habit** should be done from a given day on: daily, on certain weekdays, or a number of days per week. A **Habit** has one **Goal** at a time but may have had others before.
+_Avoid_: Target, schedule, frequency
+
+**Weekly goal**:
+A **Goal** that asks for a number of days per week without saying which days.
+
+**Due day**:
+A day on which the **Goal** asks for the **Habit**. A **Weekly goal** has no fixed due days.
+_Avoid_: Scheduled day, active day
+
+### Recording
+
+**Entry**:
+What was recorded for one **Habit** on one calendar day.
+_Avoid_: Log, completion, record
+
+**Extra**:
+An **Entry** on a day that is not a **Due day**. It is part of the history but not of the **Streak**.
+
+**Fulfilled**:
+A day or week in which the **Goal** was fully met. A partial amount is not fulfilled.
+_Avoid_: Done, successful
+
+### Streaks
+
+**Streak**:
+The number of **Fulfilled** periods in a row. Periods are **Due days**, or weeks for a **Weekly goal**.
+_Avoid_: Chain, run
+
+**Longest streak**:
+The highest **Streak** a **Habit** has ever reached, kept visible after the **Streak** ends.
+_Avoid_: Record, best
+
+**Neutral**:
+A period that neither adds to a **Streak** nor ends it, such as the unfulfilled first week of a **Weekly goal**.
+_Avoid_: Skipped
+
+**Pause day** (planned):
+A day marked as holiday or illness. An unfulfilled period containing one is **Neutral**.
+_Avoid_: Rest day, freeze, skip
+
+**Abstinence** (planned):
+The **Kind** of a **Habit** a person wants to stop. Every day without a **Relapse** is **Fulfilled**.
+_Avoid_: Bad habit, negative habit
+
+**Relapse** (planned):
+An **Entry** on an **Abstinence** habit. It ends the **Streak**.
+_Avoid_: Failure, slip
+
+### Reminding
+
+**Reminder**:
+A notification for one **Habit** at its own time of day.
+
+**Evening notice**:
+One notification in the evening saying how many **Habits** are still open that day.
+_Avoid_: Summary, daily reminder
