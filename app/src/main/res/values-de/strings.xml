@@ -33,6 +33,29 @@
         <item quantity="other">%d Wochen in Folge</item>
     </plurals>
 
+    <!-- Add and edit -->
+    <string name="new_habit">Neue Gewohnheit</string>
+    <string name="edit_habit">Gewohnheit bearbeiten</string>
+    <string name="save">Speichern</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="name">Name</string>
+    <string name="goal">Ziel</string>
+    <string name="choice_weekdays">Wochentage</string>
+    <string name="choice_weekly">Pro Woche</string>
+    <string name="fewer_times">Weniger</string>
+    <string name="more_times">Mehr</string>
+    <string name="goal_from_today">Gilt ab heute. Frühere Tage bleiben, wie sie sind.</string>
+    <string name="new_streak">Es beginnt eine neue Serie.</string>
+    <string name="reminder">Erinnerung</string>
+    <string name="reminder_time">Uhrzeit der Erinnerung</string>
+    <string name="time">Uhrzeit</string>
+    <string name="color">Farbe</string>
+    <string name="symbol">Symbol</string>
+    <string name="discard_question">Änderungen verwerfen?</string>
+    <string name="discard">Verwerfen</string>
+    <string name="keep_editing">Weiter bearbeiten</string>
+
     <!-- Notifications -->
     <string name="reminders_channel">Erinnerungen</string>
     <string name="evening_channel">Abend-Hinweis</string>

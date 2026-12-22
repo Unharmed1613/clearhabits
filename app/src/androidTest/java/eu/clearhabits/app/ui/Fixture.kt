@@ -15,6 +15,7 @@ import eu.clearhabits.app.data.HabitRepository
 import eu.clearhabits.app.data.HabitsDb
 import eu.clearhabits.app.data.Settings
 import java.io.File
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -27,7 +28,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 
 /** Storage of its own for one test, with a clock that stands still at noon on 22 December 2026. */
-class Fixture {
+class Fixture : AutoCloseable {
     val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
     var now: ZonedDateTime = at("2026-12-22T12:00")
     val today: LocalDate = LocalDate.of(2026, 12, 22)
@@ -38,7 +39,7 @@ class Fixture {
     val settings = Settings(PreferenceDataStoreFactory.create(scope = scope) { file }) { now }
     val repository = HabitRepository(db, { now }, onChanged = {})
 
-    fun close() {
+    override fun close() {
         db.close()
         scope.cancel()
         file.delete()
@@ -50,13 +51,16 @@ class Fixture {
     suspend fun add(name: String, goal: Goal = Goal.Daily, reminder: LocalTime? = null, daysAgo: Long = 10): Long {
         val present = now
         now = present.minusDays(daysAgo)
-        val habit = Habit(
-            name = name, colorKey = "teal", symbolKey = "run", reminderTime = reminder, createdAt = now.toInstant(),
-        )
+        val habit = habit(name).copy(reminderTime = reminder, createdAt = now.toInstant())
         return repository.add(habit, goal).also { now = present }
     }
 
     fun text(id: Int, vararg args: Any): String = context.getString(id, *args)
+
+    companion object {
+        fun habit(name: String) =
+            Habit(name = name, colorKey = "teal", symbolKey = "run", createdAt = Instant.ofEpochMilli(1))
+    }
 }
 
 /** The circle that checks a habit off. */
