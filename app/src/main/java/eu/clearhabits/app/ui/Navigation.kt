@@ -15,6 +15,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import eu.clearhabits.app.App
 import eu.clearhabits.app.reminders.NotificationAccess
+import eu.clearhabits.app.ui.detail.DetailScreen
+import eu.clearhabits.app.ui.detail.DetailViewModel
 import eu.clearhabits.app.ui.edit.EditScreen
 import eu.clearhabits.app.ui.edit.EditViewModel
 import eu.clearhabits.app.ui.today.TodayScreen
@@ -22,6 +24,7 @@ import eu.clearhabits.app.ui.today.TodayViewModel
 
 private const val TODAY = "today"
 private const val EDIT = "edit"
+private const val DETAIL = "detail"
 private const val ID = "id"
 
 /** The app's screens and the ways between them. [openToday] is what a tapped notification asks for. */
@@ -46,8 +49,18 @@ fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
             TodayScreen(
                 model,
                 onAdd = { nav.open(entry, "$EDIT/0") },
-                onOpen = { nav.open(entry, "$EDIT/$it") },
+                onOpen = { nav.open(entry, "$DETAIL/$it") },
                 onSettings = {},
+            )
+        }
+        composable("$DETAIL/{$ID}", listOf(navArgument(ID) { type = NavType.LongType })) { entry ->
+            val model = viewModel {
+                DetailViewModel(app.repository, app::now, { deviceWeekStart(app) }, entry.habitId)
+            }
+            DetailScreen(
+                model,
+                onBack = { nav.close(entry) },
+                onEdit = { nav.open(entry, "$EDIT/${entry.habitId}") },
             )
         }
         composable("$EDIT/{$ID}", listOf(navArgument(ID) { type = NavType.LongType })) { entry ->

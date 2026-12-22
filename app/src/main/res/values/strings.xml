@@ -57,6 +57,26 @@
     <string name="discard">Discard</string>
     <string name="keep_editing">Keep editing</string>
 
+    <!-- Details -->
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="more_options">More options</string>
+    <string name="current_streak">Current streak</string>
+    <string name="longest_streak">Longest streak</string>
+    <!-- 6 weeks, earlier 40 days: before the goal changed, the streak was counted in days -->
+    <string name="earlier">%1$s, earlier %2$s</string>
+    <string name="off">Off</string>
+    <string name="delete_question">Delete “%1$s”?</string>
+    <string name="delete_explanation">All checks and streaks of this habit will be lost.</string>
+    <plurals name="days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
+
     <!-- Notifications -->
     <string name="reminders_channel">Reminders</string>
     <string name="evening_channel">Evening notice</string>

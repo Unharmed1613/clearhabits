@@ -7,6 +7,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.clearhabits.app.core.Goal
 import eu.clearhabits.app.core.StreakUnit
+import eu.clearhabits.app.core.Streaks
 import java.time.DayOfWeek.FRIDAY
 import java.time.DayOfWeek.MONDAY
 import java.time.DayOfWeek.SUNDAY
@@ -59,5 +60,14 @@ class WordingTest {
         assertEquals("1 day in a row", streakText(english, 1, StreakUnit.DAYS))
         assertEquals("12 days in a row", streakText(english, 12, StreakUnit.DAYS))
         assertEquals("4 weeks in a row", streakText(english, 4, StreakUnit.WEEKS))
+    }
+
+    @Test
+    fun theLongestStreakKeepsDaysAndWeeksApart() {
+        assertEquals("12 Tage", longestText(german, Streaks(3, StreakUnit.DAYS, 12, 0)))
+        assertEquals("1 Tag, früher 6 Wochen", longestText(german, Streaks(1, StreakUnit.DAYS, 1, 6)))
+        assertEquals("6 Wochen, früher 40 Tage", longestText(german, Streaks(2, StreakUnit.WEEKS, 40, 6)))
+        assertEquals("0 Wochen, früher 40 Tage", longestText(german, Streaks(0, StreakUnit.WEEKS, 40, 0)))
+        assertEquals("6 weeks, earlier 40 days", longestText(english, Streaks(2, StreakUnit.WEEKS, 40, 6)))
     }
 }

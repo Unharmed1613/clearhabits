@@ -4,6 +4,7 @@ import android.content.res.Resources
 import eu.clearhabits.app.R
 import eu.clearhabits.app.core.Goal
 import eu.clearhabits.app.core.StreakUnit
+import eu.clearhabits.app.core.Streaks
 import java.time.DayOfWeek
 import java.time.format.TextStyle
 import java.util.Locale
@@ -28,3 +29,23 @@ fun streakText(res: Resources, count: Int, unit: StreakUnit): String = res.getQu
     count,
     count,
 )
+
+/** A number of days or weeks, without saying that they were in a row. */
+fun streakLength(res: Resources, count: Int, unit: StreakUnit): String = res.getQuantityString(
+    when (unit) {
+        StreakUnit.DAYS -> R.plurals.days
+        StreakUnit.WEEKS -> R.plurals.weeks
+    },
+    count,
+    count,
+)
+
+/** The longest streak in the present unit, and the one from before the unit changed. */
+fun longestText(res: Resources, streaks: Streaks): String {
+    val days = streakLength(res, streaks.longestDays, StreakUnit.DAYS)
+    val weeks = streakLength(res, streaks.longestWeeks, StreakUnit.WEEKS)
+    return when (streaks.unit) {
+        StreakUnit.DAYS -> if (streaks.longestWeeks == 0) days else res.getString(R.string.earlier, days, weeks)
+        StreakUnit.WEEKS -> if (streaks.longestDays == 0) weeks else res.getString(R.string.earlier, weeks, days)
+    }
+}

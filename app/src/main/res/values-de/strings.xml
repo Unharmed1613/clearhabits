@@ -56,6 +56,25 @@
     <string name="discard">Verwerfen</string>
     <string name="keep_editing">Weiter bearbeiten</string>
 
+    <!-- Details -->
+    <string name="edit">Bearbeiten</string>
+    <string name="delete">Löschen</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="current_streak">Aktuelle Serie</string>
+    <string name="longest_streak">Längste Serie</string>
+    <string name="earlier">%1$s, früher %2$s</string>
+    <string name="off">Aus</string>
+    <string name="delete_question">„%1$s“ löschen?</string>
+    <string name="delete_explanation">Alle Haken und Serien dieser Gewohnheit gehen verloren.</string>
+    <plurals name="days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d Woche</item>
+        <item quantity="other">%d Wochen</item>
+    </plurals>
+
     <!-- Notifications -->
     <string name="reminders_channel">Erinnerungen</string>
     <string name="evening_channel">Abend-Hinweis</string>
