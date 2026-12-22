@@ -2,6 +2,16 @@
 <resources>
     <string name="app_name" translatable="false">clearhabits</string>
 
+    <!-- Notifications -->
+    <string name="reminders_channel">Reminders</string>
+    <string name="evening_channel">Evening notice</string>
+    <string name="open_today">Still open today</string>
+    <string name="week_progress">%1$d of %2$d this week</string>
+    <plurals name="evening_open">
+        <item quantity="one">%d habit still open</item>
+        <item quantity="other">%d habits still open</item>
+    </plurals>
+
     <!-- Symbols -->
     <string name="symbol_check">Check mark</string>
     <string name="symbol_water">Water</string>

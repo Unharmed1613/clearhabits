@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- Notifications -->
+    <string name="reminders_channel">Erinnerungen</string>
+    <string name="evening_channel">Abend-Hinweis</string>
+    <string name="open_today">Heute noch offen</string>
+    <string name="week_progress">%1$d von %2$d diese Woche</string>
+    <plurals name="evening_open">
+        <item quantity="one">Noch %d Gewohnheit offen</item>
+        <item quantity="other">Noch %d Gewohnheiten offen</item>
+    </plurals>
+
     <!-- Symbols -->
     <string name="symbol_check">Haken</string>
     <string name="symbol_water">Wasser</string>

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import eu.clearhabits.app.ui.theme.ClearHabitsTheme
 import eu.clearhabits.app.ui.theme.clearColors
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,5 +19,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             ClearHabitsTheme { Box(Modifier.fillMaxSize().background(clearColors.page)) }
         }
+    }
+
+    // The process may live on for days, so its start alone is not every start of the app.
+    override fun onStart() {
+        super.onStart()
+        val app = application as App
+        app.scope.launch { app.reminders.refresh() }
     }
 }
