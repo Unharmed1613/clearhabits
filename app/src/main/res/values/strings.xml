@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">clearhabits</string>
+
+    <!-- Symbols -->
+    <string name="symbol_check">Check mark</string>
+    <string name="symbol_water">Water</string>
+    <string name="symbol_run">Running</string>
+    <string name="symbol_walk">Walking</string>
+    <string name="symbol_bike">Cycling</string>
+    <string name="symbol_strength">Strength</string>
+    <string name="symbol_stretch">Stretching</string>
+    <string name="symbol_meditate">Meditation</string>
+    <string name="symbol_sleep">Sleep</string>
+    <string name="symbol_wake">Getting up</string>
+    <string name="symbol_read">Reading</string>
+    <string name="symbol_write">Writing</string>
+    <string name="symbol_learn">Learning</string>
+    <string name="symbol_music">Music</string>
+    <string name="symbol_food">Food</string>
+    <string name="symbol_medicine">Medicine</string>
+    <string name="symbol_teeth">Teeth</string>
+    <string name="symbol_clean">Cleaning</string>
+    <string name="symbol_plant">Plants</string>
+    <string name="symbol_heart">Heart</string>
+
+    <!-- Colours -->
+    <string name="color_blue">Blue</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_green">Green</string>
+    <string name="color_olive">Olive</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_red">Red</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_violet">Violet</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Symbols -->
+    <string name="symbol_check">Haken</string>
+    <string name="symbol_water">Wasser</string>
+    <string name="symbol_run">Laufen</string>
+    <string name="symbol_walk">Gehen</string>
+    <string name="symbol_bike">Radfahren</string>
+    <string name="symbol_strength">Kraft</string>
+    <string name="symbol_stretch">Dehnen</string>
+    <string name="symbol_meditate">Meditation</string>
+    <string name="symbol_sleep">Schlaf</string>
+    <string name="symbol_wake">Aufstehen</string>
+    <string name="symbol_read">Lesen</string>
+    <string name="symbol_write">Schreiben</string>
+    <string name="symbol_learn">Lernen</string>
+    <string name="symbol_music">Musik</string>
+    <string name="symbol_food">Essen</string>
+    <string name="symbol_medicine">Medizin</string>
+    <string name="symbol_teeth">Zähne</string>
+    <string name="symbol_clean">Putzen</string>
+    <string name="symbol_plant">Pflanzen</string>
+    <string name="symbol_heart">Herz</string>
+
+    <!-- Colours -->
+    <string name="color_blue">Blau</string>
+    <string name="color_teal">Türkis</string>
+    <string name="color_green">Grün</string>
+    <string name="color_olive">Oliv</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_red">Rot</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_violet">Violett</string>
+</resources>
