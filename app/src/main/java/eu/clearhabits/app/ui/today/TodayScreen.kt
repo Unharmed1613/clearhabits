@@ -1,0 +1,166 @@
+package eu.clearhabits.app.ui.today
+
+import android.text.format.DateFormat
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import eu.clearhabits.app.R
+import eu.clearhabits.app.ui.IconAction
+import eu.clearhabits.app.ui.NotificationsOffHint
+import eu.clearhabits.app.ui.SectionHeading
+import eu.clearhabits.app.ui.locale
+import eu.clearhabits.app.ui.theme.clearColors
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+
+@Composable
+fun TodayScreen(viewModel: TodayViewModel, onAdd: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> Unit) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(viewModel, lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.keepCurrent() }
+    }
+    Scaffold(
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = onAdd,
+                containerColor = clearColors.action,
+                contentColor = clearColors.onAction,
+            ) {
+                Icon(painterResource(R.drawable.ic_add), stringResource(R.string.add_habit))
+            }
+        },
+        containerColor = clearColors.page,
+        contentWindowInsets = WindowInsets.safeDrawing,
+    ) { padding ->
+        val direction = LocalLayoutDirection.current
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = padding.calculateStartPadding(direction),
+                end = padding.calculateEndPadding(direction),
+                top = padding.calculateTopPadding(),
+                // So that the last circle can be scrolled out from under the button.
+                bottom = padding.calculateBottomPadding() + 96.dp,
+            ),
+        ) {
+            item(key = "header") { Header(state, viewModel::setFilter, onSettings) }
+            if (state.notificationsBlocked) {
+                item(key = "blocked") {
+                    NotificationsOffHint(Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp))
+                }
+            }
+            if (!state.loading) habits(state, viewModel, onOpen)
+        }
+    }
+}
+
+private fun LazyListScope.habits(state: TodayState, viewModel: TodayViewModel, onOpen: (Long) -> Unit) {
+    fun rows(list: List<HabitItem>, showGoal: Boolean) = items(list, key = { it.habit.id }) { item ->
+        HabitRow(
+            item = item,
+            weekStart = state.weekStart,
+            showGoal = showGoal,
+            onCheck = { viewModel.setChecked(item.habit.id, state.day, it) },
+            onOpen = { onOpen(item.habit.id) },
+            modifier = Modifier.animateItem(),
+        )
+    }
+    when {
+        state.all.isEmpty() -> message(R.string.no_habits)
+        state.filter == TodayFilter.ALL -> rows(state.all, showGoal = true)
+        else -> {
+            if (state.open.isEmpty()) message(if (state.done.isEmpty()) R.string.nothing_due else R.string.all_done)
+            rows(state.open, showGoal = false)
+            if (state.done.isNotEmpty()) {
+                item(key = "done") { SectionHeading(stringResource(R.string.done), Modifier.animateItem()) }
+                rows(state.done, showGoal = false)
+            }
+        }
+    }
+}
+
+private fun LazyListScope.message(text: Int) = item(key = "message") {
+    Text(
+        text = stringResource(text),
+        modifier = Modifier.animateItem().padding(horizontal = 20.dp, vertical = 16.dp),
+        style = MaterialTheme.typography.bodyLarge,
+        color = clearColors.body,
+    )
+}
+
+@Composable
+private fun Header(state: TodayState, onFilter: (TodayFilter) -> Unit, onSettings: () -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 4.dp)) {
+        Row {
+            Column(Modifier.weight(1f).padding(top = 4.dp)) {
+                Text(
+                    text = stringResource(R.string.today),
+                    modifier = Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = clearColors.heading,
+                )
+                Text(dayText(state.day), style = MaterialTheme.typography.bodyLarge, color = clearColors.body)
+            }
+            IconAction(R.drawable.ic_settings, stringResource(R.string.settings), onSettings)
+        }
+        Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChoice(R.string.today, state.filter == TodayFilter.DUE) { onFilter(TodayFilter.DUE) }
+            FilterChoice(R.string.filter_all, state.filter == TodayFilter.ALL) { onFilter(TodayFilter.ALL) }
+        }
+    }
+}
+
+@Composable
+private fun FilterChoice(label: Int, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(stringResource(label)) },
+        colors = FilterChipDefaults.filterChipColors(labelColor = clearColors.body),
+    )
+}
+
+/** Weekday, day and month, the way the language writes them. */
+@Composable
+private fun dayText(day: LocalDate): String {
+    val locale = LocalResources.current.locale
+    val formatter = remember(locale) {
+        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEMMMMd"), locale)
+    }
+    return formatter.format(day)
+}

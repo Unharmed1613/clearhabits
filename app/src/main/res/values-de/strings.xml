@@ -1,6 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <string name="back">Zurück</string>
+
+    <!-- Today -->
+    <string name="today">Heute</string>
+    <string name="filter_all">Alle</string>
+    <string name="done">Erledigt</string>
+    <string name="add_habit">Gewohnheit anlegen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="progress">%1$d von %2$d</string>
+    <string name="checked">abgehakt</string>
+    <string name="not_checked">nicht abgehakt</string>
+    <string name="no_habits">Tippe auf +, um deine erste Gewohnheit anzulegen.</string>
+    <string name="nothing_due">Heute ist nichts fällig.</string>
+    <string name="all_done">Für heute ist alles erledigt.</string>
+    <string name="notifications_off">Benachrichtigungen sind ausgeschaltet. Erinnerungen kommen nicht an.</string>
+    <string name="turn_on">Einschalten</string>
+
+    <!-- Goals and streaks -->
+    <string name="daily">Täglich</string>
+    <plurals name="times_a_week">
+        <item quantity="one">%d-mal pro Woche</item>
+        <item quantity="other">%d-mal pro Woche</item>
+    </plurals>
+    <plurals name="days_in_a_row">
+        <item quantity="one">%d Tag in Folge</item>
+        <item quantity="other">%d Tage in Folge</item>
+    </plurals>
+    <plurals name="weeks_in_a_row">
+        <item quantity="one">%d Woche in Folge</item>
+        <item quantity="other">%d Wochen in Folge</item>
+    </plurals>
+
     <!-- Notifications -->
     <string name="reminders_channel">Erinnerungen</string>
     <string name="evening_channel">Abend-Hinweis</string>

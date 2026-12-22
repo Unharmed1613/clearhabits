@@ -1,0 +1,199 @@
+package eu.clearhabits.app.ui
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isOff
+import androidx.compose.ui.test.isOn
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.lifecycle.Lifecycle
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import eu.clearhabits.app.R
+import eu.clearhabits.app.core.Goal
+import eu.clearhabits.app.ui.theme.ClearHabitsTheme
+import eu.clearhabits.app.ui.today.TodayFilter
+import eu.clearhabits.app.ui.today.TodayScreen
+import eu.clearhabits.app.ui.today.TodayViewModel
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.LocalTime
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** The day is Tuesday, 22 December 2026, and weeks begin on Monday. */
+@RunWith(AndroidJUnit4::class)
+class TodayScreenTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val fixture = Fixture()
+    private var allowed = true
+    private val model = TodayViewModel(
+        fixture.repository, fixture.settings, { fixture.now }, { DayOfWeek.MONDAY }, { allowed },
+    )
+
+    @After
+    fun tearDown() = fixture.close()
+
+    private fun show() = compose.setContent {
+        ClearHabitsTheme(darkTheme = false) { TodayScreen(model, onAdd = {}, onOpen = {}, onSettings = {}) }
+    }
+
+    private fun tap(name: String) = compose.onNode(circle(name)).performClick()
+
+    private fun entries(id: Long): Set<LocalDate> = runBlocking { fixture.repository.history(id)!!.entries.keys }
+
+    private fun sections() = model.state.value.run { open.map { it.habit.name } to done.map { it.habit.name } }
+
+    @Test
+    fun aTapMovesADailyHabitToDoneAndAnotherBack() {
+        runBlocking { fixture.add("Lesen") }
+        show()
+        compose.waitFor(circle("Lesen"))
+
+        tap("Lesen")
+        compose.waitFor(circle("Lesen") and isOn())
+        compose.onNodeWithText(fixture.text(R.string.done)).assertExists()
+        compose.onNodeWithText(fixture.text(R.string.all_done)).assertExists()
+        assertEquals(emptyList<String>() to listOf("Lesen"), sections())
+
+        tap("Lesen")
+        compose.waitFor(circle("Lesen") and isOff())
+        compose.onNodeWithText(fixture.text(R.string.done)).assertDoesNotExist()
+        assertEquals(listOf("Lesen") to emptyList<String>(), sections())
+    }
+
+    @Test
+    fun aFulfilledWeekMovesToDone() {
+        runBlocking {
+            val id = fixture.add("Laufen", Goal.Weekly(2))
+            fixture.repository.setChecked(id, fixture.today.minusDays(1), true)
+        }
+        show()
+        compose.waitFor(fixture.text(R.string.progress, 1, 2))
+
+        tap("Laufen")
+
+        compose.waitFor(fixture.text(R.string.progress, 2, 2))
+        assertEquals(emptyList<String>() to listOf("Laufen"), sections())
+    }
+
+    @Test
+    fun anUnfulfilledWeekStaysOpenWithItsCheck() {
+        runBlocking { fixture.add("Laufen", Goal.Weekly(3)) }
+        show()
+        compose.waitFor(circle("Laufen"))
+
+        tap("Laufen")
+
+        compose.waitFor(fixture.text(R.string.progress, 1, 3))
+        compose.onNode(circle("Laufen")).assertIsOn()
+        assertEquals(listOf("Laufen") to emptyList<String>(), sections())
+    }
+
+    @Test
+    fun aHabitNotDueIsOnlyUnderAllAndCanBeCheckedThere() {
+        val id = runBlocking { fixture.add("Putzen", Goal.Weekdays(setOf(DayOfWeek.SATURDAY))) }
+        show()
+        compose.waitFor(fixture.text(R.string.nothing_due))
+        compose.onNode(circle("Putzen")).assertDoesNotExist()
+
+        compose.onNodeWithText(fixture.text(R.string.filter_all)).performClick()
+        compose.waitFor(circle("Putzen"))
+        assertEquals(TodayFilter.ALL, model.state.value.filter)
+        tap("Putzen")
+
+        compose.waitFor(circle("Putzen") and isOn())
+        assertEquals(setOf(fixture.today), entries(id))
+    }
+
+    @Test
+    fun aTapAfterMidnightCountsForTheDayShown() {
+        fixture.now = fixture.at("2026-12-22T23:59")
+        val id = runBlocking { fixture.add("Lesen") }
+        show()
+        compose.waitFor(circle("Lesen"))
+
+        fixture.now = fixture.at("2026-12-23T00:01")
+        tap("Lesen")
+        compose.waitFor(circle("Lesen") and isOn())
+        assertEquals(setOf(fixture.today), entries(id))
+
+        compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        compose.waitFor(circle("Lesen") and isOff())
+        assertEquals(LocalDate.of(2026, 12, 23), model.state.value.day)
+    }
+
+    @Test
+    fun theDayChangesAtMidnightWhileTheScreenIsOn() {
+        fixture.now = fixture.at("2026-12-22T23:59")
+        runBlocking { fixture.add("Lesen") }
+        show()
+        compose.waitFor(circle("Lesen"))
+
+        fixture.now = fixture.at("2026-12-23T00:00")
+        compose.mainClock.advanceTimeBy(61_000)
+
+        compose.waitUntil(5_000) { model.state.value.day == LocalDate.of(2026, 12, 23) }
+    }
+
+    @Test
+    fun blockedNotificationsAreToldOnlyWhenSomethingReminds() {
+        allowed = false
+        val id = runBlocking { fixture.add("Lesen") }
+        show()
+        compose.waitFor(circle("Lesen"))
+        compose.onNodeWithText(fixture.text(R.string.notifications_off)).assertDoesNotExist()
+
+        runBlocking {
+            val history = fixture.repository.history(id)!!
+            fixture.repository.update(history.habit.copy(reminderTime = LocalTime.of(8, 0)), Goal.Daily)
+        }
+        compose.waitFor(fixture.text(R.string.notifications_off))
+
+        allowed = true
+        model.onResume()
+        compose.waitFor(hasText(fixture.text(R.string.notifications_off)), there = false)
+    }
+
+    @Test
+    fun theEveningNoticeRemindsToo() {
+        allowed = false
+        runBlocking { fixture.settings.setEveningNotice(true) }
+        show()
+        compose.waitFor(fixture.text(R.string.notifications_off))
+        compose.onNodeWithText(fixture.text(R.string.turn_on)).assertExists()
+    }
+
+    @Test
+    fun withoutHabitsTheScreenSaysHowToBegin() {
+        show()
+        compose.waitFor(fixture.text(R.string.no_habits))
+        assertTrue(!model.state.value.loading)
+    }
+
+    @Test
+    fun aStreakIsShownFromOneOn() {
+        runBlocking {
+            val id = fixture.add("Lesen")
+            fixture.repository.setChecked(id, fixture.today.minusDays(1), true)
+            fixture.add("Dehnen")
+        }
+        show()
+        compose.waitFor(circle("Dehnen"))
+        compose.onNode(circle("Lesen")).assertIsOff()
+        compose.onNodeWithText(streakText(fixture.context.resources, 1, eu.clearhabits.app.core.StreakUnit.DAYS))
+            .assertExists()
+        compose.onNodeWithText(streakText(fixture.context.resources, 0, eu.clearhabits.app.core.StreakUnit.DAYS))
+            .assertDoesNotExist()
+    }
+}

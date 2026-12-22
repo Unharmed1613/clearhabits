@@ -41,5 +41,5 @@ class App : Application() {
     }
 
     // Read anew each time, so that a new time zone counts at once.
-    private fun now(): ZonedDateTime = ZonedDateTime.now()
+    fun now(): ZonedDateTime = ZonedDateTime.now()
 }

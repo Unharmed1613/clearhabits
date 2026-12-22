@@ -1,0 +1,69 @@
+package eu.clearhabits.app.ui
+
+import android.content.Context
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.junit4.ComposeTestRule
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.room.Room
+import androidx.test.platform.app.InstrumentationRegistry
+import eu.clearhabits.app.core.Goal
+import eu.clearhabits.app.core.Habit
+import eu.clearhabits.app.data.HabitRepository
+import eu.clearhabits.app.data.HabitsDb
+import eu.clearhabits.app.data.Settings
+import java.io.File
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.util.UUID
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
+
+/** Storage of its own for one test, with a clock that stands still at noon on 22 December 2026. */
+class Fixture {
+    val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
+    var now: ZonedDateTime = at("2026-12-22T12:00")
+    val today: LocalDate = LocalDate.of(2026, 12, 22)
+
+    private val scope = CoroutineScope(Dispatchers.IO + Job())
+    private val file = File(context.cacheDir, "test-${UUID.randomUUID()}.preferences_pb")
+    private val db = Room.inMemoryDatabaseBuilder(context, HabitsDb::class.java).build()
+    val settings = Settings(PreferenceDataStoreFactory.create(scope = scope) { file }) { now }
+    val repository = HabitRepository(db, { now }, onChanged = {})
+
+    fun close() {
+        db.close()
+        scope.cancel()
+        file.delete()
+    }
+
+    fun at(text: String): ZonedDateTime = ZonedDateTime.of(LocalDateTime.parse(text), ZoneId.of("Europe/Berlin"))
+
+    /** Created [daysAgo] days ago, so that the goal has been valid since then. */
+    suspend fun add(name: String, goal: Goal = Goal.Daily, reminder: LocalTime? = null, daysAgo: Long = 10): Long {
+        val present = now
+        now = present.minusDays(daysAgo)
+        val habit = Habit(
+            name = name, colorKey = "teal", symbolKey = "run", reminderTime = reminder, createdAt = now.toInstant(),
+        )
+        return repository.add(habit, goal).also { now = present }
+    }
+
+    fun text(id: Int, vararg args: Any): String = context.getString(id, *args)
+}
+
+/** The circle that checks a habit off. */
+fun circle(name: String): SemanticsMatcher = isToggleable() and hasContentDescription(name)
+
+fun ComposeTestRule.waitFor(matcher: SemanticsMatcher, there: Boolean = true) = waitUntil(5_000) {
+    onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() == there
+}
+
+fun ComposeTestRule.waitFor(text: String) = waitFor(hasText(text, substring = true))

@@ -1,0 +1,155 @@
+package eu.clearhabits.app.ui
+
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import eu.clearhabits.app.R
+import eu.clearhabits.app.core.Habit
+import eu.clearhabits.app.reminders.NotificationAccess
+import eu.clearhabits.app.ui.theme.clearColors
+
+/** A screen reached from the today screen: a title with a way back, on the page's colour. */
+@Composable
+fun Subscreen(
+    title: String,
+    onBack: () -> Unit,
+    actions: @Composable RowScope.() -> Unit = {},
+    content: @Composable (PaddingValues) -> Unit,
+) {
+    Scaffold(
+        topBar = {
+            // Opaque, because the content scrolls on behind it.
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(clearColors.page)
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                    )
+                    .padding(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconAction(R.drawable.ic_back, stringResource(R.string.back), onBack)
+                Text(
+                    text = title,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = 4.dp)
+                        .heightIn(min = 48.dp)
+                        .wrapContentHeight()
+                        .semantics { heading() },
+                    style = MaterialTheme.typography.titleLarge,
+                    color = clearColors.heading,
+                )
+                actions()
+            }
+        },
+        containerColor = clearColors.page,
+        contentWindowInsets = WindowInsets.safeDrawing,
+        content = content,
+    )
+}
+
+@Composable
+fun IconAction(@DrawableRes icon: Int, label: String, onClick: () -> Unit) {
+    IconButton(onClick = onClick) {
+        Icon(painterResource(icon), contentDescription = label, tint = clearColors.heading)
+    }
+}
+
+@Composable
+fun SectionHeading(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        modifier = modifier
+            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 4.dp)
+            .semantics { heading() },
+        style = MaterialTheme.typography.titleSmall,
+        color = clearColors.mark,
+    )
+}
+
+/** The habit's symbol in its colour. Only decoration: the name always stands beside it. */
+@Composable
+fun HabitBadge(habit: Habit, modifier: Modifier = Modifier, size: Dp = 28.dp) {
+    Icon(
+        painter = painterResource(habitSymbol(habit.symbolKey).icon),
+        contentDescription = null,
+        modifier = modifier.size(size),
+        tint = habitColor(habit.colorKey).shade,
+    )
+}
+
+/** Says that reminders do not arrive, with the way to change that. */
+@Composable
+fun NotificationsOffHint(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    Surface(modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = clearColors.soft) {
+        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp)) {
+            Text(
+                text = stringResource(R.string.notifications_off),
+                modifier = Modifier.padding(end = 8.dp),
+                style = MaterialTheme.typography.bodyMedium,
+                color = clearColors.body,
+            )
+            Box(Modifier.align(Alignment.End)) {
+                TextButton(onClick = { openNotificationSettings(context) }) {
+                    Text(stringResource(R.string.turn_on), color = clearColors.mark)
+                }
+            }
+        }
+    }
+}
+
+/** Not every device has the page for notifications; that of the app leads there too. */
+fun openNotificationSettings(context: Context) {
+    val details = Intent(
+        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+        Uri.fromParts("package", context.packageName, null),
+    )
+    for (intent in listOf(NotificationAccess.settingsIntent(context), details)) {
+        try {
+            context.startActivity(intent)
+            return
+        } catch (_: ActivityNotFoundException) {
+            // The next one, if there is one.
+        }
+    }
+}
