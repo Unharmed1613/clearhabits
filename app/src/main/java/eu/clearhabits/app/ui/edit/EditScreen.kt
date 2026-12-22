@@ -3,7 +3,6 @@ package eu.clearhabits.app.ui.edit
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,13 +10,11 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -28,7 +25,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -68,6 +64,8 @@ import eu.clearhabits.app.ui.NotificationsOffHint
 import eu.clearhabits.app.ui.Question
 import eu.clearhabits.app.ui.SectionHeading
 import eu.clearhabits.app.ui.Subscreen
+import eu.clearhabits.app.ui.SwitchRow
+import eu.clearhabits.app.ui.TimeRow
 import eu.clearhabits.app.ui.habitColor
 import eu.clearhabits.app.ui.habitSymbol
 import eu.clearhabits.app.ui.locale
@@ -249,45 +247,6 @@ private fun ReminderFields(viewModel: EditViewModel) {
             onConfirm = { viewModel.edit { copy(reminderTime = it) } },
             onClose = { picking = false },
         )
-    }
-}
-
-@Composable
-fun SwitchRow(label: String, checked: Boolean, hint: String? = null, onChange: (Boolean) -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 8.dp)
-            .toggleable(checked, role = Role.Switch, onValueChange = onChange)
-            .heightIn(min = 56.dp)
-            .padding(horizontal = 20.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f).padding(end = 16.dp)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge, color = clearColors.heading)
-            hint?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = clearColors.body) }
-        }
-        Switch(checked, onCheckedChange = null)
-    }
-}
-
-@Composable
-fun TimeRow(time: String, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 56.dp)
-            .padding(horizontal = 20.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            stringResource(R.string.time),
-            Modifier.weight(1f).padding(end = 16.dp),
-            style = MaterialTheme.typography.bodyLarge,
-            color = clearColors.heading,
-        )
-        Text(time, style = MaterialTheme.typography.titleMedium, color = clearColors.mark)
     }
 }
 

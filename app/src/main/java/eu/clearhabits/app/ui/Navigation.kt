@@ -14,17 +14,26 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import eu.clearhabits.app.App
+import eu.clearhabits.app.R
 import eu.clearhabits.app.reminders.NotificationAccess
 import eu.clearhabits.app.ui.detail.DetailScreen
 import eu.clearhabits.app.ui.detail.DetailViewModel
 import eu.clearhabits.app.ui.edit.EditScreen
 import eu.clearhabits.app.ui.edit.EditViewModel
+import eu.clearhabits.app.ui.settings.InfoScreen
+import eu.clearhabits.app.ui.settings.LicenseScreen
+import eu.clearhabits.app.ui.settings.SettingsScreen
+import eu.clearhabits.app.ui.settings.SettingsViewModel
 import eu.clearhabits.app.ui.today.TodayScreen
 import eu.clearhabits.app.ui.today.TodayViewModel
 
 private const val TODAY = "today"
 private const val EDIT = "edit"
 private const val DETAIL = "detail"
+private const val SETTINGS = "settings"
+private const val INFO = "info"
+private const val APACHE_LICENSE = "license/apache"
+private const val BSD_LICENSE = "license/bsd"
 private const val ID = "id"
 
 /** The app's screens and the ways between them. [openToday] is what a tapped notification asks for. */
@@ -50,7 +59,7 @@ fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
                 model,
                 onAdd = { nav.open(entry, "$EDIT/0") },
                 onOpen = { nav.open(entry, "$DETAIL/$it") },
-                onSettings = {},
+                onSettings = { nav.open(entry, SETTINGS) },
             )
         }
         composable("$DETAIL/{$ID}", listOf(navArgument(ID) { type = NavType.LongType })) { entry ->
@@ -70,6 +79,25 @@ fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
                 )
             }
             EditScreen(model, deviceWeekStart(app), onClose = { nav.close(entry) })
+        }
+        composable(SETTINGS) { entry ->
+            val model = viewModel {
+                SettingsViewModel(app.settings, app.reminders::refresh) { NotificationAccess.allowed(app) }
+            }
+            SettingsScreen(model, onBack = { nav.close(entry) }, onInfo = { nav.open(entry, INFO) })
+        }
+        composable(INFO) { entry ->
+            InfoScreen(
+                onBack = { nav.close(entry) },
+                onApacheLicense = { nav.open(entry, APACHE_LICENSE) },
+                onBsdLicense = { nav.open(entry, BSD_LICENSE) },
+            )
+        }
+        composable(APACHE_LICENSE) { entry ->
+            LicenseScreen(R.string.license_apache, R.raw.apache_license_2_0, onBack = { nav.close(entry) })
+        }
+        composable(BSD_LICENSE) { entry ->
+            LicenseScreen(R.string.license_bsd, R.raw.bsd_3_clause_protobuf, onBack = { nav.close(entry) })
         }
     }
 }
