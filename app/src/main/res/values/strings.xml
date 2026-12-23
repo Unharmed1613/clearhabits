@@ -13,6 +13,9 @@
     <string name="progress">%1$d of %2$d</string>
     <string name="checked">checked off</string>
     <string name="not_checked">not checked off</string>
+    <string name="checked_extra">additionally checked off</string>
+    <string name="not_due">not due</string>
+    <string name="is_today">today</string>
     <string name="no_habits">Tap + to add your first habit.</string>
     <string name="nothing_due">Nothing is due today.</string>
     <string name="all_done">Everything is done for today.</string>

@@ -66,6 +66,12 @@ class Fixture : AutoCloseable {
 /** The circle that checks a habit off. */
 fun circle(name: String): SemanticsMatcher = isToggleable() and hasContentDescription(name)
 
+/** One day of a habit's history. */
+fun dayCell(name: String, day: LocalDate): SemanticsMatcher {
+    val resources = InstrumentationRegistry.getInstrumentation().targetContext.resources
+    return hasContentDescription("$name, ${dayText(resources, day)}")
+}
+
 fun ComposeTestRule.waitFor(matcher: SemanticsMatcher, there: Boolean = true) = waitUntil(5_000) {
     onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() == there
 }

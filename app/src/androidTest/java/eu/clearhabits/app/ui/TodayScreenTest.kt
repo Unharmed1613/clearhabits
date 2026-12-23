@@ -215,6 +215,79 @@ class TodayScreenTest {
             .assertDoesNotExist()
     }
 
+    private val yesterday = fixture.today.minusDays(1)
+
+    private fun showAll() = compose.onNodeWithText(fixture.text(R.string.filter_all)).performClick()
+
+    @Test
+    fun aForgottenDayIsCaughtUpOnUnderAll() {
+        val id = runBlocking {
+            fixture.add("Lesen").also { fixture.repository.setChecked(it, fixture.today.minusDays(2), true) }
+        }
+        show()
+        compose.waitFor(circle("Lesen"))
+        compose.onNode(dayCell("Lesen", yesterday)).assertDoesNotExist()
+
+        showAll()
+        compose.waitFor(dayCell("Lesen", yesterday) and isOff())
+        compose.onNode(dayCell("Lesen", yesterday)).performClick()
+
+        compose.waitFor(dayCell("Lesen", yesterday) and isOn())
+        compose.onNode(circle("Lesen")).assertIsOff()
+        assertEquals(setOf(yesterday.minusDays(1), yesterday), entries(id))
+        compose.waitFor(streakText(fixture.context.resources, 2, eu.clearhabits.app.core.StreakUnit.DAYS))
+
+        compose.onNode(dayCell("Lesen", yesterday)).performClick()
+        compose.waitFor(dayCell("Lesen", yesterday) and isOff())
+        assertEquals(setOf(yesterday.minusDays(1)), entries(id))
+    }
+
+    @Test
+    fun aDayCaughtUpOnCanFulfilTheWeek() {
+        runBlocking {
+            fixture.repository.setChecked(fixture.add("Laufen", Goal.Weekly(2)), fixture.today, true)
+        }
+        show()
+        showAll()
+        compose.waitFor(dayCell("Laufen", yesterday))
+        compose.onNode(dayCell("Laufen", yesterday)).performClick()
+        compose.waitFor(dayCell("Laufen", yesterday) and isOn())
+
+        model.setFilter(TodayFilter.DUE)
+        compose.waitFor(fixture.text(R.string.done))
+        compose.waitFor(fixture.text(R.string.progress, 2, 2))
+        assertEquals(emptyList<String>() to listOf("Laufen"), sections())
+    }
+
+    @Test
+    fun aDayTappedAfterMidnightIsTheOneShown() {
+        fixture.now = fixture.at("2026-12-22T23:59")
+        val id = runBlocking { fixture.add("Lesen") }
+        show()
+        showAll()
+        compose.waitFor(dayCell("Lesen", yesterday))
+
+        fixture.now = fixture.at("2026-12-23T00:01")
+        compose.onNode(dayCell("Lesen", yesterday)).performClick()
+
+        compose.waitFor(dayCell("Lesen", yesterday) and isOn())
+        assertEquals(setOf(yesterday), entries(id))
+    }
+
+    @Test
+    fun aHabitFromTodayHasNoDaysToCatchUpOn() {
+        runBlocking {
+            fixture.add("Neu", daysAgo = 0)
+            fixture.add("Lesen", daysAgo = 1)
+        }
+        show()
+        showAll()
+        compose.waitFor(dayCell("Lesen", yesterday))
+
+        compose.onNode(dayCell("Neu", yesterday)).assertDoesNotExist()
+        compose.onNode(dayCell("Lesen", yesterday.minusDays(1))).assertDoesNotExist()
+    }
+
     @Test
     fun checkingTheTopmostRowKeepsThePlaceInTheList() {
         runBlocking { for (number in 10..39) fixture.add("Nr $number") }

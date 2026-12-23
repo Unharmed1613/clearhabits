@@ -1,6 +1,5 @@
 package eu.clearhabits.app.ui.today
 
-import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -45,10 +44,8 @@ import eu.clearhabits.app.ui.ChoiceChip
 import eu.clearhabits.app.ui.IconAction
 import eu.clearhabits.app.ui.NotificationsOffHint
 import eu.clearhabits.app.ui.SectionHeading
-import eu.clearhabits.app.ui.locale
+import eu.clearhabits.app.ui.dayText
 import eu.clearhabits.app.ui.theme.clearColors
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 
 @Composable
 fun TodayScreen(viewModel: TodayViewModel, onAdd: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> Unit) {
@@ -129,25 +126,26 @@ private fun KeepPlace(list: LazyListState, state: TodayState) {
 }
 
 private fun LazyListScope.habits(state: TodayState, viewModel: TodayViewModel, onOpen: (Long) -> Unit) {
-    fun rows(list: List<HabitItem>, showGoal: Boolean) = items(list, key = { it.habit.id }) { item ->
+    fun rows(list: List<HabitItem>, showAll: Boolean) = items(list, key = { it.habit.id }) { item ->
         HabitRow(
             item = item,
             weekStart = state.weekStart,
-            showGoal = showGoal,
+            showAll = showAll,
             onCheck = { viewModel.setChecked(item.habit.id, state.day, it) },
+            onCheckDay = { day, checked -> viewModel.setChecked(item.habit.id, day, checked) },
             onOpen = { onOpen(item.habit.id) },
             modifier = Modifier.animateItem(),
         )
     }
     when {
         state.all.isEmpty() -> message(R.string.no_habits)
-        state.filter == TodayFilter.ALL -> rows(state.all, showGoal = true)
+        state.filter == TodayFilter.ALL -> rows(state.all, showAll = true)
         else -> {
             if (state.open.isEmpty()) message(if (state.done.isEmpty()) R.string.nothing_due else R.string.all_done)
-            rows(state.open, showGoal = false)
+            rows(state.open, showAll = false)
             if (state.done.isNotEmpty()) {
                 item(key = "done") { SectionHeading(stringResource(R.string.done), Modifier.animateItem()) }
-                rows(state.done, showGoal = false)
+                rows(state.done, showAll = false)
             }
         }
     }
@@ -173,7 +171,11 @@ private fun Header(state: TodayState, onFilter: (TodayFilter) -> Unit, onSetting
                     style = MaterialTheme.typography.headlineMedium,
                     color = clearColors.heading,
                 )
-                Text(dayText(state.day), style = MaterialTheme.typography.bodyLarge, color = clearColors.body)
+                Text(
+                    dayText(LocalResources.current, state.day),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = clearColors.body,
+                )
             }
             IconAction(R.drawable.ic_settings, stringResource(R.string.settings), onSettings)
         }
@@ -187,14 +189,4 @@ private fun Header(state: TodayState, onFilter: (TodayFilter) -> Unit, onSetting
 @Composable
 private fun FilterChoice(label: Int, selected: Boolean, onClick: () -> Unit) {
     ChoiceChip(selected, onClick) { Text(stringResource(label)) }
-}
-
-/** Weekday, day and month, the way the language writes them. */
-@Composable
-private fun dayText(day: LocalDate): String {
-    val locale = LocalResources.current.locale
-    val formatter = remember(locale) {
-        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEMMMMd"), locale)
-    }
-    return formatter.format(day)
 }

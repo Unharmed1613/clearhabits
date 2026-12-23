@@ -12,6 +12,9 @@
     <string name="progress">%1$d von %2$d</string>
     <string name="checked">abgehakt</string>
     <string name="not_checked">nicht abgehakt</string>
+    <string name="checked_extra">zusätzlich abgehakt</string>
+    <string name="not_due">nicht fällig</string>
+    <string name="is_today">heute</string>
     <string name="no_habits">Tippe auf +, um deine erste Gewohnheit anzulegen.</string>
     <string name="nothing_due">Heute ist nichts fällig.</string>
     <string name="all_done">Für heute ist alles erledigt.</string>

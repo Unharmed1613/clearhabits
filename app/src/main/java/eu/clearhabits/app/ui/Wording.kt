@@ -1,15 +1,30 @@
 package eu.clearhabits.app.ui
 
 import android.content.res.Resources
+import android.text.format.DateFormat
 import eu.clearhabits.app.R
 import eu.clearhabits.app.core.Goal
 import eu.clearhabits.app.core.StreakUnit
 import eu.clearhabits.app.core.Streaks
 import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 val Resources.locale: Locale get() = configuration.locales[0]
+
+/** Weekday, day and month, the way the language writes them. */
+fun dayText(res: Resources, day: LocalDate): String = dateFormat(res.locale, "EEEEMMMMd").format(day)
+
+/** A date with the parts of [skeleton], in the order and with the signs of the language. */
+internal fun dateFormat(locale: Locale, skeleton: String): DateTimeFormatter = formats.getOrPut(locale to skeleton) {
+    DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
+}
+
+// Finding the pattern is slow, and a list has many days.
+private val formats = ConcurrentHashMap<Pair<Locale, String>, DateTimeFormatter>()
 
 /** All seven days, beginning with [weekStart]. */
 fun weekFrom(weekStart: DayOfWeek): List<DayOfWeek> = List(7) { weekStart.plus(it.toLong()) }

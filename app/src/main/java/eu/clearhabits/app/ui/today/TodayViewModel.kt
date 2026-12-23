@@ -2,6 +2,7 @@ package eu.clearhabits.app.ui.today
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import eu.clearhabits.app.core.DayCell
 import eu.clearhabits.app.core.DayStatus
 import eu.clearhabits.app.core.Goal
 import eu.clearhabits.app.core.Habit
@@ -9,6 +10,7 @@ import eu.clearhabits.app.core.HabitHistory
 import eu.clearhabits.app.core.Section
 import eu.clearhabits.app.core.Streaks
 import eu.clearhabits.app.core.goalOn
+import eu.clearhabits.app.core.recentDays
 import eu.clearhabits.app.core.statusOn
 import eu.clearhabits.app.core.streaks
 import eu.clearhabits.app.data.HabitRepository
@@ -31,7 +33,14 @@ import kotlinx.coroutines.launch
 /** Which habits show: those due on the day, or all. */
 enum class TodayFilter { DUE, ALL }
 
-data class HabitItem(val habit: Habit, val goal: Goal, val status: DayStatus, val streaks: Streaks)
+/** [recent] are the six days before the one shown. */
+data class HabitItem(
+    val habit: Habit,
+    val goal: Goal,
+    val status: DayStatus,
+    val streaks: Streaks,
+    val recent: List<DayCell>,
+)
 
 /** [open], [done] and [all] are in the order of creation, without archived habits. */
 data class TodayState(
@@ -101,6 +110,7 @@ class TodayViewModel(
                 goal = history.goals.goalOn(now.day),
                 status = history.statusOn(now.day, now.weekStart),
                 streaks = history.streaks(now.day, now.weekStart),
+                recent = history.recentDays(now.day),
             )
         }
         val anythingReminds = eveningNotice || items.any { it.habit.reminderTime != null }
