@@ -1,8 +1,30 @@
 # clearhabits
 
-A plain Android app for building habits.
+A plain Android app for building habits: set up a habit, check it off day by day, see your streak. No ads, no account, no internet permission.
 
-Status: planned, no app code yet. So far this repository only contains the launcher icon.
+Status: version 1.0 is built but not published yet.
+
+- Goals: daily, on certain weekdays, or a number of times per week
+- A reminder per habit, and an optional evening notice when something is still open
+- Current and longest streaks
+- English and German, light and dark, Android 8.0 and newer
+
+Android's own backup is on, so the data may be stored with Google if backup is enabled on the phone ([why](docs/adr/0003-android-backup-stays-on.md)).
+
+## Code
+
+Kotlin, Jetpack Compose, Room and DataStore. Under `app/src/main/java/eu/clearhabits/app`:
+
+| Package | Content |
+| --- | --- |
+| `core` | Goals, the status of a day, streaks and planning of reminders, in plain Kotlin |
+| `data` | Database and settings; `HabitRepository` is the only way to the habits |
+| `reminders` | Alarm and notifications |
+| `ui` | Screens |
+
+Terms are defined in [GLOSSARY.md](GLOSSARY.md), decisions in [docs/adr](docs/adr).
+
+Unit tests run with `./gradlew testDebugUnitTest`, device tests with `./gradlew connectedDebugAndroidTest`.
 
 ## License
 

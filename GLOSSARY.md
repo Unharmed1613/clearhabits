@@ -45,7 +45,7 @@ The number of **Fulfilled** periods in a row. Periods are **Due days**, or weeks
 _Avoid_: Chain, run
 
 **Longest streak**:
-The highest **Streak** a **Habit** has ever reached, kept visible after the **Streak** ends.
+The highest **Streak** a **Habit** has ever reached, kept visible after the **Streak** ends. Days and weeks are kept apart, as they do not compare.
 _Avoid_: Record, best
 
 **Neutral**:
