@@ -90,6 +90,18 @@ class HabitRepository(
         }
     }
 
+    /** Puts [histories] in the place of everything stored, or leaves it all when that fails. */
+    suspend fun replaceAll(histories: List<HabitHistory>) = change {
+        val now = clock()
+        dao.deleteAll()
+        for ((habit, goals, entries) in histories) {
+            val id = dao.insert(habit.copy(id = 0).toEntity(handledOn(habit.reminderTime, now)))
+            dao.insertGoals(goals.map { GoalEntity(id, it.validFrom.toString(), it.goal.toText()) })
+            dao.insertEntries(entries.map { (day, value) -> EntryEntity(id, day.toString(), value) })
+        }
+        true
+    }
+
     /** For each habit the last day whose reminder has been dealt with. */
     suspend fun remindedOn(): Map<Long, LocalDate?> =
         dao.reminded().associate { it.id to it.remindedOn?.let(LocalDate::parse) }

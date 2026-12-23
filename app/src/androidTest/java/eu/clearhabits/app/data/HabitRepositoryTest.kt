@@ -6,6 +6,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import eu.clearhabits.app.core.DatedGoal
 import eu.clearhabits.app.core.Goal
 import eu.clearhabits.app.core.Habit
+import eu.clearhabits.app.core.HabitHistory
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -17,6 +18,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -257,6 +259,46 @@ class HabitRepositoryTest {
         repository.archive(id)
         repository.restore(id)
 
+        assertEquals(0, changes)
+    }
+
+    private fun imported(name: String, vararg goals: DatedGoal, reminder: String? = null) = HabitHistory(
+        habit(name, reminder).copy(createdAt = Instant.ofEpochMilli(name.first().code.toLong())),
+        goals.toList(),
+        mapOf(december(20) to 1.0),
+    )
+
+    @Test
+    fun replacingLeavesOnlyWhatWasImported() = runBlocking {
+        repeat(2) { repository.setChecked(repository.add(habit("Old $it"), Goal.Daily), december(22), true) }
+        changes = 0
+        val new = listOf(
+            imported("A", DatedGoal(december(10), Goal.Daily), DatedGoal(december(15), Goal.Weekly(2))),
+            imported("B", DatedGoal(december(11), Goal.Weekly(6))).let {
+                it.copy(habit = it.habit.copy(archivedOn = december(21)))
+            },
+            imported("C", DatedGoal(december(12), Goal.Daily), reminder = "08:00"),
+        )
+
+        repository.replaceAll(new)
+
+        val stored = repository.histories.first()
+        assertEquals(new, stored.map { it.copy(habit = it.habit.copy(id = 0)) })
+        assertEquals(1, changes)
+        assertEquals(listOf(null, null, december(22)), stored.map { repository.remindedOn()[it.habit.id] })
+    }
+
+    @Test
+    fun aReplacementThatFailsChangesNothing() = runBlocking {
+        repository.add(habit("Old"), Goal.Daily)
+        val before = repository.histories.first()
+        changes = 0
+        val goal = DatedGoal(december(10), Goal.Daily)
+
+        val failure = runCatching { repository.replaceAll(listOf(imported("A", goal), imported("B", goal, goal))) }
+
+        assertTrue(failure.isFailure)
+        assertEquals(before, repository.histories.first())
         assertEquals(0, changes)
     }
 

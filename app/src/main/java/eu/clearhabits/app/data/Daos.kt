@@ -40,6 +40,9 @@ interface HabitDao {
     @Query("UPDATE habits SET archivedOn = NULL, remindedOn = :remindedOn WHERE id = :id")
     suspend fun restore(id: Long, remindedOn: String?)
 
+    @Query("DELETE FROM habits")
+    suspend fun deleteAll()
+
     @Query("SELECT id, remindedOn FROM habits")
     suspend fun reminded(): List<RemindedRow>
 
@@ -48,6 +51,12 @@ interface HabitDao {
 
     @Insert
     suspend fun insert(goal: GoalEntity)
+
+    @Insert
+    suspend fun insertGoals(goals: List<GoalEntity>)
+
+    @Insert
+    suspend fun insertEntries(entries: List<EntryEntity>)
 
     @Query("DELETE FROM goals WHERE habitId = :habitId AND validFrom >= :day")
     suspend fun deleteGoalsFrom(habitId: Long, day: String)

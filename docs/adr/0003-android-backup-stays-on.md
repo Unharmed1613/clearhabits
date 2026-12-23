@@ -5,3 +5,4 @@ clearhabits promises local data and no internet permission, yet it allows Androi
 ## Consequences
 
 - Store texts and the privacy policy must not claim that data never leaves the phone.
+- Since version 1.1 there is an export (ADR 0004). The backup stays on all the same, as it works without anyone thinking of it.

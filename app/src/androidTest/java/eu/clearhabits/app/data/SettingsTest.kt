@@ -81,6 +81,17 @@ class SettingsTest {
     }
 
     @Test
+    fun switchAndTimeCanBeSetTogether() = runBlocking {
+        now = at("12:00")
+
+        settings.setEvening(true, LocalTime.of(8, 0))
+
+        assertEquals(true, settings.eveningNotice.first())
+        assertEquals(LocalTime.of(8, 0), settings.eveningTime.first())
+        assertEquals(today, settings.eveningShownOn.first())
+    }
+
+    @Test
     fun aDamagedFileGivesTheDefaultsAndTakesNewValues() = runBlocking {
         file.writeText("not a settings file")
 

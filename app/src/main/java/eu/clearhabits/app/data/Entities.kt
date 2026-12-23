@@ -89,11 +89,11 @@ internal fun Habit.toEntity(remindedOn: LocalDate?) = HabitEntity(
 
 private const val CHECK_OFF = "check_off"
 
-private fun HabitKind.toText(): String = when (this) {
+internal fun HabitKind.toText(): String = when (this) {
     HabitKind.CHECK_OFF -> CHECK_OFF
 }
 
-private fun kindFromText(text: String): HabitKind = when (text) {
+internal fun kindFromText(text: String): HabitKind = when (text) {
     CHECK_OFF -> HabitKind.CHECK_OFF
     else -> throw IllegalArgumentException("Unknown kind: $text")
 }

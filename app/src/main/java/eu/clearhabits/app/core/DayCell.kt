@@ -31,7 +31,7 @@ fun HabitHistory.recentDays(today: LocalDate): List<DayCell> =
 fun HabitHistory.monthDays(month: YearMonth, today: LocalDate): List<DayCell> =
     (1..month.lengthOfMonth()).map { cell(month.atDay(it), today) }
 
-private fun HabitHistory.cell(day: LocalDate, today: LocalDate): DayCell {
+internal fun HabitHistory.cell(day: LocalDate, today: LocalDate): DayCell {
     val first = goals.first().validFrom
     val inside = day in first..habit.lastDay(today)
     val goal = goals.goalOn(day)

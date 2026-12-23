@@ -39,6 +39,14 @@ class Settings(private val store: DataStore<Preferences>, private val clock: () 
         }
     }
 
+    suspend fun setEvening(on: Boolean, time: LocalTime) {
+        store.edit {
+            it[EVENING_NOTICE] = on
+            it[EVENING_TIME] = time.toString()
+            it.decideAboutToday()
+        }
+    }
+
     suspend fun markEveningShown(day: LocalDate) {
         store.edit { it[EVENING_SHOWN_ON] = day.toString() }
     }
