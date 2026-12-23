@@ -1,6 +1,6 @@
 # clearhabits
 
-A plain habit app: people set up habits, check them off day by day and see how it is going. Terms marked "planned" are agreed but not part of version 1.0.
+A plain habit app: people set up habits, check them off day by day and see how it is going. Terms marked "planned" are agreed but not part of the app yet.
 
 ## Language
 
@@ -24,6 +24,10 @@ A **Goal** that asks for a number of days per week without saying which days.
 **Due day**:
 A day on which the **Goal** asks for the **Habit**. A **Weekly goal** has no fixed due days.
 _Avoid_: Scheduled day, active day
+
+**Archived**:
+Ended, but kept with its history. The **Streak** stands still, nothing reminds, and only looking at it, restoring and deleting are possible. After restoring, the days in between count as missed.
+_Avoid_: Paused, inactive, hidden
 
 ### Recording
 
@@ -63,6 +67,12 @@ _Avoid_: Bad habit, negative habit
 **Relapse** (planned):
 An **Entry** on an **Abstinence** habit. It ends the **Streak**.
 _Avoid_: Failure, slip
+
+### Keeping data
+
+**Export**:
+A JSON file with everything, which can be read back and then replaces all **Habits**. The CSV file is only for looking at.
+_Avoid_: Sync
 
 ### Reminding
 

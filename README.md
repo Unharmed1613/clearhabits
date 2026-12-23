@@ -2,11 +2,14 @@
 
 A plain Android app for building habits: set up a habit, check it off day by day, see your streak. No ads, no account, no internet permission.
 
-Status: version 1.0 is built but not published yet.
+Status: version 1.1 is built but not published yet.
 
 - Goals: daily, on certain weekdays, or a number of times per week
 - A reminder per habit, and an optional evening notice when something is still open
 - Current and longest streaks
+- Catch up on forgotten days, in the list for the last six and in a month calendar for all others
+- An archive for habits you have ended, with their history
+- Export to JSON as a full backup, and to CSV for spreadsheets ([format](docs/export-format.md))
 - English and German, light and dark, Android 8.0 and newer
 
 Android's own backup is on, so the data may be stored with Google if backup is enabled on the phone ([why](docs/adr/0003-android-backup-stays-on.md)).
@@ -17,8 +20,8 @@ Kotlin, Jetpack Compose, Room and DataStore. Under `app/src/main/java/eu/clearha
 
 | Package | Content |
 | --- | --- |
-| `core` | Goals, the status of a day, streaks and planning of reminders, in plain Kotlin |
-| `data` | Database and settings; `HabitRepository` is the only way to the habits |
+| `core` | Goals, the status of a day, the history, streaks and planning of reminders, in plain Kotlin |
+| `data` | Database, settings, export and import; `HabitRepository` is the only way to the habits |
 | `reminders` | Alarm and notifications |
 | `ui` | Screens |
 

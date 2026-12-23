@@ -126,7 +126,7 @@ class SettingsScreenTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             open()
             compose.onNodeWithText(text(R.string.info)).performScrollTo().performClick()
-            compose.waitFor(text(R.string.version, "1.0"))
+            compose.waitFor(text(R.string.version, "1.1"))
             val list = compose.onNode(hasScrollToIndexAction())
             list.performScrollToNode(hasText(text(R.string.your_data_text)))
             list.performScrollToNode(hasText(SOURCE_URL))
