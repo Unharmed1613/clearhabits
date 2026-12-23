@@ -155,6 +155,12 @@ class StreaksTest {
     }
 
     @Test
+    fun aDayCaughtUpOnJoinsTheStreaksAroundIt() {
+        assertEquals(days(1, 2), streaks(10 to Goal.Daily, checked = listOf(18, 19, 21)))
+        assertEquals(days(4, 4), streaks(10 to Goal.Daily, checked = listOf(18, 19, 20, 21)))
+    }
+
+    @Test
     fun tenYearsAreFast() {
         val first = LocalDate.of(2016, 12, 22)
         val all = generateSequence(first) { it.plusDays(1) }.takeWhile { it <= december(22) }.toList()
