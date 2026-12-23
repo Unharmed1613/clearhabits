@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
+import eu.clearhabits.app.data.Backup
 import eu.clearhabits.app.data.HabitRepository
 import eu.clearhabits.app.data.HabitsDb
 import eu.clearhabits.app.data.Settings
@@ -34,6 +35,8 @@ class App : Application() {
     val reminders: Reminders by lazy {
         Reminders(repository, settings, Notifier(this), ReminderAlarm(this), ::now) { deviceWeekStart(this) }
     }
+
+    val backup by lazy { Backup(contentResolver, repository, settings, reminders::refresh, ::now) }
 
     override fun onCreate() {
         super.onCreate()

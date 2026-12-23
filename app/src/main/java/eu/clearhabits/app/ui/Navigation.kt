@@ -105,7 +105,7 @@ fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
         }
         composable(SETTINGS) { entry ->
             val model = viewModel {
-                SettingsViewModel(app.settings, app.reminders::refresh) { NotificationAccess.allowed(app) }
+                SettingsViewModel(app.settings, app.reminders::refresh, app.backup) { NotificationAccess.allowed(app) }
             }
             SettingsScreen(model, onBack = { nav.close(entry) }, onInfo = { nav.open(entry, INFO) })
         }

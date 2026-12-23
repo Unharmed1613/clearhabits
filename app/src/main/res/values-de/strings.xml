@@ -93,6 +93,28 @@
         <item quantity="other">%d Gewohnheiten</item>
     </plurals>
 
+    <!-- Export and import -->
+    <string name="data">Daten</string>
+    <string name="save_backup">Sicherung speichern</string>
+    <string name="save_backup_hint">Alle Gewohnheiten als JSON-Datei</string>
+    <string name="read_backup">Sicherung einlesen</string>
+    <string name="read_backup_hint">Ersetzt alle Gewohnheiten in der App</string>
+    <string name="save_table">Als Tabelle speichern</string>
+    <string name="save_table_hint">CSV zum Ansehen, nicht zum Einlesen</string>
+    <string name="read_explanation">Alles, was jetzt in der App steht, wird ersetzt.</string>
+    <string name="replace">Ersetzen</string>
+    <string name="date">Datum</string>
+    <string name="saved">Gespeichert.</string>
+    <string name="not_saved">Die Datei konnte nicht gespeichert werden.</string>
+    <string name="imported">Eingelesen.</string>
+    <string name="not_read">Die Datei konnte nicht gelesen werden.</string>
+    <string name="not_a_backup">Diese Datei ist keine Sicherung von clearhabits.</string>
+    <string name="too_new">Diese Sicherung stammt aus einer neueren Version. Aktualisiere zuerst die App.</string>
+    <plurals name="read_question">
+        <item quantity="one">%d Gewohnheit einlesen?</item>
+        <item quantity="other">%d Gewohnheiten einlesen?</item>
+    </plurals>
+
     <!-- Settings and info -->
     <string name="evening_notice">Abend-Hinweis</string>
     <string name="evening_notice_hint">Meldet sich nur, wenn noch etwas offen ist.</string>

@@ -36,6 +36,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit, onInfo: () 
     Subscreen(stringResource(R.string.settings), onBack) { padding ->
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding)) {
             evening?.let { EveningFields(it, viewModel) }
+            DataSection(viewModel)
             LinkRow(stringResource(R.string.info), onClick = onInfo)
         }
     }

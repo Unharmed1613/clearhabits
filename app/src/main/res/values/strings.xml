@@ -95,6 +95,28 @@
         <item quantity="other">%d habits</item>
     </plurals>
 
+    <!-- Export and import -->
+    <string name="data">Data</string>
+    <string name="save_backup">Save backup</string>
+    <string name="save_backup_hint">All habits as a JSON file</string>
+    <string name="read_backup">Restore backup</string>
+    <string name="read_backup_hint">Replaces all habits in the app</string>
+    <string name="save_table">Save as table</string>
+    <string name="save_table_hint">CSV to look at, cannot be restored</string>
+    <string name="read_explanation">Everything now in the app will be replaced.</string>
+    <string name="replace">Replace</string>
+    <string name="date">Date</string>
+    <string name="saved">Saved.</string>
+    <string name="not_saved">The file could not be saved.</string>
+    <string name="imported">Restored.</string>
+    <string name="not_read">The file could not be read.</string>
+    <string name="not_a_backup">This file is not a clearhabits backup.</string>
+    <string name="too_new">This backup is from a newer version. Update the app first.</string>
+    <plurals name="read_question">
+        <item quantity="one">Restore %d habit?</item>
+        <item quantity="other">Restore %d habits?</item>
+    </plurals>
+
     <!-- Settings and info -->
     <string name="evening_notice">Evening notice</string>
     <string name="evening_notice_hint">Only comes when something is still open.</string>
