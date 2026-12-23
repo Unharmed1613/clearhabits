@@ -8,8 +8,10 @@ import eu.clearhabits.app.core.goalOn
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZonedDateTime
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
@@ -22,7 +24,8 @@ class HabitRepository(
     private val dao = db.habits()
 
     /** By creation. */
-    val histories: Flow<List<HabitHistory>> = dao.all().map { rows -> rows.map { it.toHistory() } }
+    val histories: Flow<List<HabitHistory>> =
+        dao.all().map { rows -> rows.map { it.toHistory() } }.flowOn(Dispatchers.Default)
 
     suspend fun history(id: Long): HabitHistory? = dao.rows(id)?.toHistory()
 

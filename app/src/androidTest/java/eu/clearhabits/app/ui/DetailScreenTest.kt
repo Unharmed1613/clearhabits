@@ -118,4 +118,19 @@ class DetailScreenTest {
             compose.waitFor("$name neu")
         }
     }
+
+    @Test
+    fun aTapRightAfterGoingBackCounts() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            open()
+            compose.waitForIdle()
+            compose.mainClock.autoAdvance = false
+            scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            compose.mainClock.advanceTimeBy(150)
+            compose.onNodeWithContentDescription(text(R.string.add_habit)).performClick()
+            compose.mainClock.autoAdvance = true
+
+            compose.waitFor(hasSetTextAction())
+        }
+    }
 }

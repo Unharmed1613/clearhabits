@@ -1,5 +1,7 @@
 package eu.clearhabits.app.ui
 
+import java.time.LocalTime
+import java.time.DayOfWeek
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -171,5 +173,29 @@ class EditScreenTest {
         val deadline = System.currentTimeMillis() + 5_000
         while (!condition() && System.currentTimeMillis() < deadline) Thread.sleep(20)
         assertTrue(condition())
+    }
+
+    /** The system ends the process: only what the handle holds is left. */
+    @Test
+    fun theDraftSurvivesTheEndOfTheProcess() = runBlocking {
+        val id = app.repository.add(Fixture.habit(name), Goal.Daily)
+        for (habitId in listOf(0L, id)) {
+            val handle = SavedStateHandle()
+            val before = EditViewModel(app.repository, app::now, handle, habitId, { true })
+            until { !before.loading }
+            before.edit {
+                copy(
+                    name = "$name neu", colorKey = "red", symbolKey = "read", choice = GoalChoice.WEEKDAYS,
+                    weekdays = setOf(DayOfWeek.SUNDAY), times = 5, reminderOn = true, reminderTime = LocalTime.of(6, 30),
+                )
+            }
+
+            val kept = SavedStateHandle(handle.keys().associateWith { handle.get<Any?>(it) })
+            val after = EditViewModel(app.repository, app::now, kept, habitId, { true })
+            until { !after.loading }
+
+            assertEquals(before.draft, after.draft)
+            assertTrue(after.hasChanges)
+        }
     }
 }

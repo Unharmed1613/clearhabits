@@ -14,9 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -24,7 +24,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -39,6 +41,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import eu.clearhabits.app.R
+import eu.clearhabits.app.ui.ChoiceChip
 import eu.clearhabits.app.ui.IconAction
 import eu.clearhabits.app.ui.NotificationsOffHint
 import eu.clearhabits.app.ui.SectionHeading
@@ -67,25 +70,61 @@ fun TodayScreen(viewModel: TodayViewModel, onAdd: () -> Unit, onOpen: (Long) -> 
         containerColor = clearColors.page,
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { padding ->
-        val direction = LocalLayoutDirection.current
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = padding.calculateStartPadding(direction),
-                end = padding.calculateEndPadding(direction),
-                top = padding.calculateTopPadding(),
-                // So that the last circle can be scrolled out from under the button.
-                bottom = padding.calculateBottomPadding() + 96.dp,
-            ),
-        ) {
-            item(key = "header") { Header(state, viewModel::setFilter, onSettings) }
-            if (state.notificationsBlocked) {
-                item(key = "blocked") {
-                    NotificationsOffHint(Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp))
-                }
+        HabitList(state, viewModel, padding, onOpen, onSettings)
+    }
+}
+
+/**
+ * Takes the state as a value: read inside the list's content, a change would lay the rows out
+ * before [KeepPlace] gets its turn.
+ */
+@Composable
+private fun HabitList(
+    state: TodayState,
+    viewModel: TodayViewModel,
+    padding: PaddingValues,
+    onOpen: (Long) -> Unit,
+    onSettings: () -> Unit,
+) {
+    val direction = LocalLayoutDirection.current
+    val list = rememberLazyListState()
+    KeepPlace(list, state)
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        state = list,
+        contentPadding = PaddingValues(
+            start = padding.calculateStartPadding(direction),
+            end = padding.calculateEndPadding(direction),
+            top = padding.calculateTopPadding(),
+            // So that the last circle can be scrolled out from under the button.
+            bottom = padding.calculateBottomPadding() + 96.dp,
+        ),
+    ) {
+        item(key = "header") { Header(state, viewModel::setFilter, onSettings) }
+        if (state.notificationsBlocked) {
+            item(key = "blocked") {
+                NotificationsOffHint(Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp))
             }
-            if (!state.loading) habits(state, viewModel, onOpen)
         }
+        if (!state.loading) habits(state, viewModel, onOpen)
+    }
+}
+
+/**
+ * A list keeps its place by its first visible row. When that row moves to the other section, the
+ * list would go along; this keeps it where it is.
+ */
+@Composable
+private fun KeepPlace(list: LazyListState, state: TodayState) {
+    val doneIds = remember(state.done) { state.done.map { it.habit.id }.toSet() }
+    val before = remember { mutableStateOf(doneIds) }
+    // After composition and before the rows are laid out anew.
+    SideEffect {
+        val firstId = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == list.firstVisibleItemIndex }?.key
+        if (firstId is Long && (firstId in before.value) != (firstId in doneIds)) {
+            list.requestScrollToItem(list.firstVisibleItemIndex, list.firstVisibleItemScrollOffset)
+        }
+        before.value = doneIds
     }
 }
 
@@ -147,12 +186,7 @@ private fun Header(state: TodayState, onFilter: (TodayFilter) -> Unit, onSetting
 
 @Composable
 private fun FilterChoice(label: Int, selected: Boolean, onClick: () -> Unit) {
-    FilterChip(
-        selected = selected,
-        onClick = onClick,
-        label = { Text(stringResource(label)) },
-        colors = FilterChipDefaults.filterChipColors(labelColor = clearColors.body),
-    )
+    ChoiceChip(selected, onClick) { Text(stringResource(label)) }
 }
 
 /** Weekday, day and month, the way the language writes them. */

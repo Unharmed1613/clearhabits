@@ -1,9 +1,11 @@
 package eu.clearhabits.app.ui
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
@@ -36,6 +38,8 @@ private const val APACHE_LICENSE = "license/apache"
 private const val BSD_LICENSE = "license/bsd"
 private const val ID = "id"
 
+private const val POP_MILLIS = 100
+
 /** The app's screens and the ways between them. [openToday] is what a tapped notification asks for. */
 @Composable
 fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
@@ -48,7 +52,13 @@ fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
             onTodayOpened()
         }
     }
-    NavHost(nav, startDestination = TODAY) {
+    NavHost(
+        nav,
+        startDestination = TODAY,
+        // The leaving screen lies on top and takes every tap until it is gone, by default for 700 ms.
+        popEnterTransition = { fadeIn(tween(POP_MILLIS)) },
+        popExitTransition = { fadeOut(tween(POP_MILLIS)) },
+    ) {
         composable(TODAY) { entry ->
             val model = viewModel {
                 TodayViewModel(
@@ -107,7 +117,7 @@ private val NavBackStackEntry.habitId: Long get() = arguments?.getLong(ID) ?: 0
 // Only from the screen on top: a second tap while it is leaving would open or close another one.
 
 private fun NavController.open(from: NavBackStackEntry, route: String) {
-    if (from.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) navigate(route)
+    if (currentBackStackEntry == from) navigate(route)
 }
 
 private fun NavController.close(screen: NavBackStackEntry) {

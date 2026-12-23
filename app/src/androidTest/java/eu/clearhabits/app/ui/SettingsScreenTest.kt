@@ -10,6 +10,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -27,7 +28,6 @@ import java.time.LocalTime
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Rule
@@ -95,9 +95,12 @@ class SettingsScreenTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             open()
             compose.onNodeWithText(timeText(context, LocalTime.of(20, 0))).performClick()
+            // The hour on the clock face; the minutes stay at 0.
+            compose.onAllNodes(hasText("21") or hasContentDescription("21", substring = true)).onFirst().performClick()
             compose.onNodeWithText(text(R.string.ok)).performClick()
-            compose.waitForIdle()
-            assertEquals(LocalTime.of(20, 0), runBlocking { app.settings.eveningTime.first() })
+            compose.waitUntil(5_000) {
+                runBlocking { app.settings.eveningTime.first() } == LocalTime.of(21, 0)
+            }
         }
     }
 

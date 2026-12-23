@@ -20,7 +20,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -57,6 +56,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import eu.clearhabits.app.R
+import eu.clearhabits.app.ui.ChoiceChip
 import eu.clearhabits.app.ui.ClockDialog
 import eu.clearhabits.app.ui.HabitColor
 import eu.clearhabits.app.ui.HabitSymbol
@@ -161,11 +161,9 @@ private fun GoalFields(viewModel: EditViewModel, weekStart: DayOfWeek) {
             GoalChoice.WEEKLY to R.string.choice_weekly,
         )
         for ((choice, label) in labels) {
-            FilterChip(
-                selected = draft.choice == choice,
-                onClick = { viewModel.edit { copy(choice = choice) } },
-                label = { Text(stringResource(label)) },
-            )
+            ChoiceChip(draft.choice == choice, { viewModel.edit { copy(choice = choice) } }) {
+                Text(stringResource(label))
+            }
         }
     }
     when (draft.choice) {
@@ -193,16 +191,12 @@ private fun Weekdays(chosen: Set<DayOfWeek>, weekStart: DayOfWeek, onChange: (Se
     Choices {
         for (day in weekFrom(weekStart)) {
             val fullName = day.getDisplayName(TextStyle.FULL_STANDALONE, locale)
-            FilterChip(
-                selected = day in chosen,
-                onClick = { onChange(if (day in chosen) chosen - day else chosen + day) },
-                label = {
-                    Text(
-                        text = day.getDisplayName(TextStyle.SHORT_STANDALONE, locale),
-                        modifier = Modifier.clearAndSetSemantics { contentDescription = fullName },
-                    )
-                },
-            )
+            ChoiceChip(day in chosen, { onChange(if (day in chosen) chosen - day else chosen + day) }) {
+                Text(
+                    text = day.getDisplayName(TextStyle.SHORT_STANDALONE, locale),
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = fullName },
+                )
+            }
         }
     }
 }

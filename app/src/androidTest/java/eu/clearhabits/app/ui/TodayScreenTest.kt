@@ -1,5 +1,8 @@
 package eu.clearhabits.app.ui
 
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -195,5 +198,22 @@ class TodayScreenTest {
             .assertExists()
         compose.onNodeWithText(streakText(fixture.context.resources, 0, eu.clearhabits.app.core.StreakUnit.DAYS))
             .assertDoesNotExist()
+    }
+
+    @Test
+    fun checkingTheTopmostRowKeepsThePlaceInTheList() {
+        runBlocking { for (number in 10..39) fixture.add("Nr $number") }
+        show()
+        compose.waitFor(circle("Nr 10"))
+        // Behind the header, so Nr 15 is on top.
+        compose.onNode(hasScrollToIndexAction()).performScrollToIndex(6)
+        compose.waitForIdle()
+
+        tap("Nr 15")
+        compose.waitUntil(5_000) { model.state.value.done.size == 1 }
+        compose.waitForIdle()
+
+        compose.onNode(circle("Nr 16")).assertIsDisplayed()
+        compose.onNode(circle("Nr 18")).assertIsDisplayed()
     }
 }

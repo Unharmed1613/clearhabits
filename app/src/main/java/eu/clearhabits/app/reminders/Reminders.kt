@@ -8,9 +8,11 @@ import eu.clearhabits.app.data.HabitRepository
 import eu.clearhabits.app.data.Settings
 import java.time.DayOfWeek
 import java.time.ZonedDateTime
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /** Brings notifications and the alarm in line with the stored habits and settings. */
 class Reminders(
@@ -25,7 +27,9 @@ class Reminders(
     private val mutex = Mutex()
 
     /** Changes nothing that would call the repository's onChanged, which leads here. */
-    suspend fun refresh(): Unit = mutex.withLock {
+    suspend fun refresh(): Unit = withContext(Dispatchers.Default) { mutex.withLock { plan() } }
+
+    private suspend fun plan() {
         val now = clock()
         val today = now.toLocalDate()
         val firstDay = weekStart()

@@ -1,5 +1,8 @@
 package eu.clearhabits.app.reminders
 
+import org.junit.Assert.assertNotEquals
+import kotlinx.coroutines.withContext
+import android.os.Looper
 import android.Manifest
 import android.app.Notification
 import android.app.NotificationManager
@@ -260,5 +263,21 @@ class RemindersTest {
         reminders.refresh()
 
         awaitEvening(0)
+    }
+
+    @Test
+    fun planningStaysOffTheMainThread() = runBlocking {
+        var thread: Thread? = null
+        val setter = object : AlarmSetter {
+            override fun set(at: Instant?) = Unit
+        }
+        val observed = Reminders(repository, settings, notifier, setter, { now }) {
+            thread = Thread.currentThread()
+            DayOfWeek.MONDAY
+        }
+
+        withContext(Dispatchers.Main) { observed.refresh() }
+
+        assertNotEquals(Looper.getMainLooper().thread, thread)
     }
 }

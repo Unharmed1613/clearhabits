@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -96,6 +98,22 @@ fun IconAction(@DrawableRes icon: Int, label: String, onClick: () -> Unit) {
     IconButton(onClick = onClick) {
         Icon(painterResource(icon), contentDescription = label, tint = clearColors.heading)
     }
+}
+
+/** A chosen chip carries a check mark, as its fill alone is too faint a sign. */
+@Composable
+fun ChoiceChip(selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = label,
+        leadingIcon = if (selected) {
+            { Icon(painterResource(R.drawable.ic_habit_check), null, Modifier.size(FilterChipDefaults.IconSize)) }
+        } else {
+            null
+        },
+        colors = FilterChipDefaults.filterChipColors(labelColor = clearColors.body),
+    )
 }
 
 @Composable
