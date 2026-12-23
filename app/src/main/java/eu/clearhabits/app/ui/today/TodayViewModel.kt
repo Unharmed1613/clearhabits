@@ -33,7 +33,7 @@ enum class TodayFilter { DUE, ALL }
 
 data class HabitItem(val habit: Habit, val goal: Goal, val status: DayStatus, val streaks: Streaks)
 
-/** [open], [done] and [all] are in the order of creation. */
+/** [open], [done] and [all] are in the order of creation, without archived habits. */
 data class TodayState(
     val loading: Boolean,
     val day: LocalDate,
@@ -95,7 +95,7 @@ class TodayViewModel(
         Surroundings(clock().toLocalDate(), weekStart(), notificationsAllowed(), filter)
 
     private fun stateOf(histories: List<HabitHistory>, eveningNotice: Boolean, now: Surroundings): TodayState {
-        val items = histories.map { history ->
+        val items = histories.filter { it.habit.archivedOn == null }.map { history ->
             HabitItem(
                 habit = history.habit,
                 goal = history.goals.goalOn(now.day),

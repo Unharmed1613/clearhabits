@@ -33,6 +33,13 @@ interface HabitDao {
     @Query("DELETE FROM habits WHERE id = :id")
     suspend fun delete(id: Long): Int
 
+    /** Returns how many habits were archived; one that already is stays as it is. */
+    @Query("UPDATE habits SET archivedOn = :day WHERE id = :id AND archivedOn IS NULL")
+    suspend fun archive(id: Long, day: String): Int
+
+    @Query("UPDATE habits SET archivedOn = NULL, remindedOn = :remindedOn WHERE id = :id")
+    suspend fun restore(id: Long, remindedOn: String?)
+
     @Query("SELECT id, remindedOn FROM habits")
     suspend fun reminded(): List<RemindedRow>
 

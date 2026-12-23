@@ -194,6 +194,37 @@ class RemindersTest {
     }
 
     @Test
+    fun archivingRemovesTheReminder() = runBlocking {
+        repository.archive(shown())
+        awaitReminders()
+    }
+
+    @Test
+    fun theEveningNoticeLeavesArchivedHabitsOut() = runBlocking {
+        settings.setEveningNotice(true)
+        val id = add()
+        add()
+        now = at("20:00")
+        reminders.refresh()
+        awaitEvening(2)
+
+        repository.archive(id)
+
+        awaitEvening(1)
+    }
+
+    @Test
+    fun theAlarmLeavesArchivedHabitsOut() = runBlocking {
+        add(reminder = "18:00")
+        val id = add(reminder = "08:00")
+        assertEquals(at("08:00").toInstant(), alarms.last())
+
+        repository.archive(id)
+
+        assertEquals(at("18:00").toInstant(), alarms.last())
+    }
+
+    @Test
     fun switchingTheReminderOffRemovesIt() = runBlocking {
         val history = repository.history(shown())!!
         repository.update(history.habit.copy(reminderTime = null), Goal.Daily)

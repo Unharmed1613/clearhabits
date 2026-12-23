@@ -15,7 +15,12 @@ data class Habit(
     val symbolKey: String,
     val reminderTime: LocalTime? = null,
     val createdAt: Instant,
+    /** The day it was ended, if it was; its streak stands still from then on. */
+    val archivedOn: LocalDate? = null,
 )
+
+/** The last day that counts: today, or the day the habit was archived if that is earlier. */
+fun Habit.lastDay(today: LocalDate): LocalDate = archivedOn?.let { minOf(it, today) } ?: today
 
 /** goals: sorted by validFrom, never empty. entries: value per day, checked = 1. */
 data class HabitHistory(

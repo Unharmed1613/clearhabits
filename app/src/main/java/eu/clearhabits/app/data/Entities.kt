@@ -29,6 +29,8 @@ data class HabitEntity(
     val remindedOn: String?,
     /** Milliseconds, UTC. */
     val createdAt: Long,
+    /** The last day of a habit that was ended. */
+    val archivedOn: String?,
 )
 
 @Entity(
@@ -70,6 +72,7 @@ private fun HabitEntity.toHabit() = Habit(
     symbolKey = symbol,
     reminderTime = reminderTime?.let(LocalTime::parse),
     createdAt = Instant.ofEpochMilli(createdAt),
+    archivedOn = archivedOn?.let(LocalDate::parse),
 )
 
 internal fun Habit.toEntity(remindedOn: LocalDate?) = HabitEntity(
@@ -81,6 +84,7 @@ internal fun Habit.toEntity(remindedOn: LocalDate?) = HabitEntity(
     reminderTime = reminderTime?.toString(),
     remindedOn = remindedOn?.toString(),
     createdAt = createdAt.toEpochMilli(),
+    archivedOn = archivedOn?.toString(),
 )
 
 private const val CHECK_OFF = "check_off"

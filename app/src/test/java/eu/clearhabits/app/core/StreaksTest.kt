@@ -129,6 +129,31 @@ class StreaksTest {
         assertEquals(days(0, 0), streaks(10 to Goal.Daily, checked = emptyList()))
     }
 
+    private fun archived(on: Int, vararg goals: Pair<Int, Goal>, checked: List<Int>) =
+        history(*goals, checked = checked)
+            .let { it.copy(habit = it.habit.copy(archivedOn = december(on))) }
+            .streaks(december(22), MONDAY)
+
+    @Test
+    fun theStreakOfAnArchivedHabitStandsStill() {
+        assertEquals(days(4, 4), archived(16, 10 to Goal.Daily, checked = (12..15).toList()))
+    }
+
+    @Test
+    fun onceRestoredTheDaysInTheArchiveAreMissed() {
+        assertEquals(days(0, 4), streaks(10 to Goal.Daily, checked = (12..15).toList()))
+    }
+
+    @Test
+    fun theStreakOfAnArchivedWeeklyGoalStandsStill() {
+        assertEquals(weeks(2, 2), archived(15, 0 to Goal.Weekly(2), checked = listOf(1, 2, 8, 9)))
+    }
+
+    @Test
+    fun anArchiveDayStillToComeChangesNothing() {
+        assertEquals(days(2, 2), archived(30, 10 to Goal.Daily, checked = listOf(20, 21)))
+    }
+
     @Test
     fun tenYearsAreFast() {
         val first = LocalDate.of(2016, 12, 22)

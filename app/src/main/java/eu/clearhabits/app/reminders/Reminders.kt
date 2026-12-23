@@ -33,7 +33,9 @@ class Reminders(
         val now = clock()
         val today = now.toLocalDate()
         val firstDay = weekStart()
-        val habits = repository.histories.first().map { it to it.statusOn(today, firstDay) }
+        val habits = repository.histories.first()
+            .filter { it.habit.archivedOn == null }
+            .map { it to it.statusOn(today, firstDay) }
         val openCount = habits.count { (_, status) -> status.needsAction }
         val remindedOn = repository.remindedOn()
 

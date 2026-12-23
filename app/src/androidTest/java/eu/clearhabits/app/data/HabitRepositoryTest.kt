@@ -200,6 +200,66 @@ class HabitRepositoryTest {
         assertEquals(4, changes)
     }
 
+    private suspend fun archivedOn(id: Long) = repository.history(id)!!.habit.archivedOn
+
+    @Test
+    fun archivingKeepsGoalsAndEntriesAndTheFirstDay() = runBlocking {
+        val id = repository.add(habit(), Goal.Daily)
+        repository.setChecked(id, december(22), true)
+        changes = 0
+
+        repository.archive(id)
+        assertEquals(1, changes)
+        now = at("2026-12-23T12:00")
+        repository.archive(id)
+
+        assertEquals(december(22), archivedOn(id))
+        assertEquals(1, changes)
+        assertEquals(listOf(DatedGoal(december(22), Goal.Daily)), goals(id))
+        assertEquals(mapOf(december(22) to 1.0), repository.history(id)!!.entries)
+    }
+
+    @Test
+    fun aChangeKeepsTheHabitArchived() = runBlocking {
+        val id = repository.add(habit(), Goal.Daily)
+        repository.archive(id)
+
+        change(id) { copy(name = "Jog", archivedOn = null) }
+
+        assertEquals(december(22), archivedOn(id))
+    }
+
+    @Test
+    fun restoringBringsNoReminderForATimeThatHasPassed() = runBlocking {
+        val morning = repository.add(habit(reminder = "08:00"), Goal.Daily)
+        val evening = repository.add(habit(reminder = "18:00"), Goal.Daily)
+        repository.archive(morning)
+        repository.archive(evening)
+        repository.markReminded(setOf(morning, evening), december(21))
+        changes = 0
+
+        repository.restore(morning)
+        repository.restore(evening)
+        assertEquals(2, changes)
+        repository.restore(evening)
+
+        assertEquals(2, changes)
+        assertNull(archivedOn(morning))
+        assertEquals(mapOf(morning to december(22), evening to null), repository.remindedOn())
+    }
+
+    @Test
+    fun aDeletedHabitIsNeitherArchivedNorRestored() = runBlocking {
+        val id = repository.add(habit(), Goal.Daily)
+        repository.delete(id)
+        changes = 0
+
+        repository.archive(id)
+        repository.restore(id)
+
+        assertEquals(0, changes)
+    }
+
     @Test
     fun habitsComeInTheOrderOfTheirCreation() = runBlocking {
         val later = repository.add(habit("B").copy(createdAt = Instant.ofEpochMilli(2)), Goal.Daily)

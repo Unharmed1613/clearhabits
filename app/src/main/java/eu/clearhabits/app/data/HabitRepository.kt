@@ -41,7 +41,7 @@ class HabitRepository(
         return id
     }
 
-    /** Keeps the time of creation. A new [goal] is valid from today on. */
+    /** Keeps the time of creation and whether it is archived. A new [goal] is valid from today on. */
     suspend fun update(habit: Habit, goal: Goal) = change {
         val rows = dao.rows(habit.id) ?: return@change false
         val stored = rows.toHistory()
@@ -51,7 +51,8 @@ class HabitRepository(
         val remindedOn =
             if (newGoal || habit.reminderTime != stored.habit.reminderTime) handledOn(habit.reminderTime, now)
             else rows.habit.remindedOn?.let(LocalDate::parse)
-        dao.update(habit.copy(createdAt = stored.habit.createdAt).toEntity(remindedOn))
+        val kept = stored.habit.run { habit.copy(createdAt = createdAt, archivedOn = archivedOn) }
+        dao.update(kept.toEntity(remindedOn))
         if (newGoal) {
             dao.deleteGoalsFrom(habit.id, today.toString())
             // Back to the goal from before today is as if it had never changed.
@@ -63,6 +64,17 @@ class HabitRepository(
     }
 
     suspend fun delete(id: Long) = change { dao.delete(id) > 0 }
+
+    /** Ends the habit today; nothing happens when it is gone or already archived. */
+    suspend fun archive(id: Long) = change { dao.archive(id, clock().toLocalDate().toString()) > 0 }
+
+    /** Takes [archive] back. The days in between count as missed. */
+    suspend fun restore(id: Long) = change {
+        val habit = dao.rows(id)?.toHistory()?.habit
+        if (habit?.archivedOn == null) return@change false
+        dao.restore(id, handledOn(habit.reminderTime, clock())?.toString())
+        true
+    }
 
     suspend fun setChecked(id: Long, day: LocalDate, checked: Boolean) = change {
         when {

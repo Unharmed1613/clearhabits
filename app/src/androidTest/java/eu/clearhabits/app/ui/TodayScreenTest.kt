@@ -169,6 +169,21 @@ class TodayScreenTest {
     }
 
     @Test
+    fun anArchivedHabitIsNowhereAndRemindsOfNothing() {
+        allowed = false
+        runBlocking {
+            fixture.repository.archive(fixture.add("Lesen", reminder = LocalTime.of(8, 0)))
+            fixture.add("Dehnen")
+        }
+        show()
+        compose.waitFor(circle("Dehnen"))
+
+        assertEquals(listOf("Dehnen") to emptyList<String>(), sections())
+        assertEquals(listOf("Dehnen"), model.state.value.all.map { it.habit.name })
+        assertTrue(!model.state.value.notificationsBlocked)
+    }
+
+    @Test
     fun theEveningNoticeRemindsToo() {
         allowed = false
         runBlocking { fixture.settings.setEveningNotice(true) }

@@ -10,7 +10,9 @@ data class Streaks(val current: Int, val unit: StreakUnit, val longestDays: Int,
 
 private enum class Period { FULFILLED, NEUTRAL, MISSED }
 
-fun HabitHistory.streaks(today: LocalDate, weekStart: DayOfWeek): Streaks {
+/** Up to [day], or to the day the habit was archived if that is earlier. */
+fun HabitHistory.streaks(day: LocalDate, weekStart: DayOfWeek): Streaks {
+    val today = habit.lastDay(day)
     val spans = goals.spans()
     val last = spans.indexOn(today)
     var current = 0
