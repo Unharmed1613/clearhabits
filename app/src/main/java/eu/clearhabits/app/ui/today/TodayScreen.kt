@@ -90,12 +90,12 @@ private fun HabitList(
     val list = rememberLazyListState()
     KeepPlace(list, state)
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        // Not as content padding: the rows would scroll through the clock of the status bar.
+        modifier = Modifier.fillMaxSize().padding(top = padding.calculateTopPadding()),
         state = list,
         contentPadding = PaddingValues(
             start = padding.calculateStartPadding(direction),
             end = padding.calculateEndPadding(direction),
-            top = padding.calculateTopPadding(),
             // So that the last circle can be scrolled out from under the button.
             bottom = padding.calculateBottomPadding() + 96.dp,
         ),
