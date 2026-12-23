@@ -78,6 +78,21 @@
         <item quantity="other">%d Wochen</item>
     </plurals>
 
+    <!-- History and archive -->
+    <string name="previous_month">Voriger Monat</string>
+    <string name="next_month">Nächster Monat</string>
+    <string name="archive">Archiv</string>
+    <string name="archive_verb">Archivieren</string>
+    <string name="restore">Wiederherstellen</string>
+    <string name="archived_on">Archiviert am %1$s</string>
+    <string name="archive_empty">Hier liegen beendete Gewohnheiten.</string>
+    <string name="longest_is">Längste Serie: %1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="one">%d Gewohnheit</item>
+        <item quantity="other">%d Gewohnheiten</item>
+    </plurals>
+
     <!-- Settings and info -->
     <string name="evening_notice">Abend-Hinweis</string>
     <string name="evening_notice_hint">Meldet sich nur, wenn noch etwas offen ist.</string>

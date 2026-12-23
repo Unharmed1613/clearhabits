@@ -51,6 +51,7 @@ data class TodayState(
     val open: List<HabitItem> = emptyList(),
     val done: List<HabitItem> = emptyList(),
     val all: List<HabitItem> = emptyList(),
+    val archivedCount: Int = 0,
     val notificationsBlocked: Boolean = false,
 )
 
@@ -104,7 +105,8 @@ class TodayViewModel(
         Surroundings(clock().toLocalDate(), weekStart(), notificationsAllowed(), filter)
 
     private fun stateOf(histories: List<HabitHistory>, eveningNotice: Boolean, now: Surroundings): TodayState {
-        val items = histories.filter { it.habit.archivedOn == null }.map { history ->
+        val (current, archived) = histories.partition { it.habit.archivedOn == null }
+        val items = current.map { history ->
             HabitItem(
                 habit = history.habit,
                 goal = history.goals.goalOn(now.day),
@@ -122,6 +124,7 @@ class TodayViewModel(
             open = items.filter { it.status.section == Section.OPEN },
             done = items.filter { it.status.section == Section.DONE },
             all = items,
+            archivedCount = archived.size,
             notificationsBlocked = anythingReminds && !now.notificationsAllowed,
         )
     }

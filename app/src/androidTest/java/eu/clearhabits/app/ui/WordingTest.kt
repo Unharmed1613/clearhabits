@@ -12,6 +12,7 @@ import java.time.DayOfWeek.FRIDAY
 import java.time.DayOfWeek.MONDAY
 import java.time.DayOfWeek.SUNDAY
 import java.time.DayOfWeek.WEDNESDAY
+import java.time.LocalDate
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -60,6 +61,15 @@ class WordingTest {
         assertEquals("1 day in a row", streakText(english, 1, StreakUnit.DAYS))
         assertEquals("12 days in a row", streakText(english, 12, StreakUnit.DAYS))
         assertEquals("4 weeks in a row", streakText(english, 4, StreakUnit.WEEKS))
+    }
+
+    @Test
+    fun aPeriodNamesTheFirstYearOnlyWhenItDiffers() {
+        val end = LocalDate.of(2026, 12, 22)
+        assertEquals("10. Dez. – 22. Dez. 2026", periodText(german, LocalDate.of(2026, 12, 10), end))
+        assertEquals("10. Dez. 2025 – 22. Dez. 2026", periodText(german, LocalDate.of(2025, 12, 10), end))
+        assertEquals("Dec 10 – Dec 22, 2026", periodText(english, LocalDate.of(2026, 12, 10), end))
+        assertEquals("22. Dezember 2026", dateText(german, end))
     }
 
     @Test

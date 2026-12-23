@@ -18,6 +18,8 @@ import androidx.navigation.navArgument
 import eu.clearhabits.app.App
 import eu.clearhabits.app.R
 import eu.clearhabits.app.reminders.NotificationAccess
+import eu.clearhabits.app.ui.archive.ArchiveScreen
+import eu.clearhabits.app.ui.archive.ArchiveViewModel
 import eu.clearhabits.app.ui.detail.DetailScreen
 import eu.clearhabits.app.ui.detail.DetailViewModel
 import eu.clearhabits.app.ui.edit.EditScreen
@@ -32,6 +34,7 @@ import eu.clearhabits.app.ui.today.TodayViewModel
 private const val TODAY = "today"
 private const val EDIT = "edit"
 private const val DETAIL = "detail"
+private const val ARCHIVE = "archive"
 private const val SETTINGS = "settings"
 private const val INFO = "info"
 private const val APACHE_LICENSE = "license/apache"
@@ -69,6 +72,7 @@ fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
                 model,
                 onAdd = { nav.open(entry, "$EDIT/0") },
                 onOpen = { nav.open(entry, "$DETAIL/$it") },
+                onArchive = { nav.open(entry, ARCHIVE) },
                 onSettings = { nav.open(entry, SETTINGS) },
             )
         }
@@ -89,6 +93,15 @@ fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
                 )
             }
             EditScreen(model, deviceWeekStart(app), onClose = { nav.close(entry) })
+        }
+        composable(ARCHIVE) { entry ->
+            val model = viewModel { ArchiveViewModel(app.repository, app::now) { deviceWeekStart(app) } }
+            ArchiveScreen(
+                model,
+                deviceWeekStart(app),
+                onBack = { nav.close(entry) },
+                onOpen = { nav.open(entry, "$DETAIL/$it") },
+            )
         }
         composable(SETTINGS) { entry ->
             val model = viewModel {

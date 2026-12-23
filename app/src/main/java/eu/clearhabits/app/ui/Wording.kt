@@ -8,6 +8,7 @@ import eu.clearhabits.app.core.StreakUnit
 import eu.clearhabits.app.core.Streaks
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
@@ -17,6 +18,16 @@ val Resources.locale: Locale get() = configuration.locales[0]
 
 /** Weekday, day and month, the way the language writes them. */
 fun dayText(res: Resources, day: LocalDate): String = dateFormat(res.locale, "EEEEMMMMd").format(day)
+
+fun dateText(res: Resources, day: LocalDate): String = dateFormat(res.locale, "yMMMMd").format(day)
+
+fun monthText(res: Resources, month: YearMonth): String = dateFormat(res.locale, "yMMMM").format(month)
+
+/** From when to when; the first year only where it differs. */
+fun periodText(res: Resources, from: LocalDate, to: LocalDate): String {
+    val start = dateFormat(res.locale, if (from.year == to.year) "MMMd" else "yMMMd").format(from)
+    return res.getString(R.string.period, start, dateFormat(res.locale, "yMMMd").format(to))
+}
 
 /** A date with the parts of [skeleton], in the order and with the signs of the language. */
 internal fun dateFormat(locale: Locale, skeleton: String): DateTimeFormatter = formats.getOrPut(locale to skeleton) {

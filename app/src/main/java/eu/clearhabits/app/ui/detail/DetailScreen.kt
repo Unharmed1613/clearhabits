@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,11 +41,13 @@ import eu.clearhabits.app.ui.HabitBadge
 import eu.clearhabits.app.ui.IconAction
 import eu.clearhabits.app.ui.Question
 import eu.clearhabits.app.ui.Subscreen
+import eu.clearhabits.app.ui.dateText
 import eu.clearhabits.app.ui.goalText
 import eu.clearhabits.app.ui.longestText
 import eu.clearhabits.app.ui.streakLength
 import eu.clearhabits.app.ui.theme.clearColors
 import eu.clearhabits.app.ui.timeText
+import java.time.LocalDate
 
 @Composable
 fun DetailScreen(viewModel: DetailViewModel, onBack: () -> Unit, onEdit: () -> Unit) {
@@ -62,8 +65,9 @@ fun DetailScreen(viewModel: DetailViewModel, onBack: () -> Unit, onEdit: () -> U
         onBack = onBack,
         actions = {
             if (shown != null) {
-                IconAction(R.drawable.ic_edit, stringResource(R.string.edit), onEdit)
-                MoreMenu(onDelete = { asking = true })
+                val archived = shown.habit.archivedOn != null
+                if (!archived) IconAction(R.drawable.ic_edit, stringResource(R.string.edit), onClick = onEdit)
+                MoreMenu(onArchive = if (archived) null else viewModel::archive, onDelete = { asking = true })
             }
         },
     ) { padding ->
@@ -73,8 +77,8 @@ fun DetailScreen(viewModel: DetailViewModel, onBack: () -> Unit, onEdit: () -> U
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(padding)
-                    .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
-            ) { Details(shown) }
+                    .padding(bottom = 24.dp),
+            ) { Details(shown, viewModel) }
         }
     }
     if (asking && shown != null) {
@@ -92,11 +96,20 @@ fun DetailScreen(viewModel: DetailViewModel, onBack: () -> Unit, onEdit: () -> U
 }
 
 @Composable
-private fun MoreMenu(onDelete: () -> Unit) {
+private fun MoreMenu(onArchive: (() -> Unit)?, onDelete: () -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconAction(R.drawable.ic_more, stringResource(R.string.more_options)) { open = true }
         DropdownMenu(open, onDismissRequest = { open = false }) {
+            if (onArchive != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.archive_verb)) },
+                    onClick = {
+                        open = false
+                        onArchive()
+                    },
+                )
+            }
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.delete), color = clearColors.error) },
                 onClick = {
@@ -109,11 +122,12 @@ private fun MoreMenu(onDelete: () -> Unit) {
 }
 
 @Composable
-private fun Details(state: DetailState.Shown) {
+private fun Details(state: DetailState.Shown, viewModel: DetailViewModel) {
     val res = LocalResources.current
     val context = LocalContext.current
+    val sides = Modifier.padding(horizontal = 20.dp)
     Row(
-        modifier = Modifier.padding(bottom = 24.dp),
+        modifier = sides,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -125,14 +139,36 @@ private fun Details(state: DetailState.Shown) {
             color = clearColors.heading,
         )
     }
-    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    state.habit.archivedOn?.let { ArchivedNote(it, viewModel::restore) }
+    Row(
+        modifier = sides.padding(top = 24.dp).height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         val card = Modifier.weight(1f).fillMaxHeight()
         Value(R.string.current_streak, state.streaks.run { streakLength(res, current, unit) }, card)
         Value(R.string.longest_streak, longestText(res, state.streaks), card)
     }
-    Fact(R.string.goal, goalText(res, state.goal, state.weekStart))
-    val reminder = state.habit.reminderTime
-    Fact(R.string.reminder, reminder?.let { timeText(context, it) } ?: stringResource(R.string.off))
+    // Narrower sides, so that a day is 48 dp wide on a screen of 360 dp.
+    MonthCalendar(state, viewModel::showMonth, viewModel::setChecked, Modifier.padding(horizontal = 12.dp).padding(top = 16.dp))
+    Column(sides) {
+        Fact(R.string.goal, goalText(res, state.goal, state.weekStart))
+        val reminder = state.habit.reminderTime
+        Fact(R.string.reminder, reminder?.let { timeText(context, it) } ?: stringResource(R.string.off))
+    }
+}
+
+@Composable
+private fun ArchivedNote(day: LocalDate, onRestore: () -> Unit) {
+    Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp)) {
+        Text(
+            text = stringResource(R.string.archived_on, dateText(LocalResources.current, day)),
+            style = MaterialTheme.typography.bodyLarge,
+            color = clearColors.body,
+        )
+        OutlinedButton(onClick = onRestore, modifier = Modifier.padding(top = 4.dp)) {
+            Text(stringResource(R.string.restore), color = clearColors.mark)
+        }
+    }
 }
 
 @Composable

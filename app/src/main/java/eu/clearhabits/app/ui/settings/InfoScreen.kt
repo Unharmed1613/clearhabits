@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import eu.clearhabits.app.BuildConfig
 import eu.clearhabits.app.R
+import eu.clearhabits.app.ui.LinkRow
 import eu.clearhabits.app.ui.SectionHeading
 import eu.clearhabits.app.ui.Subscreen
 import eu.clearhabits.app.ui.theme.clearColors

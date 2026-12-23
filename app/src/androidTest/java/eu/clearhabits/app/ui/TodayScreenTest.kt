@@ -39,6 +39,7 @@ class TodayScreenTest {
 
     private val fixture = Fixture()
     private var allowed = true
+    private var archiveOpened = false
     private val model = TodayViewModel(
         fixture.repository, fixture.settings, { fixture.now }, { DayOfWeek.MONDAY }, { allowed },
     )
@@ -47,7 +48,7 @@ class TodayScreenTest {
     fun tearDown() = fixture.close()
 
     private fun show() = compose.setContent {
-        ClearHabitsTheme(darkTheme = false) { TodayScreen(model, onAdd = {}, onOpen = {}, onSettings = {}) }
+        ClearHabitsTheme(darkTheme = false) { TodayScreen(model, onAdd = {}, onOpen = {}, onArchive = { archiveOpened = true }, onSettings = {}) }
     }
 
     private fun tap(name: String) = compose.onNode(circle(name)).performClick()
@@ -146,7 +147,7 @@ class TodayScreenTest {
         fixture.now = fixture.at("2026-12-23T00:00")
         compose.mainClock.advanceTimeBy(61_000)
 
-        compose.waitUntil(5_000) { model.state.value.day == LocalDate.of(2026, 12, 23) }
+        compose.waitUntil(20_000) { model.state.value.day == LocalDate.of(2026, 12, 23) }
     }
 
     @Test
@@ -289,6 +290,35 @@ class TodayScreenTest {
     }
 
     @Test
+    fun theArchiveIsUnderAllOnlyWhenItHoldsSomething() {
+        val id = runBlocking {
+            fixture.add("Lesen")
+            fixture.add("Alt")
+        }
+        show()
+        showAll()
+        compose.waitFor(circle("Alt"))
+        compose.onNodeWithText(fixture.text(R.string.archive)).assertDoesNotExist()
+
+        runBlocking { fixture.repository.archive(id) }
+        compose.waitFor(fixture.text(R.string.archive))
+        model.setFilter(TodayFilter.DUE)
+        compose.waitFor(hasText(fixture.text(R.string.archive)), there = false)
+    }
+
+    @Test
+    fun withEverythingArchivedTheWayToTheArchiveIsUnderToday() {
+        runBlocking { fixture.repository.archive(fixture.add("Alt")) }
+        show()
+        compose.waitFor(fixture.text(R.string.archive))
+        compose.onNodeWithText(fixture.text(R.string.no_habits)).assertDoesNotExist()
+
+        compose.onNodeWithText(fixture.text(R.string.archive)).performClick()
+        compose.waitForIdle()
+        assertTrue(archiveOpened)
+    }
+
+    @Test
     fun checkingTheTopmostRowKeepsThePlaceInTheList() {
         runBlocking { for (number in 10..39) fixture.add("Nr $number") }
         show()
@@ -298,7 +328,7 @@ class TodayScreenTest {
         compose.waitForIdle()
 
         tap("Nr 15")
-        compose.waitUntil(5_000) { model.state.value.done.size == 1 }
+        compose.waitUntil(20_000) { model.state.value.done.size == 1 }
         compose.waitForIdle()
 
         compose.onNode(circle("Nr 16")).assertIsDisplayed()

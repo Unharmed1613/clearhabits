@@ -72,7 +72,7 @@ fun Subscreen(
                     .padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconAction(R.drawable.ic_back, stringResource(R.string.back), onBack)
+                IconAction(R.drawable.ic_back, stringResource(R.string.back), onClick = onBack)
                 Text(
                     text = title,
                     modifier = Modifier
@@ -94,9 +94,10 @@ fun Subscreen(
 }
 
 @Composable
-fun IconAction(@DrawableRes icon: Int, label: String, onClick: () -> Unit) {
-    IconButton(onClick = onClick) {
-        Icon(painterResource(icon), contentDescription = label, tint = clearColors.heading)
+fun IconAction(@DrawableRes icon: Int, label: String, enabled: Boolean = true, onClick: () -> Unit) {
+    IconButton(onClick = onClick, enabled = enabled) {
+        val tint = clearColors.heading.copy(alpha = if (enabled) 1f else 0.38f)
+        Icon(painterResource(icon), contentDescription = label, tint = tint)
     }
 }
 
@@ -137,6 +138,22 @@ fun HabitBadge(habit: Habit, modifier: Modifier = Modifier, size: Dp = 28.dp) {
         modifier = modifier.size(size),
         tint = habitColor(habit.colorKey).shade,
     )
+}
+
+/** One line to tap, which leads somewhere else. */
+@Composable
+fun LinkRow(title: String, value: String? = null, onClick: () -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 20.dp, vertical = 8.dp)
+            .wrapContentHeight(),
+    ) {
+        Text(title, style = MaterialTheme.typography.bodyLarge, color = clearColors.heading)
+        value?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = clearColors.mark) }
+    }
 }
 
 /** A switch with its label; [hint] says what it does. */

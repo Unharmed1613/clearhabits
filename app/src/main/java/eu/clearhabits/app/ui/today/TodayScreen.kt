@@ -1,6 +1,7 @@
 package eu.clearhabits.app.ui.today
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -31,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -42,13 +44,20 @@ import androidx.lifecycle.repeatOnLifecycle
 import eu.clearhabits.app.R
 import eu.clearhabits.app.ui.ChoiceChip
 import eu.clearhabits.app.ui.IconAction
+import eu.clearhabits.app.ui.LinkRow
 import eu.clearhabits.app.ui.NotificationsOffHint
 import eu.clearhabits.app.ui.SectionHeading
 import eu.clearhabits.app.ui.dayText
 import eu.clearhabits.app.ui.theme.clearColors
 
 @Composable
-fun TodayScreen(viewModel: TodayViewModel, onAdd: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> Unit) {
+fun TodayScreen(
+    viewModel: TodayViewModel,
+    onAdd: () -> Unit,
+    onOpen: (Long) -> Unit,
+    onArchive: () -> Unit,
+    onSettings: () -> Unit,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(viewModel, lifecycle) {
@@ -67,7 +76,7 @@ fun TodayScreen(viewModel: TodayViewModel, onAdd: () -> Unit, onOpen: (Long) -> 
         containerColor = clearColors.page,
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { padding ->
-        HabitList(state, viewModel, padding, onOpen, onSettings)
+        HabitList(state, viewModel, padding, onOpen, onArchive, onSettings)
     }
 }
 
@@ -81,6 +90,7 @@ private fun HabitList(
     viewModel: TodayViewModel,
     padding: PaddingValues,
     onOpen: (Long) -> Unit,
+    onArchive: () -> Unit,
     onSettings: () -> Unit,
 ) {
     val direction = LocalLayoutDirection.current
@@ -104,6 +114,13 @@ private fun HabitList(
             }
         }
         if (!state.loading) habits(state, viewModel, onOpen)
+        // With every habit archived, the way there is on the first screen already.
+        if (state.archivedCount > 0 && (state.filter == TodayFilter.ALL || state.all.isEmpty())) {
+            item(key = "archive") {
+                val count = pluralStringResource(R.plurals.habits, state.archivedCount, state.archivedCount)
+                Box(Modifier.animateItem()) { LinkRow(stringResource(R.string.archive), count, onArchive) }
+            }
+        }
     }
 }
 
@@ -138,7 +155,7 @@ private fun LazyListScope.habits(state: TodayState, viewModel: TodayViewModel, o
         )
     }
     when {
-        state.all.isEmpty() -> message(R.string.no_habits)
+        state.all.isEmpty() -> message(if (state.archivedCount == 0) R.string.no_habits else R.string.nothing_due)
         state.filter == TodayFilter.ALL -> rows(state.all, showAll = true)
         else -> {
             if (state.open.isEmpty()) message(if (state.done.isEmpty()) R.string.nothing_due else R.string.all_done)
@@ -177,7 +194,7 @@ private fun Header(state: TodayState, onFilter: (TodayFilter) -> Unit, onSetting
                     color = clearColors.body,
                 )
             }
-            IconAction(R.drawable.ic_settings, stringResource(R.string.settings), onSettings)
+            IconAction(R.drawable.ic_settings, stringResource(R.string.settings), onClick = onSettings)
         }
         Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChoice(R.string.today, state.filter == TodayFilter.DUE) { onFilter(TodayFilter.DUE) }

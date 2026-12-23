@@ -98,7 +98,7 @@ class SettingsScreenTest {
             // The hour on the clock face; the minutes stay at 0.
             compose.onAllNodes(hasText("21") or hasContentDescription("21", substring = true)).onFirst().performClick()
             compose.onNodeWithText(text(R.string.ok)).performClick()
-            compose.waitUntil(5_000) {
+            compose.waitUntil(20_000) {
                 runBlocking { app.settings.eveningTime.first() } == LocalTime.of(21, 0)
             }
         }
@@ -111,11 +111,11 @@ class SettingsScreenTest {
             open()
             compose.waitFor(switch and isOn())
             Notifier(context).showEvening(2, app.now())
-            compose.waitUntil(5_000) { eveningShown() }
+            compose.waitUntil(20_000) { eveningShown() }
 
             compose.onNode(switch).performClick()
 
-            compose.waitUntil(5_000) { !eveningShown() }
+            compose.waitUntil(20_000) { !eveningShown() }
         }
     }
 

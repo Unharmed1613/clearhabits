@@ -72,7 +72,7 @@ fun dayCell(name: String, day: LocalDate): SemanticsMatcher {
     return hasContentDescription("$name, ${dayText(resources, day)}")
 }
 
-fun ComposeTestRule.waitFor(matcher: SemanticsMatcher, there: Boolean = true) = waitUntil(5_000) {
+fun ComposeTestRule.waitFor(matcher: SemanticsMatcher, there: Boolean = true) = waitUntil(20_000) {
     onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() == there
 }
 

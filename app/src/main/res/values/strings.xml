@@ -80,6 +80,21 @@
         <item quantity="other">%d weeks</item>
     </plurals>
 
+    <!-- History and archive -->
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="archive">Archive</string>
+    <string name="archive_verb">Archive</string>
+    <string name="restore">Restore</string>
+    <string name="archived_on">Archived on %1$s</string>
+    <string name="archive_empty">Habits you have ended are kept here.</string>
+    <string name="longest_is">Longest streak: %1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="one">%d habit</item>
+        <item quantity="other">%d habits</item>
+    </plurals>
+
     <!-- Settings and info -->
     <string name="evening_notice">Evening notice</string>
     <string name="evening_notice_hint">Only comes when something is still open.</string>
