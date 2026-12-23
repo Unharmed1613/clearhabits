@@ -17,6 +17,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -103,13 +104,16 @@ private fun RecentDays(item: HabitItem, onCheckDay: (LocalDate, Boolean) -> Unit
     val locale = LocalResources.current.locale
     Row(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
         for (cell in item.recent) {
-            DayCellView(
-                habit = item.habit,
-                cell = cell,
-                label = cell.day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale),
-                onCheck = { onCheckDay(cell.day, it) },
-                modifier = Modifier.weight(1f),
-            )
+            // By its day, so that a tap across midnight stays with the day it began on.
+            key(cell.day) {
+                DayCellView(
+                    habit = item.habit,
+                    cell = cell,
+                    label = cell.day.dayOfWeek.getDisplayName(TextStyle.SHORT, locale),
+                    onCheck = { onCheckDay(cell.day, it) },
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
     }
 }

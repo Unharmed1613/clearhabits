@@ -84,6 +84,15 @@ class ExportFormatTest {
     }
 
     @Test
+    fun entriesMayBeMissingOrNull() {
+        val entries = "\"entries\": { \"2026-12-16\": 1.0 }"
+        for (text in listOf(with(entries, "\"entries\": null"), with(",\n      $entries", ""))) {
+            val file = (decodeExport(text) as DecodeResult.Ok).file
+            assertEquals(listOf(run.copy(entries = emptyMap())), file.toHistories())
+        }
+    }
+
+    @Test
     fun goalsComeInTheOrderOfTheirDays() {
         val text = with("\"goals\": [", "\"goals\": [ { \"validFrom\": \"2026-12-20\", \"goal\": \"daily\" },")
         val goals = (decodeExport(text) as DecodeResult.Ok).file.toHistories().single().goals

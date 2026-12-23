@@ -12,8 +12,8 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
-/** Far more than a lifetime of habits; a larger file is something else, such as a video. */
-const val MAX_IMPORT_BYTES = 32 * 1024 * 1024
+/** Twenty years with thirty habits; a larger file is something else, such as a video. */
+const val MAX_IMPORT_BYTES = 8 * 1024 * 1024
 
 /** Writes everything to files people have chosen, and reads it back. */
 class Backup(
@@ -39,18 +39,24 @@ class Backup(
 
     /** Null when the file could not be read. Changes nothing in the app. */
     suspend fun read(uri: Uri): DecodeResult? = withContext(Dispatchers.IO) {
-        attempt {
-            resolver.openInputStream(uri)?.use { input ->
-                input.textOfObject()?.let(::decodeExport) ?: DecodeResult.NotABackup
+        try {
+            attempt {
+                resolver.openInputStream(uri)?.use { input ->
+                    input.textOfObject()?.let(::decodeExport) ?: DecodeResult.NotABackup
+                }
             }
+        } catch (_: OutOfMemoryError) {
+            // Text of another kind can take many times its size once it is taken apart.
+            DecodeResult.NotABackup
         }
     }
 
     /** Puts a [file] from [read] in the place of all habits and of the evening notice. */
     suspend fun import(file: ExportFile) = withContext(NonCancellable) {
-        repository.replaceAll(file.toHistories())
+        val histories = file.toHistories()
+        // First, as the new habits lead to new reminders: the old evening notice might come for them.
         settings.setEvening(file.settings.eveningNotice, file.eveningTime())
-        // Once more after the repository did so, now that the settings are new too.
+        repository.replaceAll(histories)
         refreshReminders()
     }
 
@@ -64,12 +70,12 @@ class Backup(
             } != null
         }
 
-    /** Null also when the file is gone or no longer open to this app. */
+    /** Null when the file is gone or not open to this app, or its provider fails in a way of its own. */
     private inline fun <T> attempt(access: () -> T): T? = try {
         access()
     } catch (_: IOException) {
         null
-    } catch (_: SecurityException) {
+    } catch (_: RuntimeException) {
         null
     }
 }
@@ -78,7 +84,7 @@ class Backup(
  * The whole text, or null when it is too long or does not begin like a JSON object. Photos and videos
  * are told by their first bytes, before they fill the memory.
  */
-private fun InputStream.textOfObject(): String? {
+internal fun InputStream.textOfObject(): String? {
     val bytes = ByteArrayOutputStream()
     val buffer = ByteArray(64 * 1024)
     while (true) {

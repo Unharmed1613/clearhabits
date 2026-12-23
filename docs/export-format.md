@@ -71,8 +71,8 @@ Streaks are computed (ADR 0002). Which reminders have been shown is state of the
 
 ## Import
 
-Importing replaces all habits in one transaction, then the settings. A file that is not valid JSON, has a
-higher `formatVersion` or contains an invalid value changes nothing. Files above 32 MB are not read.
+Importing takes over the settings and replaces all habits in one transaction. A file that is not valid JSON, has a
+higher `formatVersion` or contains an invalid value changes nothing. Files above 8 MB are not read.
 
 ## CSV
 

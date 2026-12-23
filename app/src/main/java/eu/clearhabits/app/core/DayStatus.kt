@@ -25,7 +25,8 @@ fun HabitHistory.statusOn(day: LocalDate, weekStart: DayOfWeek): DayStatus {
         val spans = goals.spans()
         val countingFrom = minOf(spans[spans.indexOn(day)].from, day)
         val start = startOfWeek(day, weekStart)
-        val week = WeekProgress(checkedDays(maxOf(start, countingFrom), start.plusDays(6)), goal.times)
+        // Not to the end of the week: entries from the future, made with a wrong clock, do not count.
+        val week = WeekProgress(checkedDays(maxOf(start, countingFrom), day), goal.times)
         return DayStatus(if (week.done >= week.times) Section.DONE else Section.OPEN, checked, week)
     }
     val section = when {

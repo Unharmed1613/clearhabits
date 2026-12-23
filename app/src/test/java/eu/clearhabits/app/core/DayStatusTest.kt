@@ -46,6 +46,12 @@ class DayStatusTest {
     }
 
     @Test
+    fun entriesFromTheFutureDoNotCountForTheWeek() {
+        val ahead = history(1 to Goal.Weekly(2), checked = listOf(23, 24))
+        check(ahead, OPEN, false, WeekProgress(0, 2), needsAction = true)
+    }
+
+    @Test
     fun entriesFromBeforeTheChangeToWeeksDoNotCount() {
         val changed = history(1 to Goal.Daily, 22 to Goal.Weekly(3), checked = listOf(21, 22))
         check(changed, OPEN, true, WeekProgress(1, 3), needsAction = false)

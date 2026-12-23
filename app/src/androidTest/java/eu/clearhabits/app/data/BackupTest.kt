@@ -1,6 +1,12 @@
 package eu.clearhabits.app.data
 
+import android.content.ContentProvider
+import android.content.ContentResolver
+import android.content.ContentValues
+import android.database.Cursor
 import android.net.Uri
+import android.os.Build
+import android.os.ParcelFileDescriptor
 import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import eu.clearhabits.app.core.Goal
@@ -16,6 +22,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -70,6 +77,50 @@ class BackupTest {
     }
 
     @Test
+    fun theRemindersNeverSeeTheOldEveningNoticeWithTheNewHabits() = runBlocking {
+        fixture.add("Run")
+        check(backup.exportJson(Uri.fromFile(file)))
+        fixture.settings.setEvening(true, LocalTime.of(20, 0))
+        val seen = mutableListOf<Boolean>()
+        fixture.onChanged = { seen += fixture.settings.eveningNotice.first() }
+
+        backup.import((backup.read(Uri.fromFile(file)) as DecodeResult.Ok).file)
+
+        assertEquals(listOf(false), seen)
+    }
+
+    /** A document provider whose files fail with [error] when they are opened. */
+    private class Failing(private val error: Throwable) : ContentProvider() {
+        override fun onCreate() = true
+        override fun getType(uri: Uri): String? = null
+        override fun insert(uri: Uri, values: ContentValues?): Uri? = null
+        override fun delete(uri: Uri, where: String?, args: Array<String>?) = 0
+        override fun update(uri: Uri, values: ContentValues?, where: String?, args: Array<String>?) = 0
+        override fun query(uri: Uri, columns: Array<String>?, where: String?, args: Array<String>?, order: String?): Cursor? =
+            null
+        override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor = throw error
+    }
+
+    private fun backupOver(error: Throwable) = Backup(
+        ContentResolver.wrap(Failing(error)), fixture.repository, fixture.settings, {}, { fixture.now },
+    )
+
+    @Test
+    fun aProviderThatFailsInItsOwnWayIsReported() = runBlocking {
+        assumeTrue(Build.VERSION.SDK_INT >= 29)
+        for (error in listOf(IllegalArgumentException("mode"), UnsupportedOperationException(), IllegalStateException())) {
+            assertNull("$error", backupOver(error).read("content://test/x".toUri()))
+            assertFalse("$error", backupOver(error).exportJson("content://test/x".toUri()))
+        }
+    }
+
+    @Test
+    fun aFileThatFillsTheMemoryIsNotABackup() = runBlocking {
+        assumeTrue(Build.VERSION.SDK_INT >= 29)
+        assertEquals(DecodeResult.NotABackup, backupOver(OutOfMemoryError()).read("content://test/x".toUri()))
+    }
+
+    @Test
     fun nothingOfALongerFileIsLeft() = runBlocking {
         file.writeText("x".repeat(100_000))
         fixture.add("Run", daysAgo = 0)
@@ -89,7 +140,7 @@ class BackupTest {
 
     @Test
     fun aFileThatIsTooLargeIsNotABackup() = runBlocking {
-        file.writeText("{}")
+        check(backup.exportJson(Uri.fromFile(file)))
         java.io.RandomAccessFile(file, "rw").use { it.setLength(MAX_IMPORT_BYTES + 1L) }
         assertEquals(DecodeResult.NotABackup, backup.read(Uri.fromFile(file)))
     }

@@ -37,7 +37,7 @@ data class ExportHabit(
     val archivedOn: String? = null,
     val goals: List<ExportGoal>,
     /** Value per day, checked = 1. */
-    val entries: Map<String, Double> = emptyMap(),
+    val entries: Map<String, Double>? = null,
 )
 
 /** [goal] as in [eu.clearhabits.app.core.Goal.toText]. */
@@ -117,6 +117,7 @@ private fun ExportHabit.toHistory(): HabitHistory {
     require(name.isNotBlank()) { "No name" }
     require(goals.isNotEmpty()) { "No goal" }
     require(goals.distinctBy { it.validFrom }.size == goals.size) { "Two goals from the same day" }
+    val entries = entries.orEmpty()
     require(entries.values.all { it > 0 && it.isFinite() }) { "An entry without a value" }
     val created = Instant.parse(createdAt)
     requireKnownTime(created.atOffset(ZoneOffset.UTC).toLocalDate())

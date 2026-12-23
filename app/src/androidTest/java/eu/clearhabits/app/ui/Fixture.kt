@@ -37,7 +37,8 @@ class Fixture : AutoCloseable {
     private val file = File(context.cacheDir, "test-${UUID.randomUUID()}.preferences_pb")
     private val db = Room.inMemoryDatabaseBuilder(context, HabitsDb::class.java).build()
     val settings = Settings(PreferenceDataStoreFactory.create(scope = scope) { file }) { now }
-    val repository = HabitRepository(db, { now }, onChanged = {})
+    var onChanged: suspend () -> Unit = {}
+    val repository = HabitRepository(db, { now }, onChanged = { onChanged() })
 
     override fun close() {
         db.close()
