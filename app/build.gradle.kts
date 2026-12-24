@@ -89,6 +89,8 @@ dependencies {
     implementation(libs.datastore.preferences)
     implementation(libs.coroutines.android)
     implementation(libs.serialization.json)
+    implementation(libs.reorderable)
+    implementation(libs.androidx.core.remoteviews)
 
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)

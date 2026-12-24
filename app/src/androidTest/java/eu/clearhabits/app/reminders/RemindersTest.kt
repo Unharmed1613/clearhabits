@@ -175,6 +175,36 @@ class RemindersTest {
         assertEquals(16 * 60 * 60 * 1000L, notification.timeoutAfter)
     }
 
+    private fun buttons(tag: String): List<String> =
+        manager.activeNotifications.single { it.tag == tag }.notification.actions.orEmpty().map { it.title.toString() }
+
+    @Test
+    fun onlyTheReminderCanBeCheckedOff() = runBlocking {
+        settings.setEveningNotice(true)
+        shown()
+        now = at("20:00")
+        reminders.refresh()
+        awaitEvening(1)
+
+        assertEquals(listOf(context.getString(R.string.check_off)), buttons("reminder"))
+        assertEquals(emptyList<String>(), buttons("evening"))
+    }
+
+    @Test
+    fun aCheckFromOutsideRemovesTheReminderAndCountsForTheEvening() = runBlocking {
+        settings.setEveningNotice(true)
+        val id = shown()
+        add()
+        now = at("20:00")
+        reminders.refresh()
+        awaitEvening(2)
+
+        repository.record(Check(id, today, true))
+
+        awaitReminders()
+        awaitEvening(1)
+    }
+
     @Test
     fun aWeeklyGoalShowsHowFarTheWeekIs() = runBlocking {
         shown(Goal.Weekly(3))

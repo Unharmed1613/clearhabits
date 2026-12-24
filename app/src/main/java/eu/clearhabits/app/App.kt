@@ -29,14 +29,14 @@ class App : Application() {
 
     val repository: HabitRepository by lazy {
         val db = Room.databaseBuilder(this, HabitsDb::class.java, "habits.db").build()
-        HabitRepository(db, ::now, onChanged = { reminders.refresh() })
+        HabitRepository(db, ::now, onChanged = { refreshAll() })
     }
 
     val reminders: Reminders by lazy {
         Reminders(repository, settings, Notifier(this), ReminderAlarm(this), ::now) { deviceWeekStart(this) }
     }
 
-    val backup by lazy { Backup(contentResolver, repository, settings, reminders::refresh, ::now) }
+    val backup by lazy { Backup(contentResolver, repository, settings, ::refreshAll, ::now) }
 
     override fun onCreate() {
         super.onCreate()

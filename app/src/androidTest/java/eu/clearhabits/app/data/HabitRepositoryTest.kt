@@ -344,4 +344,37 @@ class HabitRepositoryTest {
 
         assertEquals(0, changes)
     }
+
+    @Test
+    fun aDeletedHabitComesBackAsItWas() = runBlocking {
+        val (a, b, c) = addAll("A", "B", "C")
+        now = at("2026-12-23T12:00")
+        change(b, Goal.Weekly(3))
+        for (day in 21..23) repository.setChecked(b, december(day), true)
+        repository.markReminded(setOf(b), december(23))
+        repository.reorder(listOf(c, b, a))
+        repository.archive(b)
+        val before = repository.histories.first() to repository.remindedOn()
+        changes = 0
+
+        val deleted = repository.delete(b)!!
+        assertEquals(listOf("C", "A"), names())
+        repository.putBack(deleted)
+
+        assertEquals(before, repository.histories.first() to repository.remindedOn())
+        assertEquals(2, changes)
+        repository.putBack(deleted)
+        assertEquals(before.first, repository.histories.first())
+        assertEquals(2, changes)
+    }
+
+    @Test
+    fun deletingWhatIsGoneGivesNothingToPutBack() = runBlocking {
+        val (id) = addAll("A")
+        repository.delete(id)
+        changes = 0
+
+        assertNull(repository.delete(id))
+        assertEquals(0, changes)
+    }
 }

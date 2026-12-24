@@ -42,7 +42,7 @@ data class HabitItem(
     val recent: List<DayCell>,
 )
 
-/** [open], [done] and [all] are in the order of creation, without archived habits. */
+/** [open], [done] and [all] are in the order people gave them, without archived habits. */
 data class TodayState(
     val loading: Boolean,
     val day: LocalDate,
@@ -83,9 +83,22 @@ class TodayViewModel(
 
     fun setFilter(filter: TodayFilter) = surroundings.update { it.copy(filter = filter) }
 
+    /** The large circle: the row may move away, so a check can be taken back below it. */
+    fun checkToday(id: Long, day: LocalDate, checked: Boolean) {
+        viewModelScope.launch {
+            repository.setChecked(id, day, checked)
+            if (checked) undo.offer(UndoMessage.CHECKED) { repository.setChecked(id, day, false) } else undo.withdraw()
+        }
+    }
+
     /** [day] is the one the screen showed when it was tapped. */
     fun setChecked(id: Long, day: LocalDate, checked: Boolean) {
         viewModelScope.launch { repository.setChecked(id, day, checked) }
+    }
+
+    /** [ids] are those of [TodayState.all], in their new order. */
+    fun reorder(ids: List<Long>) {
+        viewModelScope.launch { repository.reorder(ids) }
     }
 
     /** Renews what may have changed outside of the app. */

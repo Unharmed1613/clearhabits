@@ -27,6 +27,10 @@
             android:exported="false" />
 
         <receiver
+            android:name=".reminders.CheckReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".reminders.RescheduleReceiver"
             android:exported="false">
             <intent-filter>

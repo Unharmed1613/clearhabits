@@ -43,6 +43,7 @@ private val LIBRARIES = listOf(
     "Guava ListenableFuture" to APACHE,
     "JSpecify" to APACHE,
     "Okio" to APACHE,
+    "Reorderable (Calvin Liang)" to APACHE,
     "Protocol Buffers (AndroidX DataStore)" to "BSD 3-Clause",
 )
 

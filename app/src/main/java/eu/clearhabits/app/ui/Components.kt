@@ -87,6 +87,7 @@ fun Subscreen(
                 actions()
             }
         },
+        snackbarHost = { UndoBar() },
         containerColor = clearColors.page,
         contentWindowInsets = WindowInsets.safeDrawing,
         content = content,

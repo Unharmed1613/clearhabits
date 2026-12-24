@@ -24,7 +24,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
@@ -44,7 +46,8 @@ import java.time.format.TextStyle
 
 /**
  * One habit: the row opens it, the circle at its end checks it off or takes that back. [showAll]
- * adds its goal and the days before today.
+ * adds its goal and the days before today. [dragHandle] goes on the part that opens the habit;
+ * [onMoveUp] and [onMoveDown] do the same for TalkBack and are null where there is no way.
  */
 @Composable
 fun HabitRow(
@@ -55,8 +58,16 @@ fun HabitRow(
     onCheckDay: (LocalDate, Boolean) -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
+    dragHandle: Modifier = Modifier,
+    lifted: Boolean = false,
+    onMoveUp: (() -> Unit)? = null,
+    onMoveDown: (() -> Unit)? = null,
 ) {
     val res = LocalResources.current
+    val moves = listOfNotNull(
+        onMoveUp?.let { moveAction(stringResource(R.string.move_up), it) },
+        onMoveDown?.let { moveAction(stringResource(R.string.move_down), it) },
+    )
     val details = listOfNotNull(
         goalText(res, item.goal, weekStart).takeIf { showAll },
         item.status.week?.let { stringResource(R.string.progress, it.done, it.times) },
@@ -66,6 +77,7 @@ fun HabitRow(
         modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 3.dp),
         shape = RoundedCornerShape(12.dp),
         color = clearColors.raised,
+        shadowElevation = if (lifted) 6.dp else 0.dp,
     ) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -73,6 +85,9 @@ fun HabitRow(
                     modifier = Modifier
                         .weight(1f)
                         .clickable(role = Role.Button, onClick = onOpen)
+                        .semantics { if (moves.isNotEmpty()) customActions = moves }
+                        // Further in than the click, so that letting go after a long press is none.
+                        .then(dragHandle)
                         .heightIn(min = 64.dp)
                         .padding(start = 16.dp, top = 10.dp, bottom = 10.dp),
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -96,6 +111,11 @@ fun HabitRow(
             if (showAll && item.recent.any { it.mark != DayMark.OUTSIDE }) RecentDays(item, onCheckDay)
         }
     }
+}
+
+private fun moveAction(label: String, move: () -> Unit) = CustomAccessibilityAction(label) {
+    move()
+    true
 }
 
 /** The six days before today; the circle above is the seventh. */

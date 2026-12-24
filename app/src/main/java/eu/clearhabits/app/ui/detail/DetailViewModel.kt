@@ -12,11 +12,15 @@ import eu.clearhabits.app.core.lastDay
 import eu.clearhabits.app.core.monthDays
 import eu.clearhabits.app.core.streaks
 import eu.clearhabits.app.data.HabitRepository
+import eu.clearhabits.app.ui.NoUndo
+import eu.clearhabits.app.ui.UndoMessage
+import eu.clearhabits.app.ui.UndoOffers
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZonedDateTime
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +28,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** One month of the history, and whether there are others before and after it. */
 data class MonthPage(val month: YearMonth, val days: List<DayCell>, val hasPrevious: Boolean, val hasNext: Boolean)
@@ -49,6 +54,7 @@ class DetailViewModel(
     private val clock: () -> ZonedDateTime,
     private val weekStart: () -> DayOfWeek,
     private val habitId: Long,
+    private val undo: UndoOffers = NoUndo,
 ) : ViewModel() {
     private val surroundings = MutableStateFlow(look())
 
@@ -89,15 +95,24 @@ class DetailViewModel(
     }
 
     fun archive() {
-        viewModelScope.launch { repository.archive(habitId) }
+        viewModelScope.launch {
+            repository.archive(habitId)
+            undo.offer(UndoMessage.ARCHIVED) { repository.restore(habitId) }
+        }
     }
 
     fun restore() {
+        undo.withdraw()
         viewModelScope.launch { repository.restore(habitId) }
     }
 
     fun delete() {
-        viewModelScope.launch { repository.delete(habitId) }
+        viewModelScope.launch {
+            // The screen closes as soon as the habit is gone, and the offer must still be made.
+            withContext(NonCancellable) {
+                repository.delete(habitId)?.let { undo.offer(UndoMessage.DELETED) { repository.putBack(it) } }
+            }
+        }
     }
 
     private fun HabitHistory.page(chosen: YearMonth?, today: LocalDate): MonthPage {

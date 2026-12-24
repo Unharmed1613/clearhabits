@@ -21,6 +21,7 @@ import java.time.LocalDate
 import java.util.UUID
 import kotlinx.coroutines.runBlocking
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Before
@@ -45,7 +46,9 @@ class DetailScreenTest {
     }
 
     @After
-    fun tearDown() = runBlocking { app.repository.delete(id) }
+    fun tearDown(): Unit = runBlocking {
+        app.repository.delete(id)
+    }
 
     private fun text(resource: Int, vararg args: Any) = context.getString(resource, *args)
 
@@ -90,6 +93,25 @@ class DetailScreenTest {
             compose.waitForIdle()
             compose.onNode(circle(name)).assertDoesNotExist()
             assertNull(stored())
+        }
+    }
+
+    @Test
+    fun aDeletedHabitCanBeTakenBackOnTheScreenBefore() {
+        val before = stored()
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            open()
+            askToDelete()
+            compose.onNodeWithText(text(R.string.delete)).performClick()
+            compose.waitFor(hasContentDescription(text(R.string.add_habit)))
+            compose.waitFor(text(R.string.undo_deleted))
+            scenario.recreate()
+
+            compose.waitFor(text(R.string.undo))
+            compose.onNodeWithText(text(R.string.undo)).performClick()
+
+            compose.waitFor(circle(name))
+            assertEquals(before, stored())
         }
     }
 

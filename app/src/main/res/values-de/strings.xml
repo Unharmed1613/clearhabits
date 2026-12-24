@@ -78,6 +78,12 @@
         <item quantity="other">%d Wochen</item>
     </plurals>
 
+    <!-- Undo -->
+    <string name="undo">Rückgängig</string>
+    <string name="undo_checked">Abgehakt</string>
+    <string name="undo_archived">Archiviert</string>
+    <string name="undo_deleted">Gelöscht</string>
+
     <!-- History and archive -->
     <string name="previous_month">Voriger Monat</string>
     <string name="next_month">Nächster Monat</string>
@@ -133,6 +139,7 @@
     <!-- Notifications -->
     <string name="reminders_channel">Erinnerungen</string>
     <string name="evening_channel">Abend-Hinweis</string>
+    <string name="check_off">Abhaken</string>
     <string name="open_today">Heute noch offen</string>
     <string name="week_progress">%1$d von %2$d diese Woche</string>
     <plurals name="evening_open">

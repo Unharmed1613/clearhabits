@@ -49,7 +49,9 @@ class ArchiveScreenTest {
     }
 
     @After
-    fun tearDown() = runBlocking { app.repository.delete(id) }
+    fun tearDown(): Unit = runBlocking {
+        app.repository.delete(id)
+    }
 
     private fun text(resource: Int, vararg args: Any) = context.getString(resource, *args)
 
