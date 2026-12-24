@@ -112,7 +112,7 @@ class DataSectionTest {
 
         file.writeText("a photo")
         pick(DataMessage.NOT_A_BACKUP)
-        file.writeText("""{ "formatVersion": 2 }""")
+        file.writeText("""{ "app": "clearhabits", "formatVersion": 2 }""")
         pick(DataMessage.TOO_NEW)
         file.delete()
         pick(DataMessage.NOT_READ)

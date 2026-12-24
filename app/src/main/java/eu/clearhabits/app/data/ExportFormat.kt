@@ -12,6 +12,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.intOrNull
 
@@ -20,8 +21,16 @@ import kotlinx.serialization.json.intOrNull
 /** Goes up only when an older version of the app would misread the file. */
 const val EXPORT_FORMAT_VERSION = 1
 
+/** Tells the file apart from those of other apps, which may count their formats the same way. */
+private const val EXPORT_APP = "clearhabits"
+
 @Serializable
-data class ExportFile(val formatVersion: Int, val settings: ExportSettings, val habits: List<ExportHabit>)
+data class ExportFile(
+    val app: String,
+    val formatVersion: Int,
+    val settings: ExportSettings,
+    val habits: List<ExportHabit>,
+)
 
 @Serializable
 data class ExportSettings(val eveningNotice: Boolean, val eveningTime: String)
@@ -51,6 +60,7 @@ private val json = Json {
 }
 
 fun exportOf(histories: List<HabitHistory>, eveningNotice: Boolean, eveningTime: LocalTime) = ExportFile(
+    app = EXPORT_APP,
     formatVersion = EXPORT_FORMAT_VERSION,
     settings = ExportSettings(eveningNotice, eveningTime.toString()),
     habits = histories.map { (habit, goals, entries) ->
@@ -81,11 +91,12 @@ sealed interface DecodeResult {
 }
 
 fun decodeExport(text: String): DecodeResult {
-    // The version first: the rest of a later format may look different altogether.
+    // App and version first: the rest of a later format may look different altogether.
     val root = parsed { json.parseToJsonElement(text.removePrefix("\uFEFF")) } as? JsonObject
+    val app = (root?.get("app") as? JsonPrimitive)?.contentOrNull
     val version = (root?.get("formatVersion") as? JsonPrimitive)?.takeIf { !it.isString }?.intOrNull
     return when {
-        root == null || version == null || version < 1 -> DecodeResult.NotABackup
+        root == null || app != EXPORT_APP || version == null || version < 1 -> DecodeResult.NotABackup
         version > EXPORT_FORMAT_VERSION -> DecodeResult.TooNew
         else -> parsed {
             val file = json.decodeFromJsonElement<ExportFile>(root)

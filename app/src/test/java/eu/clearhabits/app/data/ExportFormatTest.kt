@@ -10,12 +10,16 @@ import java.time.DayOfWeek.MONDAY
 import java.time.DayOfWeek.WEDNESDAY
 import java.time.Instant
 import java.time.LocalTime
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class ExportFormatTest {
     private val example = """
         {
+          "app": "clearhabits",
           "formatVersion": 1,
           "settings": { "eveningNotice": false, "eveningTime": "20:00" },
           "habits": [
@@ -101,7 +105,24 @@ class ExportFormatTest {
 
     @Test
     fun aLaterFormatIsToldApartWhateverItHolds() {
-        assertEquals(DecodeResult.TooNew, decodeExport("""{ "formatVersion": 2, "habits": "elsewhere" }"""))
+        assertEquals(DecodeResult.TooNew, decodeExport("""{ "app": "clearhabits", "formatVersion": 2, "habits": "elsewhere" }"""))
+    }
+
+    @Test
+    fun theFileNamesTheApp() {
+        val text = encodeExport(exportOf(emptyList(), eveningNotice = false, eveningTime = LocalTime.of(20, 0)))
+        assertEquals("clearhabits", Json.parseToJsonElement(text).jsonObject["app"]?.jsonPrimitive?.content)
+    }
+
+    @Test
+    fun aFileOfAnotherAppIsNotABackupWhateverItsVersion() {
+        listOf(
+            with("\"app\": \"clearhabits\"", "\"app\": \"clearsubs\""),
+            with("\"app\": \"clearhabits\",", ""),
+            with("\"app\": \"clearhabits\"", "\"app\": null"),
+            """{ "app": "clearsubs", "formatVersion": 2 }""",
+            """{ "formatVersion": 2 }""",
+        ).forEach(::assertNotABackup)
     }
 
     @Test

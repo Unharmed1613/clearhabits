@@ -13,13 +13,14 @@ contract. File name: `clearhabits-YYYY-MM-DD.json`, UTF-8.
 
 `formatVersion` is an integer, currently `1`. Adding optional fields keeps the version. Any change an older
 reader would misread (renamed or removed field, changed meaning, a new `kind` or form of `goal`) increases it.
-A reader rejects a file whose `formatVersion` is higher than it knows, and must check this before reading
-anything else.
+A reader rejects a file whose `formatVersion` is higher than it knows, and must check `app` and this before
+reading anything else.
 
 ## Example
 
 ```json
 {
+  "app": "clearhabits",
   "formatVersion": 1,
   "settings": { "eveningNotice": false, "eveningTime": "20:00" },
   "habits": [
@@ -37,6 +38,7 @@ anything else.
 
 | Field | Type | Meaning |
 |---|---|---|
+| `app` | string | Always `clearhabits`, in every version. A file without it, or with another name, is not a backup of this app |
 | `formatVersion` | int | `1` |
 | `settings` | object | App settings, see below |
 | `habits` | array | All habits, archived ones included |
@@ -71,8 +73,9 @@ Streaks are computed (ADR 0002). Which reminders have been shown is state of the
 
 ## Import
 
-Importing takes over the settings and replaces all habits in one transaction. A file that is not valid JSON, has a
-higher `formatVersion` or contains an invalid value changes nothing. Files above 8 MB are not read.
+Importing takes over the settings and replaces all habits in one transaction. A file that is not valid JSON, does
+not name this `app`, has a higher `formatVersion` or contains an invalid value changes nothing. Files above 8 MB
+are not read.
 
 ## CSV
 
