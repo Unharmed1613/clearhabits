@@ -56,11 +56,12 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import eu.clearhabits.app.R
+import eu.clearhabits.app.reminders.ReminderProblem
 import eu.clearhabits.app.ui.ChoiceChip
 import eu.clearhabits.app.ui.ClockDialog
 import eu.clearhabits.app.ui.HabitColor
 import eu.clearhabits.app.ui.HabitSymbol
-import eu.clearhabits.app.ui.NotificationsOffHint
+import eu.clearhabits.app.ui.ReminderHint
 import eu.clearhabits.app.ui.Question
 import eu.clearhabits.app.ui.SectionHeading
 import eu.clearhabits.app.ui.Subscreen
@@ -232,7 +233,7 @@ private fun ReminderFields(viewModel: EditViewModel) {
     }
     if (draft.reminderOn) {
         TimeRow(timeText(context, draft.reminderTime)) { picking = true }
-        if (viewModel.notificationsOff) NotificationsOffHint(Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
+        if (viewModel.notificationsOff) ReminderHint(ReminderProblem.NOTIFICATIONS_OFF, Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
     }
     if (picking) {
         ClockDialog(

@@ -20,6 +20,12 @@
     <string name="all_done">Für heute ist alles erledigt.</string>
     <string name="notifications_off">Benachrichtigungen sind ausgeschaltet. Erinnerungen kommen nicht an.</string>
     <string name="turn_on">Einschalten</string>
+    <string name="background_blocked">Android hält clearhabits im Hintergrund an. Erinnerungen kommen nicht an. Erlaube der App unter „Akku“ den Hintergrund.</string>
+    <string name="open">Öffnen</string>
+    <string name="reminders_late">Erinnerungen kommen zu spät?</string>
+    <string name="reminders_late_hint">Unter „Akku“ die Nutzung ohne Einschränkung erlauben</string>
+    <string name="move_up">Nach oben</string>
+    <string name="move_down">Nach unten</string>
 
     <!-- Goals and streaks -->
     <string name="daily">Täglich</string>

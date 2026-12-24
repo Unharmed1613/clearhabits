@@ -16,6 +16,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import eu.clearhabits.app.R
 import eu.clearhabits.app.core.Goal
+import eu.clearhabits.app.reminders.BatteryLimit
 import eu.clearhabits.app.ui.theme.ClearHabitsTheme
 import eu.clearhabits.app.ui.today.TodayFilter
 import eu.clearhabits.app.ui.today.TodayScreen
@@ -48,10 +49,11 @@ class TodayScreenTest {
 
     private val fixture = Fixture()
     private var allowed = true
+    private var battery = BatteryLimit.OPTIMIZED
     private var archiveOpened = false
     private var opened: Long? = null
     private val model = TodayViewModel(
-        fixture.repository, fixture.settings, { fixture.now }, { DayOfWeek.MONDAY }, { allowed },
+        fixture.repository, fixture.settings, { fixture.now }, { DayOfWeek.MONDAY }, { allowed }, { battery },
     )
 
     @After
@@ -180,6 +182,32 @@ class TodayScreenTest {
     }
 
     @Test
+    fun aBlockedBackgroundIsToldOnlyWhenSomethingReminds() {
+        battery = BatteryLimit.BLOCKED
+        runBlocking { fixture.add("Lesen") }
+        show()
+        compose.waitFor(circle("Lesen"))
+        compose.onNodeWithText(fixture.text(R.string.background_blocked)).assertDoesNotExist()
+
+        runBlocking { fixture.add("Dehnen", reminder = LocalTime.of(18, 0)) }
+        compose.waitFor(fixture.text(R.string.background_blocked))
+
+        battery = BatteryLimit.OPTIMIZED
+        model.onResume()
+        compose.waitFor(hasText(fixture.text(R.string.background_blocked)), there = false)
+    }
+
+    @Test
+    fun oneProblemAtATimeIsTold() {
+        battery = BatteryLimit.BLOCKED
+        allowed = false
+        runBlocking { fixture.add("Dehnen", reminder = LocalTime.of(18, 0)) }
+        show()
+        compose.waitFor(fixture.text(R.string.notifications_off))
+        compose.onNodeWithText(fixture.text(R.string.background_blocked)).assertDoesNotExist()
+    }
+
+    @Test
     fun anArchivedHabitIsNowhereAndRemindsOfNothing() {
         allowed = false
         runBlocking {
@@ -191,7 +219,7 @@ class TodayScreenTest {
 
         assertEquals(listOf("Dehnen") to emptyList<String>(), sections())
         assertEquals(listOf("Dehnen"), model.state.value.all.map { it.habit.name })
-        assertTrue(!model.state.value.notificationsBlocked)
+        assertEquals(null, model.state.value.problem)
     }
 
     @Test

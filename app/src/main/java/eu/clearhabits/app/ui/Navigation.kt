@@ -18,6 +18,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import eu.clearhabits.app.App
 import eu.clearhabits.app.R
+import eu.clearhabits.app.reminders.BatteryAccess
 import eu.clearhabits.app.reminders.NotificationAccess
 import eu.clearhabits.app.ui.archive.ArchiveScreen
 import eu.clearhabits.app.ui.archive.ArchiveViewModel
@@ -74,6 +75,8 @@ private fun Screens(app: App, nav: NavHostController, undo: UndoOffers) {
             val model = viewModel {
                 TodayViewModel(
                     app.repository, app.settings, app::now, { deviceWeekStart(app) }, { NotificationAccess.allowed(app) },
+                    { BatteryAccess.limit(app) },
+                    undo,
                 )
             }
             TodayScreen(
@@ -113,7 +116,10 @@ private fun Screens(app: App, nav: NavHostController, undo: UndoOffers) {
         }
         composable(SETTINGS) { entry ->
             val model = viewModel {
-                SettingsViewModel(app.settings, app.reminders::refresh, app.backup) { NotificationAccess.allowed(app) }
+                SettingsViewModel(
+                    app.settings, app.reminders::refresh, app.backup,
+                    { NotificationAccess.allowed(app) }, { BatteryAccess.limit(app) },
+                )
             }
             SettingsScreen(model, onBack = { nav.close(entry) }, onInfo = { nav.open(entry, INFO) })
         }

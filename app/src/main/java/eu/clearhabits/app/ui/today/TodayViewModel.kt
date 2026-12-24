@@ -15,6 +15,11 @@ import eu.clearhabits.app.core.statusOn
 import eu.clearhabits.app.core.streaks
 import eu.clearhabits.app.data.HabitRepository
 import eu.clearhabits.app.data.Settings
+import eu.clearhabits.app.reminders.BatteryLimit
+import eu.clearhabits.app.reminders.ReminderProblem
+import eu.clearhabits.app.ui.NoUndo
+import eu.clearhabits.app.ui.UndoMessage
+import eu.clearhabits.app.ui.UndoOffers
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalDate
@@ -52,7 +57,8 @@ data class TodayState(
     val done: List<HabitItem> = emptyList(),
     val all: List<HabitItem> = emptyList(),
     val archivedCount: Int = 0,
-    val notificationsBlocked: Boolean = false,
+    /** Why reminders do not arrive; null when they do or when nothing reminds. */
+    val problem: ReminderProblem? = null,
 )
 
 class TodayViewModel(
@@ -61,12 +67,14 @@ class TodayViewModel(
     private val clock: () -> ZonedDateTime,
     private val weekStart: () -> DayOfWeek,
     private val notificationsAllowed: () -> Boolean,
+    private val batteryLimit: () -> BatteryLimit = { BatteryLimit.NONE },
+    private val undo: UndoOffers = NoUndo,
 ) : ViewModel() {
     /** What the state depends on besides the stored data. */
     private data class Surroundings(
         val day: LocalDate,
         val weekStart: DayOfWeek,
-        val notificationsAllowed: Boolean,
+        val problem: ReminderProblem?,
         val filter: TodayFilter,
     )
 
@@ -115,7 +123,14 @@ class TodayViewModel(
     }
 
     private fun look(filter: TodayFilter) =
-        Surroundings(clock().toLocalDate(), weekStart(), notificationsAllowed(), filter)
+        Surroundings(clock().toLocalDate(), weekStart(), problem(), filter)
+
+    /** One at a time: without notifications, the background does not matter. */
+    private fun problem(): ReminderProblem? = when {
+        !notificationsAllowed() -> ReminderProblem.NOTIFICATIONS_OFF
+        batteryLimit() == BatteryLimit.BLOCKED -> ReminderProblem.BACKGROUND_BLOCKED
+        else -> null
+    }
 
     private fun stateOf(histories: List<HabitHistory>, eveningNotice: Boolean, now: Surroundings): TodayState {
         val (current, archived) = histories.partition { it.habit.archivedOn == null }
@@ -138,7 +153,7 @@ class TodayViewModel(
             done = items.filter { it.status.section == Section.DONE },
             all = items,
             archivedCount = archived.size,
-            notificationsBlocked = anythingReminds && !now.notificationsAllowed,
+            problem = now.problem.takeIf { anythingReminds },
         )
     }
 }

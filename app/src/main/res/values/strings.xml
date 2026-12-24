@@ -21,6 +21,12 @@
     <string name="all_done">Everything is done for today.</string>
     <string name="notifications_off">Notifications are turned off. Reminders will not reach you.</string>
     <string name="turn_on">Turn on</string>
+    <string name="background_blocked">Android stops clearhabits in the background. Reminders do not arrive. Allow background use under “Battery”.</string>
+    <string name="open">Open</string>
+    <string name="reminders_late">Reminders come late?</string>
+    <string name="reminders_late_hint">Allow unrestricted use under “Battery”</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
 
     <!-- Goals and streaks -->
     <string name="daily">Daily</string>

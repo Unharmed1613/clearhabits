@@ -36,7 +36,7 @@ class DataSectionTest {
     private val file = File(fixture.context.cacheDir, "test-${UUID.randomUUID()}.json")
     private val backup =
         Backup(fixture.context.contentResolver, fixture.repository, fixture.settings, {}, { fixture.now })
-    private val model = SettingsViewModel(fixture.settings, {}, backup) { true }
+    private val model = SettingsViewModel(fixture.settings, {}, backup, { true })
     private val messages = mutableListOf<DataMessage>()
 
     @After

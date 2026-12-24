@@ -46,7 +46,7 @@ import eu.clearhabits.app.R
 import eu.clearhabits.app.ui.ChoiceChip
 import eu.clearhabits.app.ui.IconAction
 import eu.clearhabits.app.ui.LinkRow
-import eu.clearhabits.app.ui.NotificationsOffHint
+import eu.clearhabits.app.ui.ReminderHint
 import eu.clearhabits.app.ui.SectionHeading
 import eu.clearhabits.app.ui.UndoBar
 import eu.clearhabits.app.ui.dayText
@@ -113,9 +113,9 @@ private fun HabitList(
         ),
     ) {
         item(key = "header") { Header(state, viewModel::setFilter, onSettings) }
-        if (state.notificationsBlocked) {
+        if (state.problem != null) {
             item(key = "blocked") {
-                NotificationsOffHint(Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp))
+                ReminderHint(state.problem, Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp))
             }
         }
         if (!state.loading) habits(state, viewModel, dragging, onOpen)
