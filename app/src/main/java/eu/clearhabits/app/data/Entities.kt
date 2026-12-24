@@ -1,5 +1,6 @@
 package eu.clearhabits.app.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -31,6 +32,8 @@ data class HabitEntity(
     val createdAt: Long,
     /** The last day of a habit that was ended. */
     val archivedOn: String?,
+    /** Smaller comes first. Before version 1.2 all had 0, so then the creation decides. */
+    @ColumnInfo(defaultValue = "0") val position: Int,
 )
 
 @Entity(
@@ -75,7 +78,7 @@ private fun HabitEntity.toHabit() = Habit(
     archivedOn = archivedOn?.let(LocalDate::parse),
 )
 
-internal fun Habit.toEntity(remindedOn: LocalDate?) = HabitEntity(
+internal fun Habit.toEntity(remindedOn: LocalDate?, position: Int) = HabitEntity(
     id = id,
     kind = kind.toText(),
     name = name,
@@ -85,6 +88,7 @@ internal fun Habit.toEntity(remindedOn: LocalDate?) = HabitEntity(
     remindedOn = remindedOn?.toString(),
     createdAt = createdAt.toEpochMilli(),
     archivedOn = archivedOn?.toString(),
+    position = position,
 )
 
 private const val CHECK_OFF = "check_off"

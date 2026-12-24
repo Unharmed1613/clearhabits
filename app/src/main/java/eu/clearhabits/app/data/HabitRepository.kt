@@ -5,6 +5,7 @@ import eu.clearhabits.app.core.Goal
 import eu.clearhabits.app.core.Habit
 import eu.clearhabits.app.core.HabitHistory
 import eu.clearhabits.app.core.goalOn
+import eu.clearhabits.app.core.reordered
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZonedDateTime
@@ -23,7 +24,7 @@ class HabitRepository(
 ) {
     private val dao = db.habits()
 
-    /** By creation. */
+    /** In the order people gave them; new ones come last. */
     val histories: Flow<List<HabitHistory>> =
         dao.all().map { rows -> rows.map { it.toHistory() } }.flowOn(Dispatchers.Default)
 
@@ -34,7 +35,7 @@ class HabitRepository(
         var id = 0L
         change {
             val now = clock()
-            id = dao.insert(habit.copy(id = 0).toEntity(handledOn(habit.reminderTime, now)))
+            id = dao.insert(habit.copy(id = 0).toEntity(handledOn(habit.reminderTime, now), dao.nextPosition()))
             dao.insert(GoalEntity(id, now.toLocalDate().toString(), goal.toText()))
             true
         }
@@ -52,7 +53,7 @@ class HabitRepository(
             if (newGoal || habit.reminderTime != stored.habit.reminderTime) handledOn(habit.reminderTime, now)
             else rows.habit.remindedOn?.let(LocalDate::parse)
         val kept = stored.habit.run { habit.copy(createdAt = createdAt, archivedOn = archivedOn) }
-        dao.update(kept.toEntity(remindedOn))
+        dao.update(kept.toEntity(remindedOn, rows.habit.position))
         if (newGoal) {
             dao.deleteGoalsFrom(habit.id, today.toString())
             // Back to the goal from before today is as if it had never changed.
@@ -90,12 +91,21 @@ class HabitRepository(
         }
     }
 
+    /** Puts the habits with [ids] in this order, among the places they have now. */
+    suspend fun reorder(ids: List<Long>) = change {
+        val before = dao.ids()
+        val after = reordered(before, ids)
+        if (after == before) return@change false
+        after.forEachIndexed { position, id -> dao.setPosition(id, position) }
+        true
+    }
+
     /** Puts [histories] in the place of everything stored, or leaves it all when that fails. */
     suspend fun replaceAll(histories: List<HabitHistory>) = change {
         val now = clock()
         dao.deleteAll()
-        for ((habit, goals, entries) in histories) {
-            val id = dao.insert(habit.copy(id = 0).toEntity(handledOn(habit.reminderTime, now)))
+        histories.forEachIndexed { position, (habit, goals, entries) ->
+            val id = dao.insert(habit.copy(id = 0).toEntity(handledOn(habit.reminderTime, now), position))
             dao.insertGoals(goals.map { GoalEntity(id, it.validFrom.toString(), it.goal.toText()) })
             dao.insertEntries(entries.map { (day, value) -> EntryEntity(id, day.toString(), value) })
         }

@@ -13,8 +13,19 @@ data class RemindedRow(val id: Long, val remindedOn: String?)
 @Dao
 interface HabitDao {
     @Transaction
-    @Query("SELECT * FROM habits ORDER BY createdAt, id")
+    @Query("SELECT * FROM habits ORDER BY position, createdAt, id")
     fun all(): Flow<List<HabitRows>>
+
+    /** In the order of [all]. */
+    @Query("SELECT id FROM habits ORDER BY position, createdAt, id")
+    suspend fun ids(): List<Long>
+
+    /** The place behind all others. */
+    @Query("SELECT COALESCE(MAX(position) + 1, 0) FROM habits")
+    suspend fun nextPosition(): Int
+
+    @Query("UPDATE habits SET position = :position WHERE id = :id")
+    suspend fun setPosition(id: Long, position: Int)
 
     @Transaction
     @Query("SELECT * FROM habits WHERE id = :id")

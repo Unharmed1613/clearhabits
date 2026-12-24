@@ -302,12 +302,46 @@ class HabitRepositoryTest {
         assertEquals(0, changes)
     }
 
-    @Test
-    fun habitsComeInTheOrderOfTheirCreation() = runBlocking {
-        val later = repository.add(habit("B").copy(createdAt = Instant.ofEpochMilli(2)), Goal.Daily)
-        val first = repository.add(habit("A").copy(createdAt = Instant.ofEpochMilli(1)), Goal.Daily)
-        val last = repository.add(habit("C").copy(createdAt = Instant.ofEpochMilli(2)), Goal.Daily)
+    private suspend fun names() = repository.histories.first().map { it.habit.name }
 
-        assertEquals(listOf(first, later, last), repository.histories.first().map { it.habit.id })
+    private suspend fun addAll(vararg names: String): List<Long> = names.map { repository.add(habit(it), Goal.Daily) }
+
+    @Test
+    fun withoutAnOrderOfTheirOwnHabitsComeByCreation() = runBlocking {
+        val (b, a, c) = addAll("B", "A", "C")
+        for ((id, created) in listOf(b to 2, a to 1, c to 2)) {
+            db.openHelper.writableDatabase.execSQL("UPDATE habits SET position = 0, createdAt = $created WHERE id = $id")
+        }
+
+        assertEquals(listOf("A", "B", "C"), names())
+        // As after the update from version 1.1.
+        addAll("D")
+        assertEquals(listOf("A", "B", "C", "D"), names())
+    }
+
+    @Test
+    fun aNewOrderStaysThroughEveryOtherChange() = runBlocking {
+        val (a, b, c) = addAll("A", "B", "C")
+        changes = 0
+
+        repository.reorder(listOf(c, a, b))
+        assertEquals(listOf("C", "A", "B"), names())
+        assertEquals(1, changes)
+
+        addAll("D")
+        change(a) { copy(name = "A2") }
+        repository.archive(c)
+        repository.restore(c)
+        assertEquals(listOf("C", "A2", "B", "D"), names())
+    }
+
+    @Test
+    fun theOrderThatIsAlreadyThereIsNoChange() = runBlocking {
+        val ids = addAll("A", "B")
+        changes = 0
+
+        repository.reorder(ids)
+
+        assertEquals(0, changes)
     }
 }

@@ -41,7 +41,7 @@ reading anything else.
 | `app` | string | Always `clearhabits`, in every version. A file without it, or with another name, is not a backup of this app |
 | `formatVersion` | int | `1` |
 | `settings` | object | App settings, see below |
-| `habits` | array | All habits, archived ones included |
+| `habits` | array | All habits, archived ones included, in the order the app shows them |
 
 ## `settings`
 
@@ -59,7 +59,7 @@ reading anything else.
 | `color` | string | `blue`, `teal`, `green`, `olive`, `orange`, `red`, `pink`, `violet`. A reader shows an unknown one as blue |
 | `symbol` | string | A key such as `run` or `read`. A reader shows an unknown one as a check mark |
 | `reminderTime` | time, optional | Missing: no reminder |
-| `createdAt` | instant | UTC, `2026-12-10T09:00:00Z`. Habits are listed in this order |
+| `createdAt` | instant | UTC, `2026-12-10T09:00:00Z`. |
 | `archivedOn` | day, optional | Last day of an archived habit; missing for a current one |
 | `goals` | array | At least one `{ "validFrom": day, "goal": goal }`. A goal holds from `validFrom` until the next one; no two share a `validFrom` |
 | `entries` | object, optional | Value per day, above 0; checked off = `1.0`. A day without an entry was not checked off |

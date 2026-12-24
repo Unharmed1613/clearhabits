@@ -77,6 +77,18 @@ class BackupTest {
     }
 
     @Test
+    fun theOrderComesBack() = runBlocking {
+        val (a, b, c) = listOf("A", "B", "C").map { fixture.add(it) }
+        fixture.repository.reorder(listOf(c, a, b))
+        check(backup.exportJson(Uri.fromFile(file)))
+        fixture.repository.reorder(listOf(a, b, c))
+
+        backup.import((backup.read(Uri.fromFile(file)) as DecodeResult.Ok).file)
+
+        assertEquals(listOf("C", "A", "B"), names())
+    }
+
+    @Test
     fun theRemindersNeverSeeTheOldEveningNoticeWithTheNewHabits() = runBlocking {
         fixture.add("Run")
         check(backup.exportJson(Uri.fromFile(file)))

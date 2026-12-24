@@ -6,8 +6,8 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [HabitEntity::class, GoalEntity::class, EntryEntity::class],
-    version = 2,
-    autoMigrations = [AutoMigration(1, 2)],
+    version = 3,
+    autoMigrations = [AutoMigration(1, 2), AutoMigration(2, 3)],
 )
 abstract class HabitsDb : RoomDatabase() {
     abstract fun habits(): HabitDao
