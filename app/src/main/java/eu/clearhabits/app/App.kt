@@ -24,6 +24,9 @@ import eu.clearhabits.app.reminders.Notifier
 import eu.clearhabits.app.reminders.ReminderAlarm
 import eu.clearhabits.app.reminders.Reminders
 import eu.clearhabits.app.ui.deviceWeekStart
+import eu.clearhabits.app.widget.AndroidWidgetHost
+import eu.clearhabits.app.widget.NewDayAlarm
+import eu.clearhabits.app.widget.Widgets
 import java.time.ZonedDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -41,8 +44,9 @@ class App : Application() {
     val repository: HabitRepository by lazy {
         val db = Room.databaseBuilder(this, HabitsDb::class.java, "habits.db").build()
         HabitRepository(db, ::now, onChanged = {
-            reminders.refresh()
+            // First, as it only makes a note for later.
             cloud.changed()
+            refreshAll()
         })
     }
 
@@ -50,7 +54,7 @@ class App : Application() {
         Reminders(repository, settings, Notifier(this), ReminderAlarm(this), ::now) { deviceWeekStart(this) }
     }
 
-    val backup by lazy { Backup(contentResolver, repository, settings, reminders::refresh, ::now) }
+    val backup by lazy { Backup(contentResolver, repository, settings, ::refreshAll, ::now) }
 
     val googleBackup by lazy { GoogleBackup(this) }
 
@@ -74,7 +78,17 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        scope.launch { reminders.refresh() }
+        scope.launch { refreshAll() }
+    }
+
+    val widgets: Widgets by lazy {
+        Widgets(repository, AndroidWidgetHost(this), NewDayAlarm(this), ::now) { deviceWeekStart(this) }
+    }
+
+    /** Brings everything outside of the app's screens in line with what is stored. */
+    suspend fun refreshAll() {
+        reminders.refresh()
+        widgets.refresh()
     }
 
     // Read anew each time, so that a new time zone counts at once.

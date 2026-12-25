@@ -41,7 +41,7 @@ data class ClearColors(
     val isDark: Boolean,
 )
 
-private val LightColors = ClearColors(
+internal val LightColors = ClearColors(
     page = Color(0xFFEAF2F8),
     raised = Color(0xFFFFFFFF),
     soft = Color(0xFFD5E6F5),
@@ -56,7 +56,7 @@ private val LightColors = ClearColors(
     isDark = false,
 )
 
-private val DarkColors = ClearColors(
+internal val DarkColors = ClearColors(
     page = Color(0xFF00070D),
     raised = Color(0xFF142C3E),
     soft = Color(0xFF0B1F2E),

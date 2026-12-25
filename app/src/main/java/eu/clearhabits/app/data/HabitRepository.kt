@@ -16,6 +16,9 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
+/** What [HabitRepository.delete] took away, for [HabitRepository.putBack]. */
+class DeletedHabit internal constructor(internal val rows: HabitRows)
+
 /** The only way to the stored habits. [onChanged] is called after every change people make. */
 class HabitRepository(
     private val db: HabitsDb,
@@ -64,7 +67,25 @@ class HabitRepository(
         true
     }
 
-    suspend fun delete(id: Long) = change { dao.delete(id) > 0 }
+    /** Null when it was gone already. */
+    suspend fun delete(id: Long): DeletedHabit? {
+        var deleted: DeletedHabit? = null
+        change {
+            deleted = dao.rows(id)?.let(::DeletedHabit)
+            dao.delete(id) > 0
+        }
+        return deleted
+    }
+
+    /** Takes [delete] back: everything is as it was, the id too. Once is enough. */
+    suspend fun putBack(deleted: DeletedHabit) = change {
+        val (habit, goals, entries) = deleted.rows
+        if (dao.exists(habit.id)) return@change false
+        dao.insert(habit)
+        dao.insertGoals(goals)
+        dao.insertEntries(entries)
+        true
+    }
 
     /** Ends the habit today; nothing happens when it is gone or already archived. */
     suspend fun archive(id: Long) = change { dao.archive(id, clock().toLocalDate().toString()) > 0 }

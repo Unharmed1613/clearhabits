@@ -8,6 +8,7 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
+import androidx.room.withTransaction
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.clearhabits.app.core.Goal
 import eu.clearhabits.app.core.Habit
@@ -26,6 +27,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.runBlocking
 
 /** Storage of its own for one test, with a clock that stands still at noon on 22 December 2026. */
 class Fixture : AutoCloseable {
@@ -41,6 +43,10 @@ class Fixture : AutoCloseable {
     val repository = HabitRepository(db, { now }, onChanged = { onChanged() })
 
     override fun close() {
+        // Transactions run one after the other, so this one waits for what a tap has just begun to
+        // store. On a closed database that would fail, and the next test would get the blame.
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+        runBlocking { db.withTransaction {} }
         db.close()
         scope.cancel()
         file.delete()

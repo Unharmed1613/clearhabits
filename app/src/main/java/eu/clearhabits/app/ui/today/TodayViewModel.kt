@@ -15,6 +15,11 @@ import eu.clearhabits.app.core.statusOn
 import eu.clearhabits.app.core.streaks
 import eu.clearhabits.app.data.HabitRepository
 import eu.clearhabits.app.data.Settings
+import eu.clearhabits.app.reminders.BatteryLimit
+import eu.clearhabits.app.reminders.ReminderProblem
+import eu.clearhabits.app.ui.NoUndo
+import eu.clearhabits.app.ui.UndoMessage
+import eu.clearhabits.app.ui.UndoOffers
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalDate
@@ -42,7 +47,7 @@ data class HabitItem(
     val recent: List<DayCell>,
 )
 
-/** [open], [done] and [all] are in the order of creation, without archived habits. */
+/** [open], [done] and [all] are in the order people gave them, without archived habits. */
 data class TodayState(
     val loading: Boolean,
     val day: LocalDate,
@@ -52,7 +57,8 @@ data class TodayState(
     val done: List<HabitItem> = emptyList(),
     val all: List<HabitItem> = emptyList(),
     val archivedCount: Int = 0,
-    val notificationsBlocked: Boolean = false,
+    /** Why reminders do not arrive; null when they do or when nothing reminds. */
+    val problem: ReminderProblem? = null,
 )
 
 class TodayViewModel(
@@ -61,12 +67,14 @@ class TodayViewModel(
     private val clock: () -> ZonedDateTime,
     private val weekStart: () -> DayOfWeek,
     private val notificationsAllowed: () -> Boolean,
+    private val batteryLimit: () -> BatteryLimit = { BatteryLimit.NONE },
+    private val undo: UndoOffers = NoUndo,
 ) : ViewModel() {
     /** What the state depends on besides the stored data. */
     private data class Surroundings(
         val day: LocalDate,
         val weekStart: DayOfWeek,
-        val notificationsAllowed: Boolean,
+        val problem: ReminderProblem?,
         val filter: TodayFilter,
     )
 
@@ -83,9 +91,23 @@ class TodayViewModel(
 
     fun setFilter(filter: TodayFilter) = surroundings.update { it.copy(filter = filter) }
 
+    /** The large circle: the row may move away, so a check can be taken back below it. */
+    fun checkToday(id: Long, day: LocalDate, checked: Boolean) {
+        viewModelScope.launch {
+            repository.setChecked(id, day, checked)
+            if (checked) undo.offer(UndoMessage.CHECKED, id) { repository.setChecked(id, day, false) }
+            else undo.withdraw(UndoMessage.CHECKED, id)
+        }
+    }
+
     /** [day] is the one the screen showed when it was tapped. */
     fun setChecked(id: Long, day: LocalDate, checked: Boolean) {
         viewModelScope.launch { repository.setChecked(id, day, checked) }
+    }
+
+    /** [ids] are those of [TodayState.all], in their new order. */
+    fun reorder(ids: List<Long>) {
+        viewModelScope.launch { repository.reorder(ids) }
     }
 
     /** Renews what may have changed outside of the app. */
@@ -102,7 +124,14 @@ class TodayViewModel(
     }
 
     private fun look(filter: TodayFilter) =
-        Surroundings(clock().toLocalDate(), weekStart(), notificationsAllowed(), filter)
+        Surroundings(clock().toLocalDate(), weekStart(), problem(), filter)
+
+    /** One at a time: without notifications, the background does not matter. */
+    private fun problem(): ReminderProblem? = when {
+        !notificationsAllowed() -> ReminderProblem.NOTIFICATIONS_OFF
+        batteryLimit() == BatteryLimit.BLOCKED -> ReminderProblem.BACKGROUND_BLOCKED
+        else -> null
+    }
 
     private fun stateOf(histories: List<HabitHistory>, eveningNotice: Boolean, now: Surroundings): TodayState {
         val (current, archived) = histories.partition { it.habit.archivedOn == null }
@@ -125,7 +154,7 @@ class TodayViewModel(
             done = items.filter { it.status.section == Section.DONE },
             all = items,
             archivedCount = archived.size,
-            notificationsBlocked = anythingReminds && !now.notificationsAllowed,
+            problem = now.problem.takeIf { anythingReminds },
         )
     }
 }

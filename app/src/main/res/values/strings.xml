@@ -21,6 +21,12 @@
     <string name="all_done">Everything is done for today.</string>
     <string name="notifications_off">Notifications are turned off. Reminders will not reach you.</string>
     <string name="turn_on">Turn on</string>
+    <string name="background_blocked">Android stops clearhabits in the background. Reminders do not arrive. Allow background use under “Battery”.</string>
+    <string name="open">Open</string>
+    <string name="reminders_late">Reminders come late?</string>
+    <string name="reminders_late_hint">Allow unrestricted use under “Battery”</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
 
     <!-- Goals and streaks -->
     <string name="daily">Daily</string>
@@ -79,6 +85,12 @@
         <item quantity="one">%d week</item>
         <item quantity="other">%d weeks</item>
     </plurals>
+
+    <!-- Undo -->
+    <string name="undo">Undo</string>
+    <string name="undo_checked">Checked off</string>
+    <string name="undo_archived">Archived</string>
+    <string name="undo_deleted">Deleted</string>
 
     <!-- History and archive -->
     <string name="previous_month">Previous month</string>
@@ -163,12 +175,22 @@
     <!-- Notifications -->
     <string name="reminders_channel">Reminders</string>
     <string name="evening_channel">Evening notice</string>
+    <string name="check_off">Check off</string>
     <string name="open_today">Still open today</string>
     <string name="week_progress">%1$d of %2$d this week</string>
     <plurals name="evening_open">
         <item quantity="one">%d habit still open</item>
         <item quantity="other">%d habits still open</item>
     </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">See habits and check them off</string>
+    <plurals name="widget_open">
+        <item quantity="one">%d open</item>
+        <item quantity="other">%d open</item>
+    </plurals>
+    <string name="widget_all_done">All done</string>
+    <string name="widget_no_habits">Tap here to add a habit.</string>
 
     <!-- Symbols -->
     <string name="symbol_check">Check mark</string>

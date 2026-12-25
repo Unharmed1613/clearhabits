@@ -20,6 +20,12 @@
     <string name="all_done">Für heute ist alles erledigt.</string>
     <string name="notifications_off">Benachrichtigungen sind ausgeschaltet. Erinnerungen kommen nicht an.</string>
     <string name="turn_on">Einschalten</string>
+    <string name="background_blocked">Android hält clearhabits im Hintergrund an. Erinnerungen kommen nicht an. Erlaube der App unter „Akku“ den Hintergrund.</string>
+    <string name="open">Öffnen</string>
+    <string name="reminders_late">Erinnerungen kommen zu spät?</string>
+    <string name="reminders_late_hint">Unter „Akku“ die Nutzung ohne Einschränkung erlauben</string>
+    <string name="move_up">Nach oben</string>
+    <string name="move_down">Nach unten</string>
 
     <!-- Goals and streaks -->
     <string name="daily">Täglich</string>
@@ -77,6 +83,12 @@
         <item quantity="one">%d Woche</item>
         <item quantity="other">%d Wochen</item>
     </plurals>
+
+    <!-- Undo -->
+    <string name="undo">Rückgängig</string>
+    <string name="undo_checked">Abgehakt</string>
+    <string name="undo_archived">Archiviert</string>
+    <string name="undo_deleted">Gelöscht</string>
 
     <!-- History and archive -->
     <string name="previous_month">Voriger Monat</string>
@@ -161,12 +173,22 @@
     <!-- Notifications -->
     <string name="reminders_channel">Erinnerungen</string>
     <string name="evening_channel">Abend-Hinweis</string>
+    <string name="check_off">Abhaken</string>
     <string name="open_today">Heute noch offen</string>
     <string name="week_progress">%1$d von %2$d diese Woche</string>
     <plurals name="evening_open">
         <item quantity="one">Noch %d Gewohnheit offen</item>
         <item quantity="other">Noch %d Gewohnheiten offen</item>
     </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">Gewohnheiten ansehen und abhaken</string>
+    <plurals name="widget_open">
+        <item quantity="one">%d offen</item>
+        <item quantity="other">%d offen</item>
+    </plurals>
+    <string name="widget_all_done">Alles erledigt</string>
+    <string name="widget_no_habits">Tippe hier, um eine Gewohnheit anzulegen.</string>
 
     <!-- Symbols -->
     <string name="symbol_check">Haken</string>

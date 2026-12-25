@@ -7,11 +7,14 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.Icon
 import eu.clearhabits.app.MainActivity
 import eu.clearhabits.app.R
 import eu.clearhabits.app.core.DayStatus
 import eu.clearhabits.app.core.HabitHistory
+import eu.clearhabits.app.reminders.CheckReceiver.Companion.putCheck
 import java.time.Duration
+import java.time.LocalDate
 import java.time.ZonedDateTime
 
 /** The action of the intent that opens [MainActivity] on the today screen. */
@@ -34,6 +37,7 @@ open class Notifier(private val context: Context) {
         val notification = builder(REMINDER_CHANNEL, R.string.reminders_channel, now)
             .setContentTitle(history.habit.name)
             .setContentText(text)
+            .addAction(checkOff(history.habit.id, now.toLocalDate()))
             .build()
         post(REMINDER_TAG, history.habit.id.toInt(), notification)
     }
@@ -82,18 +86,32 @@ open class Notifier(private val context: Context) {
         return Notification.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_notification)
             .setCategory(Notification.CATEGORY_REMINDER)
-            .setContentIntent(openToday())
+            .setContentIntent(openTodayIntent(context))
             .setAutoCancel(true)
             // What was open yesterday is no longer of use.
             .setTimeoutAfter(Duration.between(now, midnight).toMillis())
     }
 
-    private fun openToday(): PendingIntent = PendingIntent.getActivity(
-        context,
-        0,
-        Intent(context, MainActivity::class.java)
-            .setAction(ACTION_OPEN_TODAY)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
-        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-    )
+    /** Works on the lock screen as well, without unlocking. */
+    private fun checkOff(habitId: Long, day: LocalDate): Notification.Action {
+        val check = PendingIntent.getBroadcast(
+            context,
+            // Tells the intents of two habits apart, which extras alone do not.
+            habitId.toInt(),
+            CheckReceiver.intent(context).putCheck(habitId, day, checked = true),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val icon = Icon.createWithResource(context, R.drawable.ic_habit_check)
+        return Notification.Action.Builder(icon, context.getString(R.string.check_off), check).build()
+    }
 }
+
+/** Opens the app on the today screen. */
+fun openTodayIntent(context: Context): PendingIntent = PendingIntent.getActivity(
+    context,
+    0,
+    Intent(context, MainActivity::class.java)
+        .setAction(ACTION_OPEN_TODAY)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+)

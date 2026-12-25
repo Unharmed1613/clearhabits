@@ -16,6 +16,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import eu.clearhabits.app.R
 import eu.clearhabits.app.core.Goal
+import eu.clearhabits.app.reminders.BatteryLimit
 import eu.clearhabits.app.ui.theme.ClearHabitsTheme
 import eu.clearhabits.app.ui.today.TodayFilter
 import eu.clearhabits.app.ui.today.TodayScreen
@@ -23,6 +24,15 @@ import eu.clearhabits.app.ui.today.TodayViewModel
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -39,16 +49,18 @@ class TodayScreenTest {
 
     private val fixture = Fixture()
     private var allowed = true
+    private var battery = BatteryLimit.OPTIMIZED
     private var archiveOpened = false
+    private var opened: Long? = null
     private val model = TodayViewModel(
-        fixture.repository, fixture.settings, { fixture.now }, { DayOfWeek.MONDAY }, { allowed },
+        fixture.repository, fixture.settings, { fixture.now }, { DayOfWeek.MONDAY }, { allowed }, { battery },
     )
 
     @After
     fun tearDown() = fixture.close()
 
     private fun show() = compose.setContent {
-        ClearHabitsTheme(darkTheme = false) { TodayScreen(model, onAdd = {}, onOpen = {}, onArchive = { archiveOpened = true }, onSettings = {}) }
+        ClearHabitsTheme(darkTheme = false) { TodayScreen(model, onAdd = {}, onOpen = { opened = it }, onArchive = { archiveOpened = true }, onSettings = {}) }
     }
 
     private fun tap(name: String) = compose.onNode(circle(name)).performClick()
@@ -170,6 +182,32 @@ class TodayScreenTest {
     }
 
     @Test
+    fun aBlockedBackgroundIsToldOnlyWhenSomethingReminds() {
+        battery = BatteryLimit.BLOCKED
+        runBlocking { fixture.add("Lesen") }
+        show()
+        compose.waitFor(circle("Lesen"))
+        compose.onNodeWithText(fixture.text(R.string.background_blocked)).assertDoesNotExist()
+
+        runBlocking { fixture.add("Dehnen", reminder = LocalTime.of(18, 0)) }
+        compose.waitFor(fixture.text(R.string.background_blocked))
+
+        battery = BatteryLimit.OPTIMIZED
+        model.onResume()
+        compose.waitFor(hasText(fixture.text(R.string.background_blocked)), there = false)
+    }
+
+    @Test
+    fun oneProblemAtATimeIsTold() {
+        battery = BatteryLimit.BLOCKED
+        allowed = false
+        runBlocking { fixture.add("Dehnen", reminder = LocalTime.of(18, 0)) }
+        show()
+        compose.waitFor(fixture.text(R.string.notifications_off))
+        compose.onNodeWithText(fixture.text(R.string.background_blocked)).assertDoesNotExist()
+    }
+
+    @Test
     fun anArchivedHabitIsNowhereAndRemindsOfNothing() {
         allowed = false
         runBlocking {
@@ -181,7 +219,7 @@ class TodayScreenTest {
 
         assertEquals(listOf("Dehnen") to emptyList<String>(), sections())
         assertEquals(listOf("Dehnen"), model.state.value.all.map { it.habit.name })
-        assertTrue(!model.state.value.notificationsBlocked)
+        assertEquals(null, model.state.value.problem)
     }
 
     @Test
@@ -333,5 +371,119 @@ class TodayScreenTest {
 
         compose.onNode(circle("Nr 16")).assertIsDisplayed()
         compose.onNode(circle("Nr 18")).assertIsDisplayed()
+    }
+
+    private fun row(name: String) = hasClickAction() and hasText(name, substring = true) and !isToggleable()
+
+    private fun names() = runBlocking { fixture.repository.histories.first().map { it.habit.name } }
+
+    private fun top(name: String) = compose.onNode(row(name)).fetchSemanticsNode().boundsInRoot.top
+
+    private fun lift(name: String) = compose.onNode(row(name)).performTouchInput {
+        down(center)
+        advanceEventTime(viewConfiguration.longPressTimeoutMillis + 100)
+        moveBy(Offset(0f, -1f))
+    }
+
+    /** With the finger down since [lift]. */
+    private fun moveTo(name: String, y: Float) {
+        val distance = y - top(name)
+        repeat(20) {
+            compose.onRoot().performTouchInput { moveBy(Offset(0f, distance / 20), 32) }
+            compose.waitForIdle()
+        }
+    }
+
+    private fun drop() {
+        compose.onRoot().performTouchInput { up() }
+        compose.waitForIdle()
+    }
+
+    private fun showAllOf(vararg names: String): List<Long> {
+        val ids = runBlocking { names.map { fixture.add(it) } }
+        show()
+        showAll()
+        // In a long list, the last row is not there yet.
+        compose.waitFor(circle(names.first()))
+        compose.waitForIdle()
+        return ids
+    }
+
+    @Test
+    fun aHabitDraggedToTheTopStaysThere() {
+        showAllOf("AA", "BB", "CC")
+        lift("CC")
+        moveTo("CC", top("AA") - 20)
+        drop()
+
+        compose.waitUntil(20_000) { names() == listOf("CC", "AA", "BB") }
+        model.setFilter(TodayFilter.DUE)
+        compose.waitUntil(20_000) { model.state.value.open.map { it.habit.name } == listOf("CC", "AA", "BB") }
+        assertTrue(top("CC") < top("AA") && top("AA") < top("BB"))
+        assertEquals(null, opened)
+    }
+
+    @Test
+    fun aTapOpensAndALongPressWithoutMovingDoesNothing() {
+        val (a) = showAllOf("AA", "BB")
+        compose.onNode(row("BB")).performTouchInput { longClick() }
+        compose.waitForIdle()
+        assertEquals(null, opened)
+        assertEquals(listOf("AA", "BB"), names())
+
+        compose.onNode(row("AA")).performClick()
+        compose.waitForIdle()
+        assertEquals(a, opened)
+    }
+
+    @Test
+    fun aHabitAddedDuringTheDragIsNotLost() {
+        showAllOf("AA", "BB", "CC")
+        lift("CC")
+        runBlocking { fixture.add("DD") }
+        compose.waitFor(circle("DD"))
+        moveTo("CC", top("AA") - 20)
+        drop()
+
+        compose.waitUntil(20_000) { names() == listOf("CC", "AA", "BB", "DD") }
+    }
+
+    @Test
+    fun theOrderCanBeChangedWithoutDragging() {
+        showAllOf("AA", "BB", "CC")
+        val up = fixture.text(R.string.move_up)
+        val down = fixture.text(R.string.move_down)
+        fun actions(name: String) =
+            compose.onNode(row(name)).fetchSemanticsNode().config.getOrNull(SemanticsActions.CustomActions).orEmpty()
+        assertEquals(listOf(listOf(down), listOf(up, down), listOf(up)), listOf("AA", "BB", "CC").map { n -> actions(n).map { it.label } })
+
+        compose.runOnUiThread { actions("BB").first { it.label == up }.action() }
+
+        compose.waitUntil(20_000) { names() == listOf("BB", "AA", "CC") }
+    }
+
+    @Test
+    fun theListScrollsAlongWhenDraggedToItsEnd() {
+        showAllOf(*Array(30) { "Nr ${it + 10}" })
+        lift("Nr 10")
+        val height = compose.onRoot().fetchSemanticsNode().size.height
+        moveTo("Nr 10", height - 150f)
+        // The clock of the test may run on to the very end at once, past the rows in between.
+        compose.waitUntil(30_000) { compose.onAllNodes(row("Nr 39")).fetchSemanticsNodes().isNotEmpty() }
+        drop()
+
+        compose.waitUntil(20_000) { names().indexOf("Nr 10") > 8 }
+        assertEquals(30, names().toSet().size)
+    }
+
+    @Test
+    fun underTodayNothingCanBeDragged() {
+        runBlocking { listOf("AA", "BB", "CC").forEach { fixture.add(it) } }
+        show()
+        compose.waitFor(circle("CC"))
+        lift("CC")
+        moveTo("CC", top("AA") - 20)
+        drop()
+        assertEquals(listOf("AA", "BB", "CC"), names())
     }
 }

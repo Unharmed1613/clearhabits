@@ -10,6 +10,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -17,6 +18,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import eu.clearhabits.app.App
 import eu.clearhabits.app.R
+import eu.clearhabits.app.reminders.BatteryAccess
 import eu.clearhabits.app.reminders.NotificationAccess
 import eu.clearhabits.app.ui.archive.ArchiveScreen
 import eu.clearhabits.app.ui.archive.ArchiveViewModel
@@ -56,6 +58,13 @@ fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
             onTodayOpened()
         }
     }
+    // Outside of the screens, so it belongs to the activity.
+    val undo = viewModel { UndoHost() }
+    WithUndo(undo) { Screens(app, nav, undo) }
+}
+
+@Composable
+private fun Screens(app: App, nav: NavHostController, undo: UndoOffers) {
     NavHost(
         nav,
         startDestination = TODAY,
@@ -67,6 +76,8 @@ fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
             val model = viewModel {
                 TodayViewModel(
                     app.repository, app.settings, app::now, { deviceWeekStart(app) }, { NotificationAccess.allowed(app) },
+                    { BatteryAccess.limit(app) },
+                    undo,
                 )
             }
             TodayScreen(
@@ -79,7 +90,7 @@ fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
         }
         composable("$DETAIL/{$ID}", listOf(navArgument(ID) { type = NavType.LongType })) { entry ->
             val model = viewModel {
-                DetailViewModel(app.repository, app::now, { deviceWeekStart(app) }, entry.habitId)
+                DetailViewModel(app.repository, app::now, { deviceWeekStart(app) }, entry.habitId, undo)
             }
             DetailScreen(
                 model,
@@ -114,7 +125,9 @@ fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
                         app.cloud.changed()
                     },
                     app.backup,
-                ) { NotificationAccess.allowed(app) }
+                    { NotificationAccess.allowed(app) },
+                    { BatteryAccess.limit(app) },
+                )
             }
             val cloud = viewModel { CloudViewModel(app.cloud, app.googleAccess, app.googleBackup) }
             SettingsScreen(model, onBack = { nav.close(entry) }, onInfo = { nav.open(entry, INFO) }, cloud = cloud)

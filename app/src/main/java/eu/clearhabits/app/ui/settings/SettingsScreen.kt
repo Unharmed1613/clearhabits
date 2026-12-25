@@ -17,12 +17,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.clearhabits.app.R
+import eu.clearhabits.app.reminders.ReminderProblem
 import eu.clearhabits.app.ui.ClockDialog
 import eu.clearhabits.app.ui.LinkRow
-import eu.clearhabits.app.ui.NotificationsOffHint
+import eu.clearhabits.app.ui.ReminderHint
 import eu.clearhabits.app.ui.Subscreen
 import eu.clearhabits.app.ui.SwitchRow
 import eu.clearhabits.app.ui.TimeRow
+import eu.clearhabits.app.ui.openAppDetails
 import eu.clearhabits.app.ui.rememberNotificationQuestion
 import eu.clearhabits.app.ui.timeText
 
@@ -41,6 +43,12 @@ fun SettingsScreen(
     Subscreen(stringResource(R.string.settings), onBack) { padding ->
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding)) {
             evening?.let { EveningFields(it, viewModel) }
+            if (viewModel.remindersMayBeLate) {
+                val context = LocalContext.current
+                LinkRow(stringResource(R.string.reminders_late), stringResource(R.string.reminders_late_hint)) {
+                    openAppDetails(context)
+                }
+            }
             DataSection(viewModel)
             cloud?.let { CloudSection(it, onBackupRead = viewModel::offerImport) }
             LinkRow(stringResource(R.string.info), onClick = onInfo)
@@ -62,7 +70,7 @@ private fun EveningFields(evening: EveningNotice, viewModel: SettingsViewModel) 
     }
     TimeRow(timeText(LocalContext.current, evening.time)) { picking = true }
     if (evening.on && viewModel.notificationsOff) {
-        NotificationsOffHint(Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
+        ReminderHint(ReminderProblem.NOTIFICATIONS_OFF, Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
     }
     if (picking) {
         ClockDialog(

@@ -46,7 +46,7 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         val app = application as App
         app.scope.launch {
-            app.reminders.refresh()
+            app.refreshAll()
             // Makes up for a backup that Android has forgotten; without a change it sends nothing.
             if (!CloudBackupJob.isScheduled(app)) app.cloud.changed()
         }

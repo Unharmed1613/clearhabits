@@ -44,6 +44,7 @@ private val LIBRARIES = listOf(
     "JSpecify" to APACHE,
     "Okio" to APACHE,
     "Google Play services (sign-in to Google Drive)" to "Android Software Development Kit License",
+    "Reorderable (Calvin Liang)" to APACHE,
     "Protocol Buffers (AndroidX DataStore)" to "BSD 3-Clause",
 )
 

@@ -29,6 +29,10 @@ _Avoid_: Scheduled day, active day
 Ended, but kept with its history. The **Streak** stands still, nothing reminds, and only looking at it, restoring and deleting are possible. After restoring, the days in between count as missed.
 _Avoid_: Paused, inactive, hidden
 
+**Order**:
+The sequence people give their **Habits**. It holds everywhere: in the lists, in the widget and in the **Export**. New **Habits** come last.
+_Avoid_: Sorting, ranking
+
 ### Recording
 
 **Entry**:
@@ -82,6 +86,10 @@ An **Export** the app puts into the person's own account at a cloud service by i
 _Avoid_: Sync
 
 ### Reminding
+
+**Open**:
+Still to be done today: due and not checked off, or short of a **Weekly goal** and not checked off today. The **Reminder**, the **Evening notice** and the widget all mean this. The today screen also keeps a **Weekly goal** among the open ones after today's check, until the week is **Fulfilled**.
+_Avoid_: Pending, missing
 
 **Reminder**:
 A notification for one **Habit** at its own time of day.

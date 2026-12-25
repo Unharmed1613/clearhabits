@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -45,10 +46,12 @@ import eu.clearhabits.app.R
 import eu.clearhabits.app.ui.ChoiceChip
 import eu.clearhabits.app.ui.IconAction
 import eu.clearhabits.app.ui.LinkRow
-import eu.clearhabits.app.ui.NotificationsOffHint
+import eu.clearhabits.app.ui.ReminderHint
 import eu.clearhabits.app.ui.SectionHeading
+import eu.clearhabits.app.ui.UndoBar
 import eu.clearhabits.app.ui.dayText
 import eu.clearhabits.app.ui.theme.clearColors
+import sh.calvin.reorderable.ReorderableItem
 
 @Composable
 fun TodayScreen(
@@ -73,6 +76,7 @@ fun TodayScreen(
                 Icon(painterResource(R.drawable.ic_add), stringResource(R.string.add_habit))
             }
         },
+        snackbarHost = { UndoBar() },
         containerColor = clearColors.page,
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { padding ->
@@ -96,6 +100,7 @@ private fun HabitList(
     val direction = LocalLayoutDirection.current
     val list = rememberLazyListState()
     KeepPlace(list, state)
+    val dragging = rememberDragging(list, state.all, viewModel::reorder)
     LazyColumn(
         // Not as content padding: the rows would scroll through the clock of the status bar.
         modifier = Modifier.fillMaxSize().padding(top = padding.calculateTopPadding()),
@@ -108,12 +113,12 @@ private fun HabitList(
         ),
     ) {
         item(key = "header") { Header(state, viewModel::setFilter, onSettings) }
-        if (state.notificationsBlocked) {
+        if (state.problem != null) {
             item(key = "blocked") {
-                NotificationsOffHint(Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp))
+                ReminderHint(state.problem, Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp))
             }
         }
-        if (!state.loading) habits(state, viewModel, onOpen)
+        if (!state.loading) habits(state, viewModel, dragging, onOpen)
         // With every habit archived, the way there is on the first screen already.
         if (state.archivedCount > 0 && (state.filter == TodayFilter.ALL || state.all.isEmpty())) {
             item(key = "archive") {
@@ -142,27 +147,47 @@ private fun KeepPlace(list: LazyListState, state: TodayState) {
     }
 }
 
-private fun LazyListScope.habits(state: TodayState, viewModel: TodayViewModel, onOpen: (Long) -> Unit) {
-    fun rows(list: List<HabitItem>, showAll: Boolean) = items(list, key = { it.habit.id }) { item ->
+private fun LazyListScope.habits(
+    state: TodayState,
+    viewModel: TodayViewModel,
+    dragging: Dragging,
+    onOpen: (Long) -> Unit,
+) {
+    @Composable
+    fun Row(item: HabitItem, modifier: Modifier, dragHandle: Modifier, lifted: Boolean, up: (() -> Unit)?, down: (() -> Unit)?) =
         HabitRow(
             item = item,
             weekStart = state.weekStart,
-            showAll = showAll,
-            onCheck = { viewModel.setChecked(item.habit.id, state.day, it) },
+            showAll = state.filter == TodayFilter.ALL,
+            onCheck = { viewModel.checkToday(item.habit.id, state.day, it) },
             onCheckDay = { day, checked -> viewModel.setChecked(item.habit.id, day, checked) },
             onOpen = { onOpen(item.habit.id) },
-            modifier = Modifier.animateItem(),
+            modifier = modifier,
+            dragHandle = dragHandle,
+            lifted = lifted,
+            onMoveUp = up,
+            onMoveDown = down,
         )
+    fun rows(list: List<HabitItem>) = items(list, key = { it.habit.id }) { item ->
+        Row(item, Modifier.animateItem(), dragHandle = Modifier, lifted = false, up = null, down = null)
+    }
+    fun rowsToDrag(list: List<HabitItem>) = itemsIndexed(list, key = { _, item -> item.habit.id }) { index, item ->
+        ReorderableItem(dragging.list, key = item.habit.id) { lifted ->
+            val handle = Modifier.longPressDraggableHandle(onDragStarted = { dragging.start() }, onDragStopped = dragging::stop)
+            fun swap(with: Int): (() -> Unit)? =
+                if (with in list.indices) ({ viewModel.reorder(list.map { it.habit.id }.moved(index, with)) }) else null
+            Row(item, Modifier, handle, lifted, up = swap(index - 1), down = swap(index + 1))
+        }
     }
     when {
         state.all.isEmpty() -> message(if (state.archivedCount == 0) R.string.no_habits else R.string.nothing_due)
-        state.filter == TodayFilter.ALL -> rows(state.all, showAll = true)
+        state.filter == TodayFilter.ALL -> rowsToDrag(dragging.arranged(state.all))
         else -> {
             if (state.open.isEmpty()) message(if (state.done.isEmpty()) R.string.nothing_due else R.string.all_done)
-            rows(state.open, showAll = false)
+            rows(state.open)
             if (state.done.isNotEmpty()) {
                 item(key = "done") { SectionHeading(stringResource(R.string.done), Modifier.animateItem()) }
-                rows(state.done, showAll = false)
+                rows(state.done)
             }
         }
     }

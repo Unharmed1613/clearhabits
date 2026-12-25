@@ -45,7 +45,7 @@ class CloudSectionTest {
     }
 
     private fun show() {
-        val settings = SettingsViewModel(app.settings, {}, fixture.backup) { true }
+        val settings = SettingsViewModel(app.settings, {}, fixture.backup, { true })
         val cloud = CloudViewModel(fixture.cloud, NoGoogle, googleBackup)
         compose.setContent {
             ClearHabitsTheme(darkTheme = false) { SettingsScreen(settings, onBack = {}, onInfo = {}, cloud = cloud) }

@@ -11,6 +11,7 @@ import eu.clearhabits.app.data.DecodeResult
 import eu.clearhabits.app.data.ExportFile
 import eu.clearhabits.app.data.Settings
 import eu.clearhabits.app.data.decodeExport
+import eu.clearhabits.app.reminders.BatteryLimit
 import java.time.LocalTime
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +33,7 @@ class SettingsViewModel(
     private val refreshReminders: suspend () -> Unit,
     private val backup: Backup,
     private val notificationsAllowed: () -> Boolean,
+    private val batteryLimit: () -> BatteryLimit = { BatteryLimit.NONE },
 ) : ViewModel() {
     /** Null until it has been read. */
     val evening: StateFlow<EveningNotice?> =
@@ -41,9 +43,14 @@ class SettingsViewModel(
     var notificationsOff by mutableStateOf(!notificationsAllowed())
         private set
 
+    /** Until the app is exempt from the battery optimization, which Android turns on for every app. */
+    var remindersMayBeLate by mutableStateOf(batteryLimit() != BatteryLimit.NONE)
+        private set
+
     /** Renews what may have changed outside of the app. */
     fun onResume() {
         notificationsOff = !notificationsAllowed()
+        remindersMayBeLate = batteryLimit() != BatteryLimit.NONE
     }
 
     fun setEveningNotice(on: Boolean) = change { settings.setEveningNotice(on) }

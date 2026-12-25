@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="page">#EAF2F8</color>
+
+    <!-- As in ui/theme/Theme.kt and ui/HabitLook.kt, for what the home screen draws without the app. -->
+    <color name="widget_ground">#FFFFFF</color>
+    <color name="widget_open">#D5E6F5</color>
+    <color name="widget_heading">#0F304A</color>
+    <color name="widget_body">#38566E</color>
+    <color name="widget_line">#5F7F99</color>
+    <color name="widget_example_1">#0F766E</color>
+    <color name="widget_example_2">#B45309</color>
 </resources>

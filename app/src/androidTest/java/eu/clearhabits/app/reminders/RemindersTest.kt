@@ -139,10 +139,14 @@ class RemindersTest {
 
     private fun evening(count: Int) = context.resources.getQuantityString(R.plurals.evening_open, count, count)
 
-    private fun awaitEvening(count: Int) = await("evening notice of $count") {
-        val shown = manager.activeNotifications.singleOrNull { it.tag == "evening" }
-            ?.notification?.extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString()
-        shown == if (count == 0) null else evening(count)
+    private fun awaitEvening(count: Int) {
+        await("evening notice of $count") {
+            val shown = manager.activeNotifications.singleOrNull { it.tag == "evening" }
+                ?.notification?.extras?.getCharSequence(Notification.EXTRA_TITLE)?.toString()
+            shown == if (count == 0) null else evening(count)
+        }
+        // Android drops updates of a notification when an app sends more than five a second.
+        SystemClock.sleep(1_000)
     }
 
     /** A habit whose reminder is on screen. */
@@ -173,6 +177,36 @@ class RemindersTest {
         assertEquals("Run", notification.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
         assertEquals(context.getString(R.string.open_today), text("reminder"))
         assertEquals(16 * 60 * 60 * 1000L, notification.timeoutAfter)
+    }
+
+    private fun buttons(tag: String): List<String> =
+        manager.activeNotifications.single { it.tag == tag }.notification.actions.orEmpty().map { it.title.toString() }
+
+    @Test
+    fun onlyTheReminderCanBeCheckedOff() = runBlocking {
+        settings.setEveningNotice(true)
+        shown()
+        now = at("20:00")
+        reminders.refresh()
+        awaitEvening(1)
+
+        assertEquals(listOf(context.getString(R.string.check_off)), buttons("reminder"))
+        assertEquals(emptyList<String>(), buttons("evening"))
+    }
+
+    @Test
+    fun aCheckFromOutsideRemovesTheReminderAndCountsForTheEvening() = runBlocking {
+        settings.setEveningNotice(true)
+        val id = shown()
+        add()
+        now = at("20:00")
+        reminders.refresh()
+        awaitEvening(2)
+
+        repository.record(Check(id, today, true))
+
+        awaitReminders()
+        awaitEvening(1)
     }
 
     @Test

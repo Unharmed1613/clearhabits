@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import eu.clearhabits.app.R
 import eu.clearhabits.app.core.Habit
 import eu.clearhabits.app.reminders.NotificationAccess
+import eu.clearhabits.app.reminders.ReminderProblem
 import eu.clearhabits.app.ui.theme.clearColors
 
 /** A screen reached from the today screen: a title with a way back, on the page's colour. */
@@ -87,6 +88,7 @@ fun Subscreen(
                 actions()
             }
         },
+        snackbarHost = { UndoBar() },
         containerColor = clearColors.page,
         contentWindowInsets = WindowInsets.safeDrawing,
         content = content,
@@ -199,32 +201,50 @@ fun TimeRow(time: String, onClick: () -> Unit) {
 
 /** Says that reminders do not arrive, with the way to change that. */
 @Composable
-fun NotificationsOffHint(modifier: Modifier = Modifier) {
+fun ReminderHint(problem: ReminderProblem, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     Surface(modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = clearColors.soft) {
         Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp)) {
             Text(
-                text = stringResource(R.string.notifications_off),
+                text = stringResource(
+                    when (problem) {
+                        ReminderProblem.NOTIFICATIONS_OFF -> R.string.notifications_off
+                        ReminderProblem.BACKGROUND_BLOCKED -> R.string.background_blocked
+                    },
+                ),
                 modifier = Modifier.padding(end = 8.dp),
                 style = MaterialTheme.typography.bodyMedium,
                 color = clearColors.body,
             )
             Box(Modifier.align(Alignment.End)) {
-                TextButton(onClick = { openNotificationSettings(context) }) {
-                    Text(stringResource(R.string.turn_on), color = clearColors.mark)
+                when (problem) {
+                    ReminderProblem.NOTIFICATIONS_OFF -> HintButton(R.string.turn_on) { openNotificationSettings(context) }
+                    ReminderProblem.BACKGROUND_BLOCKED -> HintButton(R.string.open) { openAppDetails(context) }
                 }
             }
         }
     }
 }
 
+@Composable
+private fun HintButton(label: Int, onClick: () -> Unit) {
+    TextButton(onClick = onClick) { Text(stringResource(label), color = clearColors.mark) }
+}
+
 /** Not every device has the page for notifications; that of the app leads there too. */
-fun openNotificationSettings(context: Context) {
-    val details = Intent(
-        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-        Uri.fromParts("package", context.packageName, null),
-    )
-    for (intent in listOf(NotificationAccess.settingsIntent(context), details)) {
+fun openNotificationSettings(context: Context) =
+    openFirst(context, NotificationAccess.settingsIntent(context), appDetails(context))
+
+/** The system's page for the app, which holds the choice about the battery. It needs no permission. */
+fun openAppDetails(context: Context) = openFirst(context, appDetails(context))
+
+private fun appDetails(context: Context) = Intent(
+    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+    Uri.fromParts("package", context.packageName, null),
+)
+
+private fun openFirst(context: Context, vararg intents: Intent) {
+    for (intent in intents) {
         try {
             context.startActivity(intent)
             return
