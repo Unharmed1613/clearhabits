@@ -155,6 +155,15 @@
         <item quantity="other">%d habits still open</item>
     </plurals>
 
+    <!-- Widget -->
+    <string name="widget_description">See habits and check them off</string>
+    <plurals name="widget_open">
+        <item quantity="one">%d open</item>
+        <item quantity="other">%d open</item>
+    </plurals>
+    <string name="widget_all_done">All done</string>
+    <string name="widget_no_habits">Tap here to add a habit.</string>
+
     <!-- Symbols -->
     <string name="symbol_check">Check mark</string>
     <string name="symbol_water">Water</string>

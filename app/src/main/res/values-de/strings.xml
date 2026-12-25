@@ -153,6 +153,15 @@
         <item quantity="other">Noch %d Gewohnheiten offen</item>
     </plurals>
 
+    <!-- Widget -->
+    <string name="widget_description">Gewohnheiten ansehen und abhaken</string>
+    <plurals name="widget_open">
+        <item quantity="one">%d offen</item>
+        <item quantity="other">%d offen</item>
+    </plurals>
+    <string name="widget_all_done">Alles erledigt</string>
+    <string name="widget_no_habits">Tippe hier, um eine Gewohnheit anzulegen.</string>
+
     <!-- Symbols -->
     <string name="symbol_check">Haken</string>
     <string name="symbol_water">Wasser</string>
