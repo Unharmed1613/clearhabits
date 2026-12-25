@@ -1,5 +1,6 @@
 package eu.clearhabits.app.ui.today
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -78,6 +79,8 @@ fun HabitRow(
         shape = RoundedCornerShape(12.dp),
         color = clearColors.raised,
         shadowElevation = if (lifted) 6.dp else 0.dp,
+        // A shadow alone does not show on the dark page.
+        border = if (lifted) BorderStroke(1.dp, clearColors.line) else null,
     ) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
