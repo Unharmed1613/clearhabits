@@ -95,7 +95,8 @@ class TodayViewModel(
     fun checkToday(id: Long, day: LocalDate, checked: Boolean) {
         viewModelScope.launch {
             repository.setChecked(id, day, checked)
-            if (checked) undo.offer(UndoMessage.CHECKED) { repository.setChecked(id, day, false) } else undo.withdraw()
+            if (checked) undo.offer(UndoMessage.CHECKED, id) { repository.setChecked(id, day, false) }
+            else undo.withdraw(UndoMessage.CHECKED, id)
         }
     }
 

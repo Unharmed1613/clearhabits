@@ -21,6 +21,7 @@ import eu.clearhabits.app.ui.theme.clearColors
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** What can be undone, and how long that is offered. */
@@ -31,18 +32,22 @@ enum class UndoMessage(@StringRes val text: Int, val duration: SnackbarDuration)
 }
 
 interface UndoOffers {
-    fun offer(message: UndoMessage, undo: suspend () -> Unit)
+    fun offer(message: UndoMessage, habitId: Long, undo: suspend () -> Unit)
 
-    /** What was offered has been taken back another way. */
-    fun withdraw()
+    /** What was offered for this habit has been taken back another way; any other offer stays. */
+    fun withdraw(message: UndoMessage, habitId: Long)
 }
 
 object NoUndo : UndoOffers {
-    override fun offer(message: UndoMessage, undo: suspend () -> Unit) = Unit
-    override fun withdraw() = Unit
+    override fun offer(message: UndoMessage, habitId: Long, undo: suspend () -> Unit) = Unit
+    override fun withdraw(message: UndoMessage, habitId: Long) = Unit
 }
 
-class UndoOffer internal constructor(val message: UndoMessage, internal val undo: suspend () -> Unit)
+class UndoOffer internal constructor(
+    val message: UndoMessage,
+    internal val habitId: Long,
+    internal val undo: suspend () -> Unit,
+)
 
 /** Belongs to the activity, so that an offer outlives the screen it comes from. */
 class UndoHost : ViewModel(), UndoOffers {
@@ -53,12 +58,12 @@ class UndoHost : ViewModel(), UndoOffers {
     /** The latest offer; it takes the place of an older one. */
     val current: StateFlow<UndoOffer?> = latest.asStateFlow()
 
-    override fun offer(message: UndoMessage, undo: suspend () -> Unit) {
-        latest.value = UndoOffer(message, undo)
+    override fun offer(message: UndoMessage, habitId: Long, undo: suspend () -> Unit) {
+        latest.value = UndoOffer(message, habitId, undo)
     }
 
-    override fun withdraw() {
-        latest.value = null
+    override fun withdraw(message: UndoMessage, habitId: Long) = latest.update { offer ->
+        offer.takeUnless { it?.message == message && it.habitId == habitId }
     }
 
     fun undo(offer: UndoOffer) {

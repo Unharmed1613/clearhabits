@@ -97,12 +97,12 @@ class DetailViewModel(
     fun archive() {
         viewModelScope.launch {
             repository.archive(habitId)
-            undo.offer(UndoMessage.ARCHIVED) { repository.restore(habitId) }
+            undo.offer(UndoMessage.ARCHIVED, habitId) { repository.restore(habitId) }
         }
     }
 
     fun restore() {
-        undo.withdraw()
+        undo.withdraw(UndoMessage.ARCHIVED, habitId)
         viewModelScope.launch { repository.restore(habitId) }
     }
 
@@ -110,7 +110,7 @@ class DetailViewModel(
         viewModelScope.launch {
             // The screen closes as soon as the habit is gone, and the offer must still be made.
             withContext(NonCancellable) {
-                repository.delete(habitId)?.let { undo.offer(UndoMessage.DELETED) { repository.putBack(it) } }
+                repository.delete(habitId)?.let { undo.offer(UndoMessage.DELETED, habitId) { repository.putBack(it) } }
             }
         }
     }

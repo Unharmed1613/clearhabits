@@ -403,7 +403,8 @@ class TodayScreenTest {
         val ids = runBlocking { names.map { fixture.add(it) } }
         show()
         showAll()
-        compose.waitFor(circle(names.last()))
+        // In a long list, the last row is not there yet.
+        compose.waitFor(circle(names.first()))
         compose.waitForIdle()
         return ids
     }
