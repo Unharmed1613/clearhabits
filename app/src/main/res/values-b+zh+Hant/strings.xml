@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="back">返回</string>
+
+    <!-- Today -->
+    <string name="today">今天</string>
+    <string name="filter_all">全部</string>
+    <string name="done">已完成</string>
+    <string name="add_habit">新增習慣</string>
+    <string name="settings">設定</string>
+    <string name="progress">%1$d/%2$d</string>
+    <string name="checked">已打卡</string>
+    <string name="not_checked">未打卡</string>
+    <string name="checked_extra">額外打卡</string>
+    <string name="not_due">未安排</string>
+    <string name="is_today">今天</string>
+    <string name="no_habits">輕觸 + 新增你的第一個習慣。</string>
+    <string name="nothing_due">今天沒有安排。</string>
+    <string name="all_done">今天的都完成了。</string>
+    <string name="notifications_off">通知已關閉，你將收不到提醒。</string>
+    <string name="turn_on">開啟</string>
+    <string name="background_blocked">Android 會在背景停止 clearhabits，因此收不到提醒。請在「電池」中允許背景使用。</string>
+    <string name="open">開啟</string>
+    <string name="reminders_late">提醒來得太晚？</string>
+    <string name="reminders_late_hint">請在「電池」中允許無限制使用</string>
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
+
+    <!-- Goals and streaks -->
+    <string name="daily">每天</string>
+    <plurals name="times_a_week">
+        <item quantity="other">每週 %d 次</item>
+    </plurals>
+    <plurals name="days_in_a_row">
+        <item quantity="other">連續 %d 天</item>
+    </plurals>
+    <plurals name="weeks_in_a_row">
+        <item quantity="other">連續 %d 週</item>
+    </plurals>
+
+    <!-- Add and edit -->
+    <string name="new_habit">新習慣</string>
+    <string name="edit_habit">編輯習慣</string>
+    <string name="save">儲存</string>
+    <string name="ok">確定</string>
+    <string name="cancel">取消</string>
+    <string name="name">名稱</string>
+    <string name="goal">目標</string>
+    <string name="choice_weekdays">星期幾</string>
+    <string name="choice_weekly">每週次數</string>
+    <string name="fewer_times">減少</string>
+    <string name="more_times">增加</string>
+    <string name="goal_from_today">從今天起生效，之前的日子保持不變。</string>
+    <string name="new_streak">將開始新的連續紀錄。</string>
+    <string name="reminder">提醒</string>
+    <string name="reminder_time">提醒時間</string>
+    <string name="time">時間</string>
+    <string name="color">顏色</string>
+    <string name="symbol">圖示</string>
+    <string name="discard_question">要捨棄變更嗎？</string>
+    <string name="discard">捨棄</string>
+    <string name="keep_editing">繼續編輯</string>
+
+    <!-- Details -->
+    <string name="edit">編輯</string>
+    <string name="delete">刪除</string>
+    <string name="more_options">更多選項</string>
+    <string name="current_streak">目前連續</string>
+    <string name="longest_streak">最長連續</string>
+    <!-- 6 weeks, earlier 40 days: before the goal changed, the streak was counted in days -->
+    <string name="earlier">%1$s，之前 %2$s</string>
+    <string name="off">關閉</string>
+    <string name="delete_question">要刪除「%1$s」嗎？</string>
+    <string name="delete_explanation">這個習慣的所有打卡和連續紀錄都會遺失。</string>
+    <plurals name="days">
+        <item quantity="other">%d 天</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="other">%d 週</item>
+    </plurals>
+
+    <!-- Undo -->
+    <string name="undo">復原</string>
+    <string name="undo_checked">已打卡</string>
+    <string name="undo_archived">已封存</string>
+    <string name="undo_deleted">已刪除</string>
+
+    <!-- History and archive -->
+    <string name="previous_month">上個月</string>
+    <string name="next_month">下個月</string>
+    <string name="archive">封存</string>
+    <string name="archive_verb">封存</string>
+    <string name="restore">還原</string>
+    <string name="archived_on">封存於 %1$s</string>
+    <string name="archive_empty">你已結束的習慣會保存在這裡。</string>
+    <string name="longest_is">最長連續：%1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="other">%d 個習慣</item>
+    </plurals>
+
+    <!-- Export and import -->
+    <string name="data">資料</string>
+    <string name="save_backup">儲存備份</string>
+    <string name="save_backup_hint">將所有習慣存成 JSON 檔案</string>
+    <string name="read_backup">還原備份</string>
+    <string name="read_backup_hint">會取代應用程式中的所有習慣</string>
+    <string name="save_table">另存為表格</string>
+    <string name="save_table_hint">CSV 僅供檢視，無法還原</string>
+    <string name="read_explanation">應用程式中現有的全部內容都會被取代。</string>
+    <string name="replace">取代</string>
+    <string name="date">日期</string>
+    <string name="saved">已儲存。</string>
+    <string name="not_saved">無法儲存檔案。</string>
+    <string name="imported">已還原。</string>
+    <string name="not_read">無法讀取檔案。</string>
+    <string name="not_a_backup">此檔案不是 clearhabits 的備份。</string>
+    <string name="too_new">此備份來自較新的版本。請先更新應用程式。</string>
+    <plurals name="read_question">
+        <item quantity="other">要還原 %d 個習慣嗎？</item>
+    </plurals>
+
+    <!-- Settings and info -->
+    <string name="evening_notice">晚間提醒</string>
+    <string name="evening_notice_hint">只在還有未完成的習慣時出現。</string>
+    <string name="evening_time">晚間提醒時間</string>
+    <string name="info">關於</string>
+    <string name="version">版本 %1$s</string>
+    <string name="your_data">你的資料</string>
+    <string name="your_data_text">clearhabits 無法存取網際網路。如果你的手機已開啟 Google 備份，Android 會將應用程式資料備份到 Google。</string>
+    <string name="privacy_policy">隱私權政策（英文）</string>
+    <string name="license">授權</string>
+    <string name="license_statement">原始碼可供檢視，但並非開放原始碼。</string>
+    <string name="source_code">原始碼</string>
+    <string name="libraries">程式庫和圖示</string>
+    <string name="license_apache">Apache 授權 2.0</string>
+    <string name="license_bsd">BSD 三條款授權</string>
+
+    <!-- Notifications -->
+    <string name="reminders_channel">提醒</string>
+    <string name="evening_channel">晚間提醒</string>
+    <string name="check_off">打卡</string>
+    <string name="open_today">今天尚未完成</string>
+    <string name="week_progress">本週 %1$d/%2$d</string>
+    <plurals name="evening_open">
+        <item quantity="other">還有 %d 個習慣未完成</item>
+    </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">查看習慣並打卡</string>
+    <plurals name="widget_open">
+        <item quantity="other">%d 個未完成</item>
+    </plurals>
+    <string name="widget_all_done">全部完成</string>
+    <string name="widget_no_habits">輕觸這裡新增習慣。</string>
+
+    <!-- Symbols -->
+    <string name="symbol_check">勾號</string>
+    <string name="symbol_water">水</string>
+    <string name="symbol_run">跑步</string>
+    <string name="symbol_walk">步行</string>
+    <string name="symbol_bike">騎車</string>
+    <string name="symbol_strength">肌力</string>
+    <string name="symbol_stretch">伸展</string>
+    <string name="symbol_meditate">冥想</string>
+    <string name="symbol_sleep">睡眠</string>
+    <string name="symbol_wake">起床</string>
+    <string name="symbol_read">閱讀</string>
+    <string name="symbol_write">寫作</string>
+    <string name="symbol_learn">學習</string>
+    <string name="symbol_music">音樂</string>
+    <string name="symbol_food">飲食</string>
+    <string name="symbol_medicine">藥物</string>
+    <string name="symbol_teeth">牙齒</string>
+    <string name="symbol_clean">打掃</string>
+    <string name="symbol_plant">植物</string>
+    <string name="symbol_heart">心</string>
+
+    <!-- Colours -->
+    <string name="color_blue">藍色</string>
+    <string name="color_teal">青色</string>
+    <string name="color_green">綠色</string>
+    <string name="color_olive">橄欖色</string>
+    <string name="color_orange">橙色</string>
+    <string name="color_red">紅色</string>
+    <string name="color_pink">粉紅色</string>
+    <string name="color_violet">紫色</string>
+</resources>

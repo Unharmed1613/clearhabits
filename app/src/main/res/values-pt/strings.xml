@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="back">Voltar</string>
+
+    <!-- Today -->
+    <string name="today">Hoje</string>
+    <string name="filter_all">Todos</string>
+    <string name="done">Concluído</string>
+    <string name="add_habit">Adicionar hábito</string>
+    <string name="settings">Configurações</string>
+    <string name="progress">%1$d de %2$d</string>
+    <string name="checked">marcado</string>
+    <string name="not_checked">não marcado</string>
+    <string name="checked_extra">marcado a mais</string>
+    <string name="not_due">não previsto</string>
+    <string name="is_today">hoje</string>
+    <string name="no_habits">Toque em + para adicionar seu primeiro hábito.</string>
+    <string name="nothing_due">Não há nada previsto para hoje.</string>
+    <string name="all_done">Tudo concluído por hoje.</string>
+    <string name="notifications_off">As notificações estão desativadas. Os lembretes não vão chegar.</string>
+    <string name="turn_on">Ativar</string>
+    <string name="background_blocked">O Android interrompe o clearhabits em segundo plano. Os lembretes não chegam. Permita o uso em segundo plano em “Bateria”.</string>
+    <string name="open">Abrir</string>
+    <string name="reminders_late">Os lembretes chegam atrasados?</string>
+    <string name="reminders_late_hint">Permita o uso sem restrições em “Bateria”</string>
+    <string name="move_up">Mover para cima</string>
+    <string name="move_down">Mover para baixo</string>
+
+    <!-- Goals and streaks -->
+    <string name="daily">Diariamente</string>
+    <plurals name="times_a_week">
+        <item quantity="one">%d vez por semana</item>
+        <item quantity="many">%d vezes por semana</item>
+        <item quantity="other">%d vezes por semana</item>
+    </plurals>
+    <plurals name="days_in_a_row">
+        <item quantity="one">%d dia seguido</item>
+        <item quantity="many">%d dias seguidos</item>
+        <item quantity="other">%d dias seguidos</item>
+    </plurals>
+    <plurals name="weeks_in_a_row">
+        <item quantity="one">%d semana seguida</item>
+        <item quantity="many">%d semanas seguidas</item>
+        <item quantity="other">%d semanas seguidas</item>
+    </plurals>
+
+    <!-- Add and edit -->
+    <string name="new_habit">Novo hábito</string>
+    <string name="edit_habit">Editar hábito</string>
+    <string name="save">Salvar</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancelar</string>
+    <string name="name">Nome</string>
+    <string name="goal">Meta</string>
+    <string name="choice_weekdays">Dias da semana</string>
+    <string name="choice_weekly">Vezes por semana</string>
+    <string name="fewer_times">Menos</string>
+    <string name="more_times">Mais</string>
+    <string name="goal_from_today">Vale a partir de hoje. Os dias anteriores ficam como estão.</string>
+    <string name="new_streak">Uma nova sequência começa.</string>
+    <string name="reminder">Lembrete</string>
+    <string name="reminder_time">Horário do lembrete</string>
+    <string name="time">Horário</string>
+    <string name="color">Cor</string>
+    <string name="symbol">Símbolo</string>
+    <string name="discard_question">Descartar alterações?</string>
+    <string name="discard">Descartar</string>
+    <string name="keep_editing">Continuar editando</string>
+
+    <!-- Details -->
+    <string name="edit">Editar</string>
+    <string name="delete">Excluir</string>
+    <string name="more_options">Mais opções</string>
+    <string name="current_streak">Sequência atual</string>
+    <string name="longest_streak">Maior sequência</string>
+    <!-- 6 weeks, earlier 40 days: before the goal changed, the streak was counted in days -->
+    <string name="earlier">%1$s, antes %2$s</string>
+    <string name="off">Desativado</string>
+    <string name="delete_question">Excluir “%1$s”?</string>
+    <string name="delete_explanation">Todas as marcações e sequências deste hábito serão perdidas.</string>
+    <plurals name="days">
+        <item quantity="one">%d dia</item>
+        <item quantity="many">%d dias</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d semana</item>
+        <item quantity="many">%d semanas</item>
+        <item quantity="other">%d semanas</item>
+    </plurals>
+
+    <!-- Undo -->
+    <string name="undo">Desfazer</string>
+    <string name="undo_checked">Marcado</string>
+    <string name="undo_archived">Arquivado</string>
+    <string name="undo_deleted">Excluído</string>
+
+    <!-- History and archive -->
+    <string name="previous_month">Mês anterior</string>
+    <string name="next_month">Próximo mês</string>
+    <string name="archive">Arquivo</string>
+    <string name="archive_verb">Arquivar</string>
+    <string name="restore">Restaurar</string>
+    <string name="archived_on">Arquivado em %1$s</string>
+    <string name="archive_empty">Os hábitos que você encerrou ficam guardados aqui.</string>
+    <string name="longest_is">Maior sequência: %1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="one">%d hábito</item>
+        <item quantity="many">%d hábitos</item>
+        <item quantity="other">%d hábitos</item>
+    </plurals>
+
+    <!-- Export and import -->
+    <string name="data">Dados</string>
+    <string name="save_backup">Salvar backup</string>
+    <string name="save_backup_hint">Todos os hábitos em um arquivo JSON</string>
+    <string name="read_backup">Restaurar backup</string>
+    <string name="read_backup_hint">Substitui todos os hábitos no app</string>
+    <string name="save_table">Salvar como tabela</string>
+    <string name="save_table_hint">CSV para consulta, não pode ser restaurado</string>
+    <string name="read_explanation">Tudo o que está no app agora será substituído.</string>
+    <string name="replace">Substituir</string>
+    <string name="date">Data</string>
+    <string name="saved">Salvo.</string>
+    <string name="not_saved">Não foi possível salvar o arquivo.</string>
+    <string name="imported">Restaurado.</string>
+    <string name="not_read">Não foi possível ler o arquivo.</string>
+    <string name="not_a_backup">Este arquivo não é um backup do clearhabits.</string>
+    <string name="too_new">Este backup é de uma versão mais recente. Atualize o app primeiro.</string>
+    <plurals name="read_question">
+        <item quantity="one">Restaurar %d hábito?</item>
+        <item quantity="many">Restaurar %d hábitos?</item>
+        <item quantity="other">Restaurar %d hábitos?</item>
+    </plurals>
+
+    <!-- Settings and info -->
+    <string name="evening_notice">Aviso da noite</string>
+    <string name="evening_notice_hint">Só chega quando ainda há algo pendente.</string>
+    <string name="evening_time">Horário do aviso da noite</string>
+    <string name="info">Informações</string>
+    <string name="version">Versão %1$s</string>
+    <string name="your_data">Seus dados</string>
+    <string name="your_data_text">O clearhabits não tem acesso à Internet. Se o backup do Google estiver ativado no seu celular, o Android salva os dados do app no Google.</string>
+    <string name="privacy_policy">Política de privacidade (em inglês)</string>
+    <string name="license">Licença</string>
+    <string name="license_statement">O código-fonte pode ser consultado, mas não é open source.</string>
+    <string name="source_code">Código-fonte</string>
+    <string name="libraries">Bibliotecas e símbolos</string>
+    <string name="license_apache">Licença Apache 2.0</string>
+    <string name="license_bsd">Licença BSD de 3 cláusulas</string>
+
+    <!-- Notifications -->
+    <string name="reminders_channel">Lembretes</string>
+    <string name="evening_channel">Aviso da noite</string>
+    <string name="check_off">Marcar</string>
+    <string name="open_today">Ainda pendente hoje</string>
+    <string name="week_progress">%1$d de %2$d esta semana</string>
+    <plurals name="evening_open">
+        <item quantity="one">Ainda há %d hábito pendente</item>
+        <item quantity="many">Ainda há %d hábitos pendentes</item>
+        <item quantity="other">Ainda há %d hábitos pendentes</item>
+    </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">Ver os hábitos e marcá-los</string>
+    <plurals name="widget_open">
+        <item quantity="one">%d pendente</item>
+        <item quantity="many">%d pendentes</item>
+        <item quantity="other">%d pendentes</item>
+    </plurals>
+    <string name="widget_all_done">Tudo concluído</string>
+    <string name="widget_no_habits">Toque aqui para adicionar um hábito.</string>
+
+    <!-- Symbols -->
+    <string name="symbol_check">Marca de seleção</string>
+    <string name="symbol_water">Água</string>
+    <string name="symbol_run">Corrida</string>
+    <string name="symbol_walk">Caminhada</string>
+    <string name="symbol_bike">Bicicleta</string>
+    <string name="symbol_strength">Força</string>
+    <string name="symbol_stretch">Alongamento</string>
+    <string name="symbol_meditate">Meditação</string>
+    <string name="symbol_sleep">Sono</string>
+    <string name="symbol_wake">Acordar</string>
+    <string name="symbol_read">Leitura</string>
+    <string name="symbol_write">Escrita</string>
+    <string name="symbol_learn">Aprendizado</string>
+    <string name="symbol_music">Música</string>
+    <string name="symbol_food">Alimentação</string>
+    <string name="symbol_medicine">Remédio</string>
+    <string name="symbol_teeth">Dentes</string>
+    <string name="symbol_clean">Limpeza</string>
+    <string name="symbol_plant">Plantas</string>
+    <string name="symbol_heart">Coração</string>
+
+    <!-- Colours -->
+    <string name="color_blue">Azul</string>
+    <string name="color_teal">Turquesa</string>
+    <string name="color_green">Verde</string>
+    <string name="color_olive">Oliva</string>
+    <string name="color_orange">Laranja</string>
+    <string name="color_red">Vermelho</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_violet">Violeta</string>
+</resources>

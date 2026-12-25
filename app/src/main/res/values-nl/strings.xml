@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="back">Terug</string>
+
+    <!-- Today -->
+    <string name="today">Vandaag</string>
+    <string name="filter_all">Alle</string>
+    <string name="done">Gedaan</string>
+    <string name="add_habit">Gewoonte toevoegen</string>
+    <string name="settings">Instellingen</string>
+    <string name="progress">%1$d van %2$d</string>
+    <string name="checked">afgevinkt</string>
+    <string name="not_checked">niet afgevinkt</string>
+    <string name="checked_extra">extra afgevinkt</string>
+    <string name="not_due">niet gepland</string>
+    <string name="is_today">vandaag</string>
+    <string name="no_habits">Tik op + om je eerste gewoonte toe te voegen.</string>
+    <string name="nothing_due">Er staat vandaag niets gepland.</string>
+    <string name="all_done">Alles is gedaan voor vandaag.</string>
+    <string name="notifications_off">Meldingen staan uit. Herinneringen komen niet aan.</string>
+    <string name="turn_on">Inschakelen</string>
+    <string name="background_blocked">Android stopt clearhabits op de achtergrond. Herinneringen komen niet aan. Sta gebruik op de achtergrond toe onder ‘Batterij’.</string>
+    <string name="open">Openen</string>
+    <string name="reminders_late">Komen herinneringen te laat?</string>
+    <string name="reminders_late_hint">Sta onbeperkt gebruik toe onder ‘Batterij’</string>
+    <string name="move_up">Omhoog</string>
+    <string name="move_down">Omlaag</string>
+
+    <!-- Goals and streaks -->
+    <string name="daily">Dagelijks</string>
+    <plurals name="times_a_week">
+        <item quantity="one">%d keer per week</item>
+        <item quantity="other">%d keer per week</item>
+    </plurals>
+    <plurals name="days_in_a_row">
+        <item quantity="one">%d dag op rij</item>
+        <item quantity="other">%d dagen op rij</item>
+    </plurals>
+    <plurals name="weeks_in_a_row">
+        <item quantity="one">%d week op rij</item>
+        <item quantity="other">%d weken op rij</item>
+    </plurals>
+
+    <!-- Add and edit -->
+    <string name="new_habit">Nieuwe gewoonte</string>
+    <string name="edit_habit">Gewoonte bewerken</string>
+    <string name="save">Opslaan</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuleren</string>
+    <string name="name">Naam</string>
+    <string name="goal">Doel</string>
+    <string name="choice_weekdays">Weekdagen</string>
+    <string name="choice_weekly">Keer per week</string>
+    <string name="fewer_times">Minder</string>
+    <string name="more_times">Meer</string>
+    <string name="goal_from_today">Geldt vanaf vandaag. Eerdere dagen blijven zoals ze zijn.</string>
+    <string name="new_streak">Er begint een nieuwe reeks.</string>
+    <string name="reminder">Herinnering</string>
+    <string name="reminder_time">Tijd van de herinnering</string>
+    <string name="time">Tijd</string>
+    <string name="color">Kleur</string>
+    <string name="symbol">Symbool</string>
+    <string name="discard_question">Wijzigingen verwijderen?</string>
+    <string name="discard">Verwijderen</string>
+    <string name="keep_editing">Verder bewerken</string>
+
+    <!-- Details -->
+    <string name="edit">Bewerken</string>
+    <string name="delete">Verwijderen</string>
+    <string name="more_options">Meer opties</string>
+    <string name="current_streak">Huidige reeks</string>
+    <string name="longest_streak">Langste reeks</string>
+    <!-- 6 weeks, earlier 40 days: before the goal changed, the streak was counted in days -->
+    <string name="earlier">%1$s, eerder %2$s</string>
+    <string name="off">Uit</string>
+    <string name="delete_question">‘%1$s’ verwijderen?</string>
+    <string name="delete_explanation">Alle vinkjes en reeksen van deze gewoonte gaan verloren.</string>
+    <plurals name="days">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dagen</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weken</item>
+    </plurals>
+
+    <!-- Undo -->
+    <string name="undo">Ongedaan maken</string>
+    <string name="undo_checked">Afgevinkt</string>
+    <string name="undo_archived">Gearchiveerd</string>
+    <string name="undo_deleted">Verwijderd</string>
+
+    <!-- History and archive -->
+    <string name="previous_month">Vorige maand</string>
+    <string name="next_month">Volgende maand</string>
+    <string name="archive">Archief</string>
+    <string name="archive_verb">Archiveren</string>
+    <string name="restore">Terugzetten</string>
+    <string name="archived_on">Gearchiveerd op %1$s</string>
+    <string name="archive_empty">Hier staan gewoonten die je hebt beëindigd.</string>
+    <string name="longest_is">Langste reeks: %1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="one">%d gewoonte</item>
+        <item quantity="other">%d gewoonten</item>
+    </plurals>
+
+    <!-- Export and import -->
+    <string name="data">Gegevens</string>
+    <string name="save_backup">Back-up opslaan</string>
+    <string name="save_backup_hint">Alle gewoonten als JSON-bestand</string>
+    <string name="read_backup">Back-up terugzetten</string>
+    <string name="read_backup_hint">Vervangt alle gewoonten in de app</string>
+    <string name="save_table">Opslaan als tabel</string>
+    <string name="save_table_hint">CSV om te bekijken, kan niet worden teruggezet</string>
+    <string name="read_explanation">Alles wat nu in de app staat, wordt vervangen.</string>
+    <string name="replace">Vervangen</string>
+    <string name="date">Datum</string>
+    <string name="saved">Opgeslagen.</string>
+    <string name="not_saved">Het bestand kon niet worden opgeslagen.</string>
+    <string name="imported">Teruggezet.</string>
+    <string name="not_read">Het bestand kon niet worden gelezen.</string>
+    <string name="not_a_backup">Dit bestand is geen back-up van clearhabits.</string>
+    <string name="too_new">Deze back-up komt uit een nieuwere versie. Werk eerst de app bij.</string>
+    <plurals name="read_question">
+        <item quantity="one">%d gewoonte terugzetten?</item>
+        <item quantity="other">%d gewoonten terugzetten?</item>
+    </plurals>
+
+    <!-- Settings and info -->
+    <string name="evening_notice">Avondmelding</string>
+    <string name="evening_notice_hint">Komt alleen als er nog iets openstaat.</string>
+    <string name="evening_time">Tijd van de avondmelding</string>
+    <string name="info">Info</string>
+    <string name="version">Versie %1$s</string>
+    <string name="your_data">Je gegevens</string>
+    <string name="your_data_text">clearhabits heeft geen internettoegang. Als Google-back-up op je telefoon aanstaat, maakt Android bij Google een back-up van de gegevens van de app.</string>
+    <string name="privacy_policy">Privacybeleid (Engels)</string>
+    <string name="license">Licentie</string>
+    <string name="license_statement">De broncode is in te zien, maar niet open source.</string>
+    <string name="source_code">Broncode</string>
+    <string name="libraries">Bibliotheken en symbolen</string>
+    <string name="license_apache">Apache-licentie 2.0</string>
+    <string name="license_bsd">BSD-licentie met 3 clausules</string>
+
+    <!-- Notifications -->
+    <string name="reminders_channel">Herinneringen</string>
+    <string name="evening_channel">Avondmelding</string>
+    <string name="check_off">Afvinken</string>
+    <string name="open_today">Vandaag nog open</string>
+    <string name="week_progress">%1$d van %2$d deze week</string>
+    <plurals name="evening_open">
+        <item quantity="one">Nog %d gewoonte open</item>
+        <item quantity="other">Nog %d gewoonten open</item>
+    </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">Gewoonten bekijken en afvinken</string>
+    <plurals name="widget_open">
+        <item quantity="one">%d open</item>
+        <item quantity="other">%d open</item>
+    </plurals>
+    <string name="widget_all_done">Alles gedaan</string>
+    <string name="widget_no_habits">Tik hier om een gewoonte toe te voegen.</string>
+
+    <!-- Symbols -->
+    <string name="symbol_check">Vinkje</string>
+    <string name="symbol_water">Water</string>
+    <string name="symbol_run">Hardlopen</string>
+    <string name="symbol_walk">Wandelen</string>
+    <string name="symbol_bike">Fietsen</string>
+    <string name="symbol_strength">Kracht</string>
+    <string name="symbol_stretch">Rekken</string>
+    <string name="symbol_meditate">Meditatie</string>
+    <string name="symbol_sleep">Slaap</string>
+    <string name="symbol_wake">Opstaan</string>
+    <string name="symbol_read">Lezen</string>
+    <string name="symbol_write">Schrijven</string>
+    <string name="symbol_learn">Leren</string>
+    <string name="symbol_music">Muziek</string>
+    <string name="symbol_food">Eten</string>
+    <string name="symbol_medicine">Medicijnen</string>
+    <string name="symbol_teeth">Tanden</string>
+    <string name="symbol_clean">Schoonmaken</string>
+    <string name="symbol_plant">Planten</string>
+    <string name="symbol_heart">Hart</string>
+
+    <!-- Colours -->
+    <string name="color_blue">Blauw</string>
+    <string name="color_teal">Turquoise</string>
+    <string name="color_green">Groen</string>
+    <string name="color_olive">Olijf</string>
+    <string name="color_orange">Oranje</string>
+    <string name="color_red">Rood</string>
+    <string name="color_pink">Roze</string>
+    <string name="color_violet">Violet</string>
+</resources>

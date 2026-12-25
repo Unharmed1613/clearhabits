@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="back">वापस</string>
+
+    <!-- Today -->
+    <string name="today">आज</string>
+    <string name="filter_all">सभी</string>
+    <string name="done">पूरा हुआ</string>
+    <string name="add_habit">आदत जोड़ें</string>
+    <string name="settings">सेटिंग</string>
+    <string name="progress">%2$d में से %1$d</string>
+    <string name="checked">सही का निशान लगा है</string>
+    <string name="not_checked">सही का निशान नहीं लगा है</string>
+    <string name="checked_extra">अतिरिक्त निशान लगा है</string>
+    <string name="not_due">तय नहीं</string>
+    <string name="is_today">आज</string>
+    <string name="no_habits">अपनी पहली आदत जोड़ने के लिए + पर टैप करें।</string>
+    <string name="nothing_due">आज के लिए कुछ तय नहीं है।</string>
+    <string name="all_done">आज का सब कुछ पूरा हो गया।</string>
+    <string name="notifications_off">सूचनाएँ बंद हैं। रिमाइंडर आप तक नहीं पहुँचेंगे।</string>
+    <string name="turn_on">चालू करें</string>
+    <string name="background_blocked">Android बैकग्राउंड में clearhabits को रोक देता है। रिमाइंडर नहीं आते। “बैटरी” में बैकग्राउंड में इस्तेमाल की अनुमति दें।</string>
+    <string name="open">खोलें</string>
+    <string name="reminders_late">रिमाइंडर देर से आते हैं?</string>
+    <string name="reminders_late_hint">“बैटरी” में बिना रोक-टोक इस्तेमाल की अनुमति दें</string>
+    <string name="move_up">ऊपर ले जाएँ</string>
+    <string name="move_down">नीचे ले जाएँ</string>
+
+    <!-- Goals and streaks -->
+    <string name="daily">रोज़</string>
+    <plurals name="times_a_week">
+        <item quantity="one">हफ़्ते में %d बार</item>
+        <item quantity="other">हफ़्ते में %d बार</item>
+    </plurals>
+    <plurals name="days_in_a_row">
+        <item quantity="one">लगातार %d दिन</item>
+        <item quantity="other">लगातार %d दिन</item>
+    </plurals>
+    <plurals name="weeks_in_a_row">
+        <item quantity="one">लगातार %d हफ़्ता</item>
+        <item quantity="other">लगातार %d हफ़्ते</item>
+    </plurals>
+
+    <!-- Add and edit -->
+    <string name="new_habit">नई आदत</string>
+    <string name="edit_habit">आदत में बदलाव करें</string>
+    <string name="save">सहेजें</string>
+    <string name="ok">ठीक है</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="name">नाम</string>
+    <string name="goal">लक्ष्य</string>
+    <string name="choice_weekdays">हफ़्ते के दिन</string>
+    <string name="choice_weekly">हफ़्ते में कितनी बार</string>
+    <string name="fewer_times">कम</string>
+    <string name="more_times">ज़्यादा</string>
+    <string name="goal_from_today">आज से लागू। पिछले दिन जैसे हैं वैसे ही रहेंगे।</string>
+    <string name="new_streak">एक नया सिलसिला शुरू होगा।</string>
+    <string name="reminder">रिमाइंडर</string>
+    <string name="reminder_time">रिमाइंडर का समय</string>
+    <string name="time">समय</string>
+    <string name="color">रंग</string>
+    <string name="symbol">चिह्न</string>
+    <string name="discard_question">बदलाव छोड़ दें?</string>
+    <string name="discard">छोड़ दें</string>
+    <string name="keep_editing">बदलाव जारी रखें</string>
+
+    <!-- Details -->
+    <string name="edit">बदलाव करें</string>
+    <string name="delete">हटाएँ</string>
+    <string name="more_options">ज़्यादा विकल्प</string>
+    <string name="current_streak">मौजूदा सिलसिला</string>
+    <string name="longest_streak">सबसे लंबा सिलसिला</string>
+    <!-- 6 weeks, earlier 40 days: before the goal changed, the streak was counted in days -->
+    <string name="earlier">%1$s, पहले %2$s</string>
+    <string name="off">बंद</string>
+    <string name="delete_question">“%1$s” को हटाएँ?</string>
+    <string name="delete_explanation">इस आदत के सभी निशान और सिलसिले मिट जाएँगे।</string>
+    <plurals name="days">
+        <item quantity="one">%d दिन</item>
+        <item quantity="other">%d दिन</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d हफ़्ता</item>
+        <item quantity="other">%d हफ़्ते</item>
+    </plurals>
+
+    <!-- Undo -->
+    <string name="undo">पहले जैसा करें</string>
+    <string name="undo_checked">निशान लगाया गया</string>
+    <string name="undo_archived">संग्रहित किया गया</string>
+    <string name="undo_deleted">हटाया गया</string>
+
+    <!-- History and archive -->
+    <string name="previous_month">पिछला महीना</string>
+    <string name="next_month">अगला महीना</string>
+    <string name="archive">संग्रह</string>
+    <string name="archive_verb">संग्रहित करें</string>
+    <string name="restore">वापस लाएँ</string>
+    <string name="archived_on">संग्रहित: %1$s</string>
+    <string name="archive_empty">आपकी ख़त्म की गई आदतें यहाँ रहती हैं।</string>
+    <string name="longest_is">सबसे लंबा सिलसिला: %1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="one">%d आदत</item>
+        <item quantity="other">%d आदतें</item>
+    </plurals>
+
+    <!-- Export and import -->
+    <string name="data">डेटा</string>
+    <string name="save_backup">बैकअप सहेजें</string>
+    <string name="save_backup_hint">सभी आदतें JSON फ़ाइल के रूप में</string>
+    <string name="read_backup">बैकअप वापस लाएँ</string>
+    <string name="read_backup_hint">ऐप की सभी आदतों को बदल देता है</string>
+    <string name="save_table">तालिका के रूप में सहेजें</string>
+    <string name="save_table_hint">देखने के लिए CSV, इसे वापस नहीं लाया जा सकता</string>
+    <string name="read_explanation">ऐप में अभी जो कुछ है, वह सब बदल दिया जाएगा।</string>
+    <string name="replace">बदलें</string>
+    <string name="date">तारीख़</string>
+    <string name="saved">सहेजा गया।</string>
+    <string name="not_saved">फ़ाइल सहेजी नहीं जा सकी।</string>
+    <string name="imported">वापस लाया गया।</string>
+    <string name="not_read">फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="not_a_backup">यह फ़ाइल clearhabits का बैकअप नहीं है।</string>
+    <string name="too_new">यह बैकअप किसी नए वर्शन का है। पहले ऐप अपडेट करें।</string>
+    <plurals name="read_question">
+        <item quantity="one">%d आदत वापस लाएँ?</item>
+        <item quantity="other">%d आदतें वापस लाएँ?</item>
+    </plurals>
+
+    <!-- Settings and info -->
+    <string name="evening_notice">शाम की सूचना</string>
+    <string name="evening_notice_hint">तभी आती है जब कुछ बाकी हो।</string>
+    <string name="evening_time">शाम की सूचना का समय</string>
+    <string name="info">जानकारी</string>
+    <string name="version">वर्शन %1$s</string>
+    <string name="your_data">आपका डेटा</string>
+    <string name="your_data_text">clearhabits के पास इंटरनेट ऐक्सेस नहीं है। अगर आपके फ़ोन पर Google बैकअप चालू है, तो Android ऐप के डेटा का बैकअप Google पर रखता है।</string>
+    <string name="privacy_policy">निजता नीति (अंग्रेज़ी में)</string>
+    <string name="license">लाइसेंस</string>
+    <string name="license_statement">सोर्स कोड देखा जा सकता है, लेकिन यह ओपन सोर्स नहीं है।</string>
+    <string name="source_code">सोर्स कोड</string>
+    <string name="libraries">लाइब्रेरी और चिह्न</string>
+    <string name="license_apache">Apache लाइसेंस 2.0</string>
+    <string name="license_bsd">BSD 3-क्लॉज़ लाइसेंस</string>
+
+    <!-- Notifications -->
+    <string name="reminders_channel">रिमाइंडर</string>
+    <string name="evening_channel">शाम की सूचना</string>
+    <string name="check_off">निशान लगाएँ</string>
+    <string name="open_today">आज अभी बाकी है</string>
+    <string name="week_progress">इस हफ़्ते %2$d में से %1$d</string>
+    <plurals name="evening_open">
+        <item quantity="one">%d आदत अभी बाकी है</item>
+        <item quantity="other">%d आदतें अभी बाकी हैं</item>
+    </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">आदतें देखें और निशान लगाएँ</string>
+    <plurals name="widget_open">
+        <item quantity="one">%d बाकी</item>
+        <item quantity="other">%d बाकी</item>
+    </plurals>
+    <string name="widget_all_done">सब पूरा हुआ</string>
+    <string name="widget_no_habits">आदत जोड़ने के लिए यहाँ टैप करें।</string>
+
+    <!-- Symbols -->
+    <string name="symbol_check">सही का निशान</string>
+    <string name="symbol_water">पानी</string>
+    <string name="symbol_run">दौड़ना</string>
+    <string name="symbol_walk">पैदल चलना</string>
+    <string name="symbol_bike">साइकल चलाना</string>
+    <string name="symbol_strength">ताक़त</string>
+    <string name="symbol_stretch">स्ट्रेचिंग</string>
+    <string name="symbol_meditate">ध्यान</string>
+    <string name="symbol_sleep">नींद</string>
+    <string name="symbol_wake">जागना</string>
+    <string name="symbol_read">पढ़ना</string>
+    <string name="symbol_write">लिखना</string>
+    <string name="symbol_learn">सीखना</string>
+    <string name="symbol_music">संगीत</string>
+    <string name="symbol_food">खाना</string>
+    <string name="symbol_medicine">दवा</string>
+    <string name="symbol_teeth">दाँत</string>
+    <string name="symbol_clean">सफ़ाई</string>
+    <string name="symbol_plant">पौधे</string>
+    <string name="symbol_heart">दिल</string>
+
+    <!-- Colours -->
+    <string name="color_blue">नीला</string>
+    <string name="color_teal">फ़िरोज़ी</string>
+    <string name="color_green">हरा</string>
+    <string name="color_olive">जैतूनी</string>
+    <string name="color_orange">नारंगी</string>
+    <string name="color_red">लाल</string>
+    <string name="color_pink">गुलाबी</string>
+    <string name="color_violet">बैंगनी</string>
+</resources>

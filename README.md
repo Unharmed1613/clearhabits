@@ -13,7 +13,7 @@ Status: version 1.2 is built but not published yet.
 - An order of your own, by dragging
 - An archive for habits you have ended, with their history
 - Export to JSON as a full backup, and to CSV for spreadsheets ([format](docs/export-format.md))
-- English and German, light and dark, Android 8.0 and newer
+- 17 languages, light and dark, Android 8.0 and newer
 
 Android's own backup is on, so the data may be stored with Google if backup is enabled on the phone ([why](docs/adr/0003-android-backup-stays-on.md)).
 

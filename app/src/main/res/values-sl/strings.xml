@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="back">Nazaj</string>
+
+    <!-- Today -->
+    <string name="today">Danes</string>
+    <string name="filter_all">Vse</string>
+    <string name="done">Opravljeno</string>
+    <string name="add_habit">Dodaj navado</string>
+    <string name="settings">Nastavitve</string>
+    <string name="progress">%1$d od %2$d</string>
+    <string name="checked">odkljukano</string>
+    <string name="not_checked">ni odkljukano</string>
+    <string name="checked_extra">dodatno odkljukano</string>
+    <string name="not_due">ni na vrsti</string>
+    <string name="is_today">danes</string>
+    <string name="no_habits">Tapni +, da dodaš svojo prvo navado.</string>
+    <string name="nothing_due">Danes ni nič na vrsti.</string>
+    <string name="all_done">Za danes je vse opravljeno.</string>
+    <string name="notifications_off">Obvestila so izklopljena. Opomniki ne bodo prispeli.</string>
+    <string name="turn_on">Vklopi</string>
+    <string name="background_blocked">Android ustavlja clearhabits v ozadju. Opomniki ne prispejo. Dovoli uporabo v ozadju v razdelku »Baterija«.</string>
+    <string name="open">Odpri</string>
+    <string name="reminders_late">Opomniki zamujajo?</string>
+    <string name="reminders_late_hint">Dovoli neomejeno uporabo v razdelku »Baterija«</string>
+    <string name="move_up">Premakni navzgor</string>
+    <string name="move_down">Premakni navzdol</string>
+
+    <!-- Goals and streaks -->
+    <string name="daily">Vsak dan</string>
+    <plurals name="times_a_week">
+        <item quantity="one">%d-krat na teden</item>
+        <item quantity="two">%d-krat na teden</item>
+        <item quantity="few">%d-krat na teden</item>
+        <item quantity="other">%d-krat na teden</item>
+    </plurals>
+    <plurals name="days_in_a_row">
+        <item quantity="one">%d dan zapored</item>
+        <item quantity="two">%d dneva zapored</item>
+        <item quantity="few">%d dnevi zapored</item>
+        <item quantity="other">%d dni zapored</item>
+    </plurals>
+    <plurals name="weeks_in_a_row">
+        <item quantity="one">%d teden zapored</item>
+        <item quantity="two">%d tedna zapored</item>
+        <item quantity="few">%d tedni zapored</item>
+        <item quantity="other">%d tednov zapored</item>
+    </plurals>
+
+    <!-- Add and edit -->
+    <string name="new_habit">Nova navada</string>
+    <string name="edit_habit">Uredi navado</string>
+    <string name="save">Shrani</string>
+    <string name="ok">V redu</string>
+    <string name="cancel">Prekliči</string>
+    <string name="name">Ime</string>
+    <string name="goal">Cilj</string>
+    <string name="choice_weekdays">Dnevi v tednu</string>
+    <string name="choice_weekly">Krat na teden</string>
+    <string name="fewer_times">Manj</string>
+    <string name="more_times">Več</string>
+    <string name="goal_from_today">Velja od danes. Prejšnji dnevi ostanejo, kot so.</string>
+    <string name="new_streak">Začne se nov niz.</string>
+    <string name="reminder">Opomnik</string>
+    <string name="reminder_time">Ura opomnika</string>
+    <string name="time">Ura</string>
+    <string name="color">Barva</string>
+    <string name="symbol">Simbol</string>
+    <string name="discard_question">Zavržem spremembe?</string>
+    <string name="discard">Zavrzi</string>
+    <string name="keep_editing">Nadaljuj urejanje</string>
+
+    <!-- Details -->
+    <string name="edit">Uredi</string>
+    <string name="delete">Izbriši</string>
+    <string name="more_options">Več možnosti</string>
+    <string name="current_streak">Trenutni niz</string>
+    <string name="longest_streak">Najdaljši niz</string>
+    <!-- 6 weeks, earlier 40 days: before the goal changed, the streak was counted in days -->
+    <string name="earlier">%1$s, prej %2$s</string>
+    <string name="off">Izklopljeno</string>
+    <string name="delete_question">Izbrišem »%1$s«?</string>
+    <string name="delete_explanation">Vse kljukice in nizi te navade bodo izgubljeni.</string>
+    <plurals name="days">
+        <item quantity="one">%d dan</item>
+        <item quantity="two">%d dneva</item>
+        <item quantity="few">%d dnevi</item>
+        <item quantity="other">%d dni</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d teden</item>
+        <item quantity="two">%d tedna</item>
+        <item quantity="few">%d tedni</item>
+        <item quantity="other">%d tednov</item>
+    </plurals>
+
+    <!-- Undo -->
+    <string name="undo">Razveljavi</string>
+    <string name="undo_checked">Odkljukano</string>
+    <string name="undo_archived">Arhivirano</string>
+    <string name="undo_deleted">Izbrisano</string>
+
+    <!-- History and archive -->
+    <string name="previous_month">Prejšnji mesec</string>
+    <string name="next_month">Naslednji mesec</string>
+    <string name="archive">Arhiv</string>
+    <string name="archive_verb">Arhiviraj</string>
+    <string name="restore">Obnovi</string>
+    <string name="archived_on">Arhivirano: %1$s</string>
+    <string name="archive_empty">Tukaj so shranjene zaključene navade.</string>
+    <string name="longest_is">Najdaljši niz: %1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="one">%d navada</item>
+        <item quantity="two">%d navadi</item>
+        <item quantity="few">%d navade</item>
+        <item quantity="other">%d navad</item>
+    </plurals>
+
+    <!-- Export and import -->
+    <string name="data">Podatki</string>
+    <string name="save_backup">Shrani varnostno kopijo</string>
+    <string name="save_backup_hint">Vse navade v datoteki JSON</string>
+    <string name="read_backup">Obnovi varnostno kopijo</string>
+    <string name="read_backup_hint">Zamenja vse navade v aplikaciji</string>
+    <string name="save_table">Shrani kot tabelo</string>
+    <string name="save_table_hint">CSV za ogled, obnoviti ga ni mogoče</string>
+    <string name="read_explanation">Vse, kar je zdaj v aplikaciji, bo zamenjano.</string>
+    <string name="replace">Zamenjaj</string>
+    <string name="date">Datum</string>
+    <string name="saved">Shranjeno.</string>
+    <string name="not_saved">Datoteke ni bilo mogoče shraniti.</string>
+    <string name="imported">Obnovljeno.</string>
+    <string name="not_read">Datoteke ni bilo mogoče prebrati.</string>
+    <string name="not_a_backup">Ta datoteka ni varnostna kopija clearhabits.</string>
+    <string name="too_new">Ta kopija je iz novejše različice. Najprej posodobi aplikacijo.</string>
+    <plurals name="read_question">
+        <item quantity="one">Obnovim %d navado?</item>
+        <item quantity="two">Obnovim %d navadi?</item>
+        <item quantity="few">Obnovim %d navade?</item>
+        <item quantity="other">Obnovim %d navad?</item>
+    </plurals>
+
+    <!-- Settings and info -->
+    <string name="evening_notice">Večerno obvestilo</string>
+    <string name="evening_notice_hint">Pride samo, če je še kaj odprto.</string>
+    <string name="evening_time">Ura večernega obvestila</string>
+    <string name="info">Informacije</string>
+    <string name="version">Različica %1$s</string>
+    <string name="your_data">Tvoji podatki</string>
+    <string name="your_data_text">clearhabits nima dostopa do interneta. Če je na telefonu vklopljeno varnostno kopiranje Google, Android podatke aplikacije shrani pri Googlu.</string>
+    <string name="privacy_policy">Pravilnik o zasebnosti (v angleščini)</string>
+    <string name="license">Licenca</string>
+    <string name="license_statement">Izvorna koda je na vpogled, vendar ni odprtokodna.</string>
+    <string name="source_code">Izvorna koda</string>
+    <string name="libraries">Knjižnice in simboli</string>
+    <string name="license_apache">Licenca Apache 2.0</string>
+    <string name="license_bsd">Licenca BSD s 3 členi</string>
+
+    <!-- Notifications -->
+    <string name="reminders_channel">Opomniki</string>
+    <string name="evening_channel">Večerno obvestilo</string>
+    <string name="check_off">Odkljukaj</string>
+    <string name="open_today">Danes še odprto</string>
+    <string name="week_progress">%1$d od %2$d ta teden</string>
+    <plurals name="evening_open">
+        <item quantity="one">Odprta je še %d navada</item>
+        <item quantity="two">Odprti sta še %d navadi</item>
+        <item quantity="few">Odprte so še %d navade</item>
+        <item quantity="other">Odprtih je še %d navad</item>
+    </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">Oglej si navade in jih odkljukaj</string>
+    <plurals name="widget_open">
+        <item quantity="one">Odprto: %d</item>
+        <item quantity="two">Odprto: %d</item>
+        <item quantity="few">Odprto: %d</item>
+        <item quantity="other">Odprto: %d</item>
+    </plurals>
+    <string name="widget_all_done">Vse opravljeno</string>
+    <string name="widget_no_habits">Tapni tukaj, da dodaš navado.</string>
+
+    <!-- Symbols -->
+    <string name="symbol_check">Kljukica</string>
+    <string name="symbol_water">Voda</string>
+    <string name="symbol_run">Tek</string>
+    <string name="symbol_walk">Hoja</string>
+    <string name="symbol_bike">Kolesarjenje</string>
+    <string name="symbol_strength">Moč</string>
+    <string name="symbol_stretch">Raztezanje</string>
+    <string name="symbol_meditate">Meditacija</string>
+    <string name="symbol_sleep">Spanje</string>
+    <string name="symbol_wake">Vstajanje</string>
+    <string name="symbol_read">Branje</string>
+    <string name="symbol_write">Pisanje</string>
+    <string name="symbol_learn">Učenje</string>
+    <string name="symbol_music">Glasba</string>
+    <string name="symbol_food">Hrana</string>
+    <string name="symbol_medicine">Zdravila</string>
+    <string name="symbol_teeth">Zobje</string>
+    <string name="symbol_clean">Čiščenje</string>
+    <string name="symbol_plant">Rastline</string>
+    <string name="symbol_heart">Srce</string>
+
+    <!-- Colours -->
+    <string name="color_blue">Modra</string>
+    <string name="color_teal">Turkizna</string>
+    <string name="color_green">Zelena</string>
+    <string name="color_olive">Olivna</string>
+    <string name="color_orange">Oranžna</string>
+    <string name="color_red">Rdeča</string>
+    <string name="color_pink">Rožnata</string>
+    <string name="color_violet">Vijolična</string>
+</resources>

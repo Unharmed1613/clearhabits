@@ -31,13 +31,11 @@ import androidx.compose.ui.unit.dp
 import eu.clearhabits.app.R
 import eu.clearhabits.app.ui.theme.clearColors
 import java.time.LocalTime
-import java.time.format.DateTimeFormatter
 
 /** The time as the device writes it, with 12 or 24 hours. */
 fun timeText(context: Context, time: LocalTime): String {
-    val locale = context.resources.locale
     val skeleton = if (DateFormat.is24HourFormat(context)) "Hm" else "hm"
-    return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale).format(time)
+    return dateFormat(context.resources.locale, skeleton).format(time)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
