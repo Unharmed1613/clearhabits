@@ -125,6 +125,7 @@
     <string name="version">Version %1$s</string>
     <string name="your_data">Your data</string>
     <string name="your_data_text">clearhabits has no internet access. If Google backup is enabled on your phone, Android backs up the app’s data with Google.</string>
+    <string name="privacy_policy">Privacy policy</string>
     <string name="license">License</string>
     <string name="license_statement">The source code is open to view, but not open source.</string>
     <string name="source_code">Source code</string>

@@ -27,6 +27,9 @@ import eu.clearhabits.app.ui.theme.clearColors
 
 const val SOURCE_URL = "https://github.com/Unharmed1613/clearhabits"
 
+/** Google Play wants the privacy policy linked in the app as well. */
+const val PRIVACY_URL = "https://clearapps.eu/clearhabits/privacy.html"
+
 private const val APACHE = "Apache License 2.0"
 
 /** What the app is built with, as its release classpath has it, and under which licence. */
@@ -55,6 +58,7 @@ fun InfoScreen(onBack: () -> Unit, onApacheLicense: () -> Unit, onBsdLicense: ()
             item { Paragraph(stringResource(R.string.version, BuildConfig.VERSION_NAME)) }
             item { SectionHeading(stringResource(R.string.your_data)) }
             item { Paragraph(stringResource(R.string.your_data_text)) }
+            item { LinkRow(stringResource(R.string.privacy_policy), PRIVACY_URL) { openPage(context, PRIVACY_URL) } }
             item { SectionHeading(stringResource(R.string.license)) }
             item { Paragraph(stringResource(R.string.license_statement)) }
             item { LinkRow(stringResource(R.string.source_code), SOURCE_URL) { openPage(context, SOURCE_URL) } }

@@ -23,6 +23,7 @@ import eu.clearhabits.app.App
 import eu.clearhabits.app.MainActivity
 import eu.clearhabits.app.R
 import eu.clearhabits.app.reminders.Notifier
+import eu.clearhabits.app.ui.settings.PRIVACY_URL
 import eu.clearhabits.app.ui.settings.SOURCE_URL
 import java.time.LocalTime
 import kotlinx.coroutines.flow.first
@@ -129,6 +130,7 @@ class SettingsScreenTest {
             compose.waitFor(text(R.string.version, "1.1"))
             val list = compose.onNode(hasScrollToIndexAction())
             list.performScrollToNode(hasText(text(R.string.your_data_text)))
+            list.performScrollToNode(hasText(PRIVACY_URL))
             list.performScrollToNode(hasText(SOURCE_URL))
             list.performScrollToNode(hasText(text(R.string.license_apache)))
             compose.onNodeWithText(text(R.string.license_apache)).performClick()

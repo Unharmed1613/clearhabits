@@ -123,6 +123,7 @@
     <string name="version">Version %1$s</string>
     <string name="your_data">Deine Daten</string>
     <string name="your_data_text">clearhabits hat keinen Internetzugriff. Ist das Google-Backup auf deinem Handy eingeschaltet, sichert Android die Daten der App bei Google.</string>
+    <string name="privacy_policy">Datenschutzerklärung (Englisch)</string>
     <string name="license">Lizenz</string>
     <string name="license_statement">Quellcode einsehbar, nicht Open Source.</string>
     <string name="source_code">Quellcode</string>
