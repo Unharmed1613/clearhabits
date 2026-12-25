@@ -20,6 +20,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.clearhabits.app.App
+import eu.clearhabits.app.BuildConfig
 import eu.clearhabits.app.MainActivity
 import eu.clearhabits.app.R
 import eu.clearhabits.app.reminders.Notifier
@@ -126,7 +127,7 @@ class SettingsScreenTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             open()
             compose.onNodeWithText(text(R.string.info)).performScrollTo().performClick()
-            compose.waitFor(text(R.string.version, "1.1"))
+            compose.waitFor(text(R.string.version, BuildConfig.VERSION_NAME))
             val list = compose.onNode(hasScrollToIndexAction())
             list.performScrollToNode(hasText(text(R.string.your_data_text)))
             list.performScrollToNode(hasText(SOURCE_URL))
