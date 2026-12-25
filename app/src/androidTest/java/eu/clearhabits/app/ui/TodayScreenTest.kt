@@ -468,7 +468,8 @@ class TodayScreenTest {
         lift("Nr 10")
         val height = compose.onRoot().fetchSemanticsNode().size.height
         moveTo("Nr 10", height - 150f)
-        compose.waitUntil(30_000) { compose.onAllNodes(row("Nr 25")).fetchSemanticsNodes().isNotEmpty() }
+        // The clock of the test may run on to the very end at once, past the rows in between.
+        compose.waitUntil(30_000) { compose.onAllNodes(row("Nr 39")).fetchSemanticsNodes().isNotEmpty() }
         drop()
 
         compose.waitUntil(20_000) { names().indexOf("Nr 10") > 8 }
