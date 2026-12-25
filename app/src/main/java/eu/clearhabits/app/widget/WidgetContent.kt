@@ -31,7 +31,7 @@ fun widgetContent(histories: List<HabitHistory>, day: LocalDate, weekStart: DayO
     val rows = current.mapNotNull { history ->
         val status = history.statusOn(day, weekStart)
         if (status.section == Section.NOT_DUE) return@mapNotNull null
-        history.habit.run { WidgetRow(id, name, colorKey, symbolKey, status.week, status.checked, status.needsAction) }
+        history.habit.run { WidgetRow(id, name, colorKey, symbolKey, status.week, status.checked, status.section == Section.OPEN) }
     }
     return WidgetContent(
         day = day,

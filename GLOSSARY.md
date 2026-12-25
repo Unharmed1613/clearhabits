@@ -81,7 +81,7 @@ _Avoid_: Sync
 ### Reminding
 
 **Open**:
-Still to be done today: due and not checked off, or short of a **Weekly goal** and not checked off today. The **Reminder**, the **Evening notice** and the widget all mean this. The today screen also keeps a **Weekly goal** among the open ones after today's check, until the week is **Fulfilled**.
+Still to be done today: due and not checked off, or short of a **Weekly goal** and not checked off today. The today screen, the **Reminder**, the **Evening notice** and the widget all mean this.
 _Avoid_: Pending, missing
 
 **Reminder**:

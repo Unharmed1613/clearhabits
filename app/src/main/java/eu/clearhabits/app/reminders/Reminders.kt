@@ -2,6 +2,7 @@ package eu.clearhabits.app.reminders
 
 import eu.clearhabits.app.core.EVENING_SLOT
 import eu.clearhabits.app.core.ReminderSlot
+import eu.clearhabits.app.core.Section
 import eu.clearhabits.app.core.planReminders
 import eu.clearhabits.app.core.statusOn
 import eu.clearhabits.app.data.HabitRepository
@@ -36,12 +37,12 @@ class Reminders(
         val habits = repository.histories.first()
             .filter { it.habit.archivedOn == null }
             .map { it to it.statusOn(today, firstDay) }
-        val openCount = habits.count { (_, status) -> status.needsAction }
+        val openCount = habits.count { (_, status) -> status.section == Section.OPEN }
         val remindedOn = repository.remindedOn()
 
         val slots = habits.mapNotNull { (history, status) ->
             val habit = history.habit
-            habit.reminderTime?.let { ReminderSlot(habit.id, it, remindedOn[habit.id], status.needsAction) }
+            habit.reminderTime?.let { ReminderSlot(habit.id, it, remindedOn[habit.id], status.section == Section.OPEN) }
         }
         val eveningOn = settings.eveningNotice.first()
         val evening =
