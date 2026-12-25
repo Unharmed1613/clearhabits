@@ -1,6 +1,6 @@
 # clearhabits
 
-A plain Android app for building habits: set up a habit, check it off day by day, see your streak. No ads, no account, no internet permission.
+A plain Android app for building habits: set up a habit, check it off day by day, see your streak. No ads, no account. It uses the internet only for a cloud backup you connect yourself.
 
 Status: version 1.1 is built but not published yet.
 
@@ -10,9 +10,10 @@ Status: version 1.1 is built but not published yet.
 - Catch up on forgotten days, in the list for the last six and in a month calendar for all others
 - An archive for habits you have ended, with their history
 - Export to JSON as a full backup, and to CSV for spreadsheets ([format](docs/export-format.md))
+- Automatic backup to your own Koofr, Google Drive or Dropbox account, once the app is registered there ([why](docs/adr/0005-cloud-backup-with-internet.md), [registration](docs/cloud-registration.md))
 - English and German, light and dark, Android 8.0 and newer
 
-Android's own backup is on, so the data may be stored with Google if backup is enabled on the phone ([why](docs/adr/0003-android-backup-stays-on.md)).
+Android's own backup is on unless switched off in the settings, so the data may be stored with Google if backup is enabled on the phone ([why](docs/adr/0003-android-backup-stays-on.md)).
 
 ## Code
 
@@ -22,6 +23,7 @@ Kotlin, Jetpack Compose, Room and DataStore. Under `app/src/main/java/eu/clearha
 | --- | --- |
 | `core` | Goals, the status of a day, the history, streaks and planning of reminders, in plain Kotlin |
 | `data` | Database, settings, export and import; `HabitRepository` is the only way to the habits |
+| `cloud` | Sign-in to the cloud services and the backups there |
 | `reminders` | Alarm and notifications |
 | `ui` | Screens |
 

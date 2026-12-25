@@ -27,7 +27,12 @@ import eu.clearhabits.app.ui.rememberNotificationQuestion
 import eu.clearhabits.app.ui.timeText
 
 @Composable
-fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit, onInfo: () -> Unit) {
+fun SettingsScreen(
+    viewModel: SettingsViewModel,
+    onBack: () -> Unit,
+    onInfo: () -> Unit,
+    cloud: CloudViewModel? = null,
+) {
     val evening by viewModel.evening.collectAsStateWithLifecycle()
     LifecycleResumeEffect(viewModel) {
         viewModel.onResume()
@@ -37,6 +42,7 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit, onInfo: () 
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding)) {
             evening?.let { EveningFields(it, viewModel) }
             DataSection(viewModel)
+            cloud?.let { CloudSection(it, onBackupRead = viewModel::offerImport) }
             LinkRow(stringResource(R.string.info), onClick = onInfo)
         }
     }

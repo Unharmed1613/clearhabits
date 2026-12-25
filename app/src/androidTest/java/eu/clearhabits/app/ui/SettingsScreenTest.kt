@@ -1,7 +1,6 @@
 package eu.clearhabits.app.ui
 
 import android.app.NotificationManager
-import android.content.pm.PackageManager
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasContentDescription
@@ -28,7 +27,6 @@ import java.time.LocalTime
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
-import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -137,11 +135,5 @@ class SettingsScreenTest {
             scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
             compose.waitFor(hasScrollToIndexAction())
         }
-    }
-
-    @Test
-    fun theAppNeverAsksForTheInternet() {
-        val info = context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
-        assertFalse(info.requestedPermissions.orEmpty().contains(android.Manifest.permission.INTERNET))
     }
 }

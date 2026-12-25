@@ -115,6 +115,34 @@
         <item quantity="other">%d Gewohnheiten einlesen?</item>
     </plurals>
 
+    <!-- Google backup and cloud backup -->
+    <string name="automatic_backup">Automatische Sicherung</string>
+    <string name="google_backup">Google-Backup</string>
+    <string name="google_backup_hint">Android sichert die Daten der App bei Google, wenn das Backup auf deinem Handy eingeschaltet ist. Ausschalten löscht eine vorhandene Kopie nicht sofort.</string>
+    <string name="cloud_backup">Cloud-Sicherung</string>
+    <string name="cloud_backup_hint">Sichert nach Änderungen in dein eigenes Konto und behält die letzten 7 Tage. Die Dateien sind nicht von clearhabits verschlüsselt.</string>
+    <string name="cloud_connect">Mit %1$s verbinden</string>
+    <string name="cloud_connected">Verbunden: %1$s</string>
+    <string name="cloud_saved_at">Letzte Sicherung: %1$s</string>
+    <string name="cloud_never_saved">Noch keine Sicherung</string>
+    <string name="cloud_failed">Der letzte Versuch ist fehlgeschlagen. Die App versucht es erneut.</string>
+    <string name="cloud_signed_out">Die Verbindung ist abgelaufen. Melde dich neu an.</string>
+    <string name="cloud_sign_in_again">Neu anmelden</string>
+    <string name="cloud_save_now">Jetzt sichern</string>
+    <string name="cloud_restore">Aus der Cloud wiederherstellen</string>
+    <string name="cloud_choose">Welche Sicherung?</string>
+    <string name="cloud_this_device">Dieses Gerät</string>
+    <string name="cloud_other_device">Anderes Gerät oder frühere Installation</string>
+    <string name="cloud_disconnect">Verbindung trennen</string>
+    <string name="cloud_disconnect_hint">Sicherungen in der Cloud bleiben erhalten</string>
+    <string name="cloud_now_connected">Verbunden.</string>
+    <string name="cloud_not_connected">Verbinden hat nicht geklappt.</string>
+    <string name="cloud_nothing_to_save">Es gibt noch keine Gewohnheiten zum Sichern.</string>
+    <string name="cloud_not_saved">Die Sicherung konnte nicht gespeichert werden. Prüfe die Internetverbindung.</string>
+    <string name="cloud_no_backups">In der Cloud liegt noch keine Sicherung.</string>
+    <string name="cloud_not_read">Die Sicherungen konnten nicht geladen werden. Prüfe die Internetverbindung.</string>
+    <string name="cloud_no_play_services">Google Drive braucht die Google-Play-Dienste.</string>
+
     <!-- Settings and info -->
     <string name="evening_notice">Abend-Hinweis</string>
     <string name="evening_notice_hint">Meldet sich nur, wenn noch etwas offen ist.</string>
@@ -122,7 +150,7 @@
     <string name="info">Info</string>
     <string name="version">Version %1$s</string>
     <string name="your_data">Deine Daten</string>
-    <string name="your_data_text">clearhabits hat keinen Internetzugriff. Ist das Google-Backup auf deinem Handy eingeschaltet, sichert Android die Daten der App bei Google.</string>
+    <string name="your_data_text">Deine Gewohnheiten liegen auf deinem Handy. Sie verlassen es nur für Sicherungen: zu Google, wenn das Google-Backup in den Einstellungen und auf deinem Handy an ist, und zu dem Cloud-Dienst, den du selbst verbindest. Für etwas anderes nutzt clearhabits das Internet nicht.</string>
     <string name="license">Lizenz</string>
     <string name="license_statement">Quellcode einsehbar, nicht Open Source.</string>
     <string name="source_code">Quellcode</string>

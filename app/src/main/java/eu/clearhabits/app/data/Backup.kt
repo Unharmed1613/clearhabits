@@ -2,6 +2,7 @@ package eu.clearhabits.app.data
 
 import android.content.ContentResolver
 import android.net.Uri
+import eu.clearhabits.app.core.HabitHistory
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
@@ -27,10 +28,14 @@ class Backup(
 
     /** False when the file could not be written. */
     suspend fun exportJson(uri: Uri): Boolean = write(uri) {
-        encodeExport(
-            exportOf(repository.histories.first(), settings.eveningNotice.first(), settings.eveningTime.first()),
-        )
+        textOf(repository.histories.first())
     }
+
+    /** The same as [exportJson] writes, or null when there are no habits. */
+    suspend fun text(): String? = repository.histories.first().takeIf { it.isNotEmpty() }?.let { textOf(it) }
+
+    private suspend fun textOf(histories: List<HabitHistory>): String =
+        encodeExport(exportOf(histories, settings.eveningNotice.first(), settings.eveningTime.first()))
 
     /** False when the file could not be written. */
     suspend fun exportCsv(uri: Uri, locale: Locale, dateHeader: String): Boolean = write(uri) {

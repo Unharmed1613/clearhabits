@@ -24,6 +24,7 @@ import eu.clearhabits.app.ui.detail.DetailScreen
 import eu.clearhabits.app.ui.detail.DetailViewModel
 import eu.clearhabits.app.ui.edit.EditScreen
 import eu.clearhabits.app.ui.edit.EditViewModel
+import eu.clearhabits.app.ui.settings.CloudViewModel
 import eu.clearhabits.app.ui.settings.InfoScreen
 import eu.clearhabits.app.ui.settings.LicenseScreen
 import eu.clearhabits.app.ui.settings.SettingsScreen
@@ -105,9 +106,18 @@ fun AppNavigation(openToday: Boolean, onTodayOpened: () -> Unit) {
         }
         composable(SETTINGS) { entry ->
             val model = viewModel {
-                SettingsViewModel(app.settings, app.reminders::refresh, app.backup) { NotificationAccess.allowed(app) }
+                SettingsViewModel(
+                    app.settings,
+                    refreshReminders = {
+                        app.reminders.refresh()
+                        // The evening notice is part of the backup.
+                        app.cloud.changed()
+                    },
+                    app.backup,
+                ) { NotificationAccess.allowed(app) }
             }
-            SettingsScreen(model, onBack = { nav.close(entry) }, onInfo = { nav.open(entry, INFO) })
+            val cloud = viewModel { CloudViewModel(app.cloud, app.googleAccess, app.googleBackup) }
+            SettingsScreen(model, onBack = { nav.close(entry) }, onInfo = { nav.open(entry, INFO) }, cloud = cloud)
         }
         composable(INFO) { entry ->
             InfoScreen(

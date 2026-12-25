@@ -10,8 +10,10 @@ import eu.clearhabits.app.data.Backup
 import eu.clearhabits.app.data.DecodeResult
 import eu.clearhabits.app.data.ExportFile
 import eu.clearhabits.app.data.Settings
+import eu.clearhabits.app.data.decodeExport
 import java.time.LocalTime
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -66,13 +68,20 @@ class SettingsViewModel(
     }
 
     fun pickImport(uri: Uri) {
-        viewModelScope.launch {
-            when (val result = backup.read(uri)) {
-                is DecodeResult.Ok -> pendingImport = result.file
-                DecodeResult.TooNew -> message = DataMessage.TOO_NEW
-                DecodeResult.NotABackup -> message = DataMessage.NOT_A_BACKUP
-                null -> message = DataMessage.NOT_READ
-            }
+        viewModelScope.launch { offer(backup.read(uri)) }
+    }
+
+    /** For the [text] of a backup that came from elsewhere. */
+    fun offerImport(text: String) {
+        viewModelScope.launch { offer(withContext(Dispatchers.Default) { decodeExport(text) }) }
+    }
+
+    private fun offer(result: DecodeResult?) {
+        when (result) {
+            is DecodeResult.Ok -> pendingImport = result.file
+            DecodeResult.TooNew -> message = DataMessage.TOO_NEW
+            DecodeResult.NotABackup -> message = DataMessage.NOT_A_BACKUP
+            null -> message = DataMessage.NOT_READ
         }
     }
 

@@ -43,6 +43,7 @@ private val LIBRARIES = listOf(
     "Guava ListenableFuture" to APACHE,
     "JSpecify" to APACHE,
     "Okio" to APACHE,
+    "Google Play services (sign-in to Google Drive)" to "Android Software Development Kit License",
     "Protocol Buffers (AndroidX DataStore)" to "BSD 3-Clause",
 )
 

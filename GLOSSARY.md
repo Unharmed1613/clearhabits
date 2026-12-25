@@ -74,6 +74,13 @@ _Avoid_: Failure, slip
 A JSON file with everything, which can be read back and then replaces all **Habits**. The CSV file is only for looking at.
 _Avoid_: Sync
 
+**Google backup**:
+The backup Android makes of the app by itself. It is on unless switched off in the settings.
+
+**Cloud backup**:
+An **Export** the app puts into the person's own account at a cloud service by itself, one per day.
+_Avoid_: Sync
+
 ### Reminding
 
 **Reminder**:

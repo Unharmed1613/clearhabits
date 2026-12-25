@@ -89,6 +89,8 @@ dependencies {
     implementation(libs.datastore.preferences)
     implementation(libs.coroutines.android)
     implementation(libs.serialization.json)
+    // Signs in to Google Drive.
+    implementation(libs.play.services.auth)
 
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)

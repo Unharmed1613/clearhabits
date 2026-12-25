@@ -4,7 +4,18 @@ import android.app.Application
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
+import eu.clearhabits.app.cloud.CloudBackup
+import eu.clearhabits.app.cloud.CloudBackupJob
+import eu.clearhabits.app.cloud.CloudConfig
+import eu.clearhabits.app.cloud.HttpsTransport
+import eu.clearhabits.app.cloud.KeystoreSealer
+import eu.clearhabits.app.cloud.LinkStore
+import eu.clearhabits.app.cloud.OAuth
+import eu.clearhabits.app.cloud.PlayGoogleAccess
+import eu.clearhabits.app.cloud.installId
+import eu.clearhabits.app.cloud.linkFile
 import eu.clearhabits.app.data.Backup
+import eu.clearhabits.app.data.GoogleBackup
 import eu.clearhabits.app.data.HabitRepository
 import eu.clearhabits.app.data.HabitsDb
 import eu.clearhabits.app.data.Settings
@@ -29,7 +40,10 @@ class App : Application() {
 
     val repository: HabitRepository by lazy {
         val db = Room.databaseBuilder(this, HabitsDb::class.java, "habits.db").build()
-        HabitRepository(db, ::now, onChanged = { reminders.refresh() })
+        HabitRepository(db, ::now, onChanged = {
+            reminders.refresh()
+            cloud.changed()
+        })
     }
 
     val reminders: Reminders by lazy {
@@ -37,6 +51,26 @@ class App : Application() {
     }
 
     val backup by lazy { Backup(contentResolver, repository, settings, reminders::refresh, ::now) }
+
+    val googleBackup by lazy { GoogleBackup(this) }
+
+    val googleAccess by lazy { PlayGoogleAccess(this) }
+
+    val cloud: CloudBackup by lazy {
+        val oauth = OAuth(CloudConfig.REGISTERED, packageName, HttpsTransport, System::currentTimeMillis)
+        CloudBackup(
+            config = CloudConfig.REGISTERED,
+            store = LinkStore(linkFile(this), KeystoreSealer),
+            oauth = oauth,
+            google = googleAccess,
+            transport = HttpsTransport,
+            installId = { installId(this) },
+            export = backup::text,
+            clock = ::now,
+            schedule = { CloudBackupJob.schedule(this) },
+            cancelScheduled = { CloudBackupJob.cancel(this) },
+        )
+    }
 
     override fun onCreate() {
         super.onCreate()
