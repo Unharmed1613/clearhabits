@@ -163,6 +163,7 @@
     <string name="version">Version %1$s</string>
     <string name="your_data">Deine Daten</string>
     <string name="your_data_text">Deine Gewohnheiten liegen auf deinem Handy. Sie verlassen es nur für Sicherungen: zu Google, wenn das Google-Backup in den Einstellungen und auf deinem Handy an ist, und zu dem Cloud-Dienst, den du selbst verbindest. Für etwas anderes nutzt clearhabits das Internet nicht.</string>
+    <string name="privacy_policy">Datenschutzerklärung (Englisch)</string>
     <string name="license">Lizenz</string>
     <string name="license_statement">Quellcode einsehbar, nicht Open Source.</string>
     <string name="source_code">Quellcode</string>
