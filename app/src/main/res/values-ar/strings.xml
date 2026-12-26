@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="back">رجوع</string>
+
+    <!-- Today -->
+    <string name="today">اليوم</string>
+    <string name="filter_all">الكل</string>
+    <string name="done">تمّ</string>
+    <string name="add_habit">إضافة عادة</string>
+    <string name="settings">الإعدادات</string>
+    <string name="progress">%1$d من %2$d</string>
+    <string name="checked">تمّ وضع علامة</string>
+    <string name="not_checked">دون علامة</string>
+    <string name="checked_extra">علامة إضافية</string>
+    <string name="not_due">غير مقرّرة</string>
+    <string name="is_today">اليوم</string>
+    <string name="no_habits">اضغط على + لإضافة عادتك الأولى.</string>
+    <string name="nothing_due">لا شيء مقرّر اليوم.</string>
+    <string name="all_done">اكتمل كل شيء لهذا اليوم.</string>
+    <string name="notifications_off">الإشعارات متوقفة. لن تصلك التذكيرات.</string>
+    <string name="turn_on">تشغيل</string>
+    <string name="background_blocked">يوقف Android تطبيق clearhabits في الخلفية، فلا تصل التذكيرات. اسمح بالاستخدام في الخلفية ضمن «البطارية».</string>
+    <string name="open">فتح</string>
+    <string name="reminders_late">هل تتأخر التذكيرات؟</string>
+    <string name="reminders_late_hint">اسمح بالاستخدام دون قيود ضمن «البطارية»</string>
+    <string name="move_up">نقل إلى أعلى</string>
+    <string name="move_down">نقل إلى أسفل</string>
+
+    <!-- Goals and streaks -->
+    <string name="daily">يوميًا</string>
+    <plurals name="times_a_week">
+        <item quantity="zero">%d مرة في الأسبوع</item>
+        <item quantity="one">مرة واحدة في الأسبوع</item>
+        <item quantity="two">مرتان في الأسبوع</item>
+        <item quantity="few">%d مرات في الأسبوع</item>
+        <item quantity="many">%d مرة في الأسبوع</item>
+        <item quantity="other">%d مرة في الأسبوع</item>
+    </plurals>
+    <plurals name="days_in_a_row">
+        <item quantity="zero">%d يوم على التوالي</item>
+        <item quantity="one">يوم واحد على التوالي</item>
+        <item quantity="two">يومان على التوالي</item>
+        <item quantity="few">%d أيام على التوالي</item>
+        <item quantity="many">%d يومًا على التوالي</item>
+        <item quantity="other">%d يوم على التوالي</item>
+    </plurals>
+    <plurals name="weeks_in_a_row">
+        <item quantity="zero">%d أسبوع على التوالي</item>
+        <item quantity="one">أسبوع واحد على التوالي</item>
+        <item quantity="two">أسبوعان على التوالي</item>
+        <item quantity="few">%d أسابيع على التوالي</item>
+        <item quantity="many">%d أسبوعًا على التوالي</item>
+        <item quantity="other">%d أسبوع على التوالي</item>
+    </plurals>
+
+    <!-- Add and edit -->
+    <string name="new_habit">عادة جديدة</string>
+    <string name="edit_habit">تعديل العادة</string>
+    <string name="save">حفظ</string>
+    <string name="ok">حسنًا</string>
+    <string name="cancel">إلغاء</string>
+    <string name="name">الاسم</string>
+    <string name="goal">الهدف</string>
+    <string name="choice_weekdays">أيام الأسبوع</string>
+    <string name="choice_weekly">مرات في الأسبوع</string>
+    <string name="fewer_times">أقل</string>
+    <string name="more_times">أكثر</string>
+    <string name="goal_from_today">يسري من اليوم. تبقى الأيام السابقة كما هي.</string>
+    <string name="new_streak">تبدأ سلسلة جديدة.</string>
+    <string name="reminder">تذكير</string>
+    <string name="reminder_time">وقت التذكير</string>
+    <string name="time">الوقت</string>
+    <string name="color">اللون</string>
+    <string name="symbol">الرمز</string>
+    <string name="discard_question">هل تريد تجاهل التغييرات؟</string>
+    <string name="discard">تجاهل</string>
+    <string name="keep_editing">متابعة التعديل</string>
+
+    <!-- Details -->
+    <string name="edit">تعديل</string>
+    <string name="delete">حذف</string>
+    <string name="more_options">خيارات أخرى</string>
+    <string name="current_streak">السلسلة الحالية</string>
+    <string name="longest_streak">أطول سلسلة</string>
+    <!-- 6 weeks, earlier 40 days: before the goal changed, the streak was counted in days -->
+    <string name="earlier">%1$s، وسابقًا %2$s</string>
+    <string name="off">متوقف</string>
+    <string name="delete_question">هل تريد حذف «%1$s»؟</string>
+    <string name="delete_explanation">ستُفقد كل علامات هذه العادة وسلاسلها.</string>
+    <plurals name="days">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="zero">%d أسبوع</item>
+        <item quantity="one">أسبوع واحد</item>
+        <item quantity="two">أسبوعان</item>
+        <item quantity="few">%d أسابيع</item>
+        <item quantity="many">%d أسبوعًا</item>
+        <item quantity="other">%d أسبوع</item>
+    </plurals>
+
+    <!-- Undo -->
+    <string name="undo">تراجع</string>
+    <string name="undo_checked">تمّ وضع العلامة</string>
+    <string name="undo_archived">تمّت الأرشفة</string>
+    <string name="undo_deleted">تمّ الحذف</string>
+
+    <!-- History and archive -->
+    <string name="previous_month">الشهر السابق</string>
+    <string name="next_month">الشهر التالي</string>
+    <string name="archive">الأرشيف</string>
+    <string name="archive_verb">أرشفة</string>
+    <string name="restore">استعادة</string>
+    <string name="archived_on">أُرشفت في %1$s</string>
+    <string name="archive_empty">تُحفظ هنا العادات التي أنهيتها.</string>
+    <string name="longest_is">أطول سلسلة: %1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="zero">%d عادة</item>
+        <item quantity="one">عادة واحدة</item>
+        <item quantity="two">عادتان</item>
+        <item quantity="few">%d عادات</item>
+        <item quantity="many">%d عادة</item>
+        <item quantity="other">%d عادة</item>
+    </plurals>
+
+    <!-- Export and import -->
+    <string name="data">البيانات</string>
+    <string name="save_backup">حفظ نسخة احتياطية</string>
+    <string name="save_backup_hint">كل العادات في ملف JSON</string>
+    <string name="read_backup">استعادة نسخة احتياطية</string>
+    <string name="read_backup_hint">تحلّ محل كل العادات في التطبيق</string>
+    <string name="save_table">حفظ كجدول</string>
+    <string name="save_table_hint">ملف CSV للاطّلاع، لا يمكن استعادته</string>
+    <string name="read_explanation">سيُستبدل كل ما هو موجود الآن في التطبيق.</string>
+    <string name="replace">استبدال</string>
+    <string name="date">التاريخ</string>
+    <string name="saved">تمّ الحفظ.</string>
+    <string name="not_saved">تعذّر حفظ الملف.</string>
+    <string name="imported">تمّت الاستعادة.</string>
+    <string name="not_read">تعذّرت قراءة الملف.</string>
+    <string name="not_a_backup">هذا الملف ليس نسخة احتياطية من clearhabits.</string>
+    <string name="too_new">هذه النسخة من إصدار أحدث. حدّث التطبيق أولًا.</string>
+    <plurals name="read_question">
+        <item quantity="zero">هل تريد استعادة %d عادة؟</item>
+        <item quantity="one">هل تريد استعادة عادة واحدة؟</item>
+        <item quantity="two">هل تريد استعادة عادتين؟</item>
+        <item quantity="few">هل تريد استعادة %d عادات؟</item>
+        <item quantity="many">هل تريد استعادة %d عادة؟</item>
+        <item quantity="other">هل تريد استعادة %d عادة؟</item>
+    </plurals>
+
+    <!-- Settings and info -->
+    <string name="evening_notice">إشعار المساء</string>
+    <string name="evening_notice_hint">لا يصل إلا إذا بقي شيء لم يكتمل.</string>
+    <string name="evening_time">وقت إشعار المساء</string>
+    <string name="info">معلومات</string>
+    <string name="version">الإصدار %1$s</string>
+    <string name="your_data">بياناتك</string>
+    <string name="your_data_text">لا يتصل clearhabits بالإنترنت. إذا كان النسخ الاحتياطي من Google مفعّلًا على هاتفك، يحفظ Android بيانات التطبيق لدى Google.</string>
+    <string name="privacy_policy">سياسة الخصوصية (بالإنجليزية)</string>
+    <string name="license">الترخيص</string>
+    <string name="license_statement">الكود المصدري متاح للاطّلاع، لكنه ليس مفتوح المصدر.</string>
+    <string name="source_code">الكود المصدري</string>
+    <string name="libraries">المكتبات والرموز</string>
+    <string name="license_apache">ترخيص Apache 2.0</string>
+    <string name="license_bsd">ترخيص BSD ثلاثي البنود</string>
+
+    <!-- Notifications -->
+    <string name="reminders_channel">التذكيرات</string>
+    <string name="evening_channel">إشعار المساء</string>
+    <string name="check_off">وضع علامة</string>
+    <string name="open_today">لم يكتمل اليوم بعد</string>
+    <string name="week_progress">%1$d من %2$d هذا الأسبوع</string>
+    <plurals name="evening_open">
+        <item quantity="zero">بقيت %d عادة</item>
+        <item quantity="one">بقيت عادة واحدة</item>
+        <item quantity="two">بقيت عادتان</item>
+        <item quantity="few">بقيت %d عادات</item>
+        <item quantity="many">بقيت %d عادة</item>
+        <item quantity="other">بقيت %d عادة</item>
+    </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">عرض العادات ووضع علامة عليها</string>
+    <plurals name="widget_open">
+        <item quantity="zero">المتبقي: %d</item>
+        <item quantity="one">المتبقي: %d</item>
+        <item quantity="two">المتبقي: %d</item>
+        <item quantity="few">المتبقي: %d</item>
+        <item quantity="many">المتبقي: %d</item>
+        <item quantity="other">المتبقي: %d</item>
+    </plurals>
+    <string name="widget_all_done">اكتمل كل شيء</string>
+    <string name="widget_no_habits">اضغط هنا لإضافة عادة.</string>
+
+    <!-- Symbols -->
+    <string name="symbol_check">علامة صح</string>
+    <string name="symbol_water">ماء</string>
+    <string name="symbol_run">جري</string>
+    <string name="symbol_walk">مشي</string>
+    <string name="symbol_bike">ركوب الدراجة</string>
+    <string name="symbol_strength">قوة</string>
+    <string name="symbol_stretch">تمارين الإطالة</string>
+    <string name="symbol_meditate">تأمل</string>
+    <string name="symbol_sleep">نوم</string>
+    <string name="symbol_wake">استيقاظ</string>
+    <string name="symbol_read">قراءة</string>
+    <string name="symbol_write">كتابة</string>
+    <string name="symbol_learn">تعلّم</string>
+    <string name="symbol_music">موسيقى</string>
+    <string name="symbol_food">طعام</string>
+    <string name="symbol_medicine">دواء</string>
+    <string name="symbol_teeth">أسنان</string>
+    <string name="symbol_clean">تنظيف</string>
+    <string name="symbol_plant">نباتات</string>
+    <string name="symbol_heart">قلب</string>
+
+    <!-- Colours -->
+    <string name="color_blue">أزرق</string>
+    <string name="color_teal">فيروزي</string>
+    <string name="color_green">أخضر</string>
+    <string name="color_olive">زيتوني</string>
+    <string name="color_orange">برتقالي</string>
+    <string name="color_red">أحمر</string>
+    <string name="color_pink">وردي</string>
+    <string name="color_violet">بنفسجي</string>
+</resources>

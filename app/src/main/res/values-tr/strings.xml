@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="back">Geri</string>
+
+    <!-- Today -->
+    <string name="today">Bugün</string>
+    <string name="filter_all">Tümü</string>
+    <string name="done">Tamamlandı</string>
+    <string name="add_habit">Alışkanlık ekle</string>
+    <string name="settings">Ayarlar</string>
+    <string name="progress">%1$d/%2$d</string>
+    <string name="checked">işaretlendi</string>
+    <string name="not_checked">işaretlenmedi</string>
+    <string name="checked_extra">fazladan işaretlendi</string>
+    <string name="not_due">planlanmadı</string>
+    <string name="is_today">bugün</string>
+    <string name="no_habits">İlk alışkanlığınızı eklemek için + simgesine dokunun.</string>
+    <string name="nothing_due">Bugün için planlanan bir şey yok.</string>
+    <string name="all_done">Bugünlük her şey tamam.</string>
+    <string name="notifications_off">Bildirimler kapalı. Hatırlatıcılar size ulaşmaz.</string>
+    <string name="turn_on">Aç</string>
+    <string name="background_blocked">Android, clearhabits uygulamasını arka planda durduruyor. Hatırlatıcılar gelmiyor. “Pil” bölümünde arka planda kullanıma izin verin.</string>
+    <string name="open">Aç</string>
+    <string name="reminders_late">Hatırlatıcılar geç mi geliyor?</string>
+    <string name="reminders_late_hint">“Pil” bölümünde kısıtlamasız kullanıma izin verin</string>
+    <string name="move_up">Yukarı taşı</string>
+    <string name="move_down">Aşağı taşı</string>
+
+    <!-- Goals and streaks -->
+    <string name="daily">Her gün</string>
+    <plurals name="times_a_week">
+        <item quantity="one">Haftada %d kez</item>
+        <item quantity="other">Haftada %d kez</item>
+    </plurals>
+    <plurals name="days_in_a_row">
+        <item quantity="one">Art arda %d gün</item>
+        <item quantity="other">Art arda %d gün</item>
+    </plurals>
+    <plurals name="weeks_in_a_row">
+        <item quantity="one">Art arda %d hafta</item>
+        <item quantity="other">Art arda %d hafta</item>
+    </plurals>
+
+    <!-- Add and edit -->
+    <string name="new_habit">Yeni alışkanlık</string>
+    <string name="edit_habit">Alışkanlığı düzenle</string>
+    <string name="save">Kaydet</string>
+    <string name="ok">Tamam</string>
+    <string name="cancel">İptal</string>
+    <string name="name">Ad</string>
+    <string name="goal">Hedef</string>
+    <string name="choice_weekdays">Haftanın günleri</string>
+    <string name="choice_weekly">Haftada kaç kez</string>
+    <string name="fewer_times">Daha az</string>
+    <string name="more_times">Daha çok</string>
+    <string name="goal_from_today">Bugünden itibaren geçerlidir. Önceki günler olduğu gibi kalır.</string>
+    <string name="new_streak">Yeni bir seri başlar.</string>
+    <string name="reminder">Hatırlatıcı</string>
+    <string name="reminder_time">Hatırlatma saati</string>
+    <string name="time">Saat</string>
+    <string name="color">Renk</string>
+    <string name="symbol">Simge</string>
+    <string name="discard_question">Değişiklikler silinsin mi?</string>
+    <string name="discard">Sil</string>
+    <string name="keep_editing">Düzenlemeye devam et</string>
+
+    <!-- Details -->
+    <string name="edit">Düzenle</string>
+    <string name="delete">Sil</string>
+    <string name="more_options">Diğer seçenekler</string>
+    <string name="current_streak">Güncel seri</string>
+    <string name="longest_streak">En uzun seri</string>
+    <!-- 6 weeks, earlier 40 days: before the goal changed, the streak was counted in days -->
+    <string name="earlier">%1$s, önceden %2$s</string>
+    <string name="off">Kapalı</string>
+    <string name="delete_question">“%1$s” silinsin mi?</string>
+    <string name="delete_explanation">Bu alışkanlığın tüm işaretleri ve serileri kaybolur.</string>
+    <plurals name="days">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d hafta</item>
+        <item quantity="other">%d hafta</item>
+    </plurals>
+
+    <!-- Undo -->
+    <string name="undo">Geri al</string>
+    <string name="undo_checked">İşaretlendi</string>
+    <string name="undo_archived">Arşivlendi</string>
+    <string name="undo_deleted">Silindi</string>
+
+    <!-- History and archive -->
+    <string name="previous_month">Önceki ay</string>
+    <string name="next_month">Sonraki ay</string>
+    <string name="archive">Arşiv</string>
+    <string name="archive_verb">Arşivle</string>
+    <string name="restore">Geri yükle</string>
+    <string name="archived_on">Arşivlenme tarihi: %1$s</string>
+    <string name="archive_empty">Bitirdiğiniz alışkanlıklar burada saklanır.</string>
+    <string name="longest_is">En uzun seri: %1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="one">%d alışkanlık</item>
+        <item quantity="other">%d alışkanlık</item>
+    </plurals>
+
+    <!-- Export and import -->
+    <string name="data">Veriler</string>
+    <string name="save_backup">Yedek kaydet</string>
+    <string name="save_backup_hint">Tüm alışkanlıklar JSON dosyası olarak</string>
+    <string name="read_backup">Yedeği geri yükle</string>
+    <string name="read_backup_hint">Uygulamadaki tüm alışkanlıkların yerini alır</string>
+    <string name="save_table">Tablo olarak kaydet</string>
+    <string name="save_table_hint">Bakmak için CSV, geri yüklenemez</string>
+    <string name="read_explanation">Şu anda uygulamada olan her şeyin yerini yedek alacak.</string>
+    <string name="replace">Değiştir</string>
+    <string name="date">Tarih</string>
+    <string name="saved">Kaydedildi.</string>
+    <string name="not_saved">Dosya kaydedilemedi.</string>
+    <string name="imported">Geri yüklendi.</string>
+    <string name="not_read">Dosya okunamadı.</string>
+    <string name="not_a_backup">Bu dosya bir clearhabits yedeği değil.</string>
+    <string name="too_new">Bu yedek daha yeni bir sürümden. Önce uygulamayı güncelleyin.</string>
+    <plurals name="read_question">
+        <item quantity="one">%d alışkanlık geri yüklensin mi?</item>
+        <item quantity="other">%d alışkanlık geri yüklensin mi?</item>
+    </plurals>
+
+    <!-- Settings and info -->
+    <string name="evening_notice">Akşam bildirimi</string>
+    <string name="evening_notice_hint">Yalnızca hâlâ yapılacak bir şey varsa gelir.</string>
+    <string name="evening_time">Akşam bildiriminin saati</string>
+    <string name="info">Bilgi</string>
+    <string name="version">Sürüm %1$s</string>
+    <string name="your_data">Verileriniz</string>
+    <string name="your_data_text">clearhabits uygulamasının internet erişimi yoktur. Telefonunuzda Google yedeklemesi açıksa Android, uygulamanın verilerini Google’da yedekler.</string>
+    <string name="privacy_policy">Gizlilik politikası (İngilizce)</string>
+    <string name="license">Lisans</string>
+    <string name="license_statement">Kaynak kodu incelemeye açıktır, ancak açık kaynak değildir.</string>
+    <string name="source_code">Kaynak kodu</string>
+    <string name="libraries">Kitaplıklar ve simgeler</string>
+    <string name="license_apache">Apache Lisansı 2.0</string>
+    <string name="license_bsd">3 Maddeli BSD Lisansı</string>
+
+    <!-- Notifications -->
+    <string name="reminders_channel">Hatırlatıcılar</string>
+    <string name="evening_channel">Akşam bildirimi</string>
+    <string name="check_off">İşaretle</string>
+    <string name="open_today">Bugün hâlâ yapılacak</string>
+    <string name="week_progress">Bu hafta %1$d/%2$d</string>
+    <plurals name="evening_open">
+        <item quantity="one">Yapılacak %d alışkanlık kaldı</item>
+        <item quantity="other">Yapılacak %d alışkanlık kaldı</item>
+    </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">Alışkanlıkları görün ve işaretleyin</string>
+    <plurals name="widget_open">
+        <item quantity="one">%d kaldı</item>
+        <item quantity="other">%d kaldı</item>
+    </plurals>
+    <string name="widget_all_done">Hepsi tamam</string>
+    <string name="widget_no_habits">Alışkanlık eklemek için buraya dokunun.</string>
+
+    <!-- Symbols -->
+    <string name="symbol_check">Onay işareti</string>
+    <string name="symbol_water">Su</string>
+    <string name="symbol_run">Koşu</string>
+    <string name="symbol_walk">Yürüyüş</string>
+    <string name="symbol_bike">Bisiklet</string>
+    <string name="symbol_strength">Kuvvet</string>
+    <string name="symbol_stretch">Esneme</string>
+    <string name="symbol_meditate">Meditasyon</string>
+    <string name="symbol_sleep">Uyku</string>
+    <string name="symbol_wake">Kalkış</string>
+    <string name="symbol_read">Okuma</string>
+    <string name="symbol_write">Yazma</string>
+    <string name="symbol_learn">Öğrenme</string>
+    <string name="symbol_music">Müzik</string>
+    <string name="symbol_food">Yemek</string>
+    <string name="symbol_medicine">İlaç</string>
+    <string name="symbol_teeth">Dişler</string>
+    <string name="symbol_clean">Temizlik</string>
+    <string name="symbol_plant">Bitkiler</string>
+    <string name="symbol_heart">Kalp</string>
+
+    <!-- Colours -->
+    <string name="color_blue">Mavi</string>
+    <string name="color_teal">Turkuaz</string>
+    <string name="color_green">Yeşil</string>
+    <string name="color_olive">Zeytin yeşili</string>
+    <string name="color_orange">Turuncu</string>
+    <string name="color_red">Kırmızı</string>
+    <string name="color_pink">Pembe</string>
+    <string name="color_violet">Mor</string>
+</resources>

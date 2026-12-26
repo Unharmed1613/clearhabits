@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="back">返回</string>
+
+    <!-- Today -->
+    <string name="today">今天</string>
+    <string name="filter_all">全部</string>
+    <string name="done">已完成</string>
+    <string name="add_habit">添加习惯</string>
+    <string name="settings">设置</string>
+    <string name="progress">%1$d/%2$d</string>
+    <string name="checked">已打卡</string>
+    <string name="not_checked">未打卡</string>
+    <string name="checked_extra">额外打卡</string>
+    <string name="not_due">未安排</string>
+    <string name="is_today">今天</string>
+    <string name="no_habits">点按 + 添加你的第一个习惯。</string>
+    <string name="nothing_due">今天没有安排。</string>
+    <string name="all_done">今天的都完成了。</string>
+    <string name="notifications_off">通知已关闭，你将收不到提醒。</string>
+    <string name="turn_on">开启</string>
+    <string name="background_blocked">Android 会在后台停止 clearhabits，因此收不到提醒。请在“电池”中允许后台使用。</string>
+    <string name="open">打开</string>
+    <string name="reminders_late">提醒来得太晚？</string>
+    <string name="reminders_late_hint">请在“电池”中允许无限制使用</string>
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
+
+    <!-- Goals and streaks -->
+    <string name="daily">每天</string>
+    <plurals name="times_a_week">
+        <item quantity="other">每周 %d 次</item>
+    </plurals>
+    <plurals name="days_in_a_row">
+        <item quantity="other">连续 %d 天</item>
+    </plurals>
+    <plurals name="weeks_in_a_row">
+        <item quantity="other">连续 %d 周</item>
+    </plurals>
+
+    <!-- Add and edit -->
+    <string name="new_habit">新习惯</string>
+    <string name="edit_habit">编辑习惯</string>
+    <string name="save">保存</string>
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+    <string name="name">名称</string>
+    <string name="goal">目标</string>
+    <string name="choice_weekdays">星期几</string>
+    <string name="choice_weekly">每周次数</string>
+    <string name="fewer_times">减少</string>
+    <string name="more_times">增加</string>
+    <string name="goal_from_today">从今天起生效，之前的日子保持不变。</string>
+    <string name="new_streak">将开始新的连续记录。</string>
+    <string name="reminder">提醒</string>
+    <string name="reminder_time">提醒时间</string>
+    <string name="time">时间</string>
+    <string name="color">颜色</string>
+    <string name="symbol">图标</string>
+    <string name="discard_question">要放弃更改吗？</string>
+    <string name="discard">放弃</string>
+    <string name="keep_editing">继续编辑</string>
+
+    <!-- Details -->
+    <string name="edit">编辑</string>
+    <string name="delete">删除</string>
+    <string name="more_options">更多选项</string>
+    <string name="current_streak">当前连续</string>
+    <string name="longest_streak">最长连续</string>
+    <!-- 6 weeks, earlier 40 days: before the goal changed, the streak was counted in days -->
+    <string name="earlier">%1$s，之前 %2$s</string>
+    <string name="off">关闭</string>
+    <string name="delete_question">要删除“%1$s”吗？</string>
+    <string name="delete_explanation">这个习惯的所有打卡和连续记录都会丢失。</string>
+    <plurals name="days">
+        <item quantity="other">%d 天</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="other">%d 周</item>
+    </plurals>
+
+    <!-- Undo -->
+    <string name="undo">撤消</string>
+    <string name="undo_checked">已打卡</string>
+    <string name="undo_archived">已归档</string>
+    <string name="undo_deleted">已删除</string>
+
+    <!-- History and archive -->
+    <string name="previous_month">上个月</string>
+    <string name="next_month">下个月</string>
+    <string name="archive">归档</string>
+    <string name="archive_verb">归档</string>
+    <string name="restore">恢复</string>
+    <string name="archived_on">归档于 %1$s</string>
+    <string name="archive_empty">你已结束的习惯会保存在这里。</string>
+    <string name="longest_is">最长连续：%1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="other">%d 个习惯</item>
+    </plurals>
+
+    <!-- Export and import -->
+    <string name="data">数据</string>
+    <string name="save_backup">保存备份</string>
+    <string name="save_backup_hint">将所有习惯存为 JSON 文件</string>
+    <string name="read_backup">恢复备份</string>
+    <string name="read_backup_hint">会替换应用中的所有习惯</string>
+    <string name="save_table">另存为表格</string>
+    <string name="save_table_hint">CSV 仅供查看，无法恢复</string>
+    <string name="read_explanation">应用中现有的全部内容都会被替换。</string>
+    <string name="replace">替换</string>
+    <string name="date">日期</string>
+    <string name="saved">已保存。</string>
+    <string name="not_saved">无法保存文件。</string>
+    <string name="imported">已恢复。</string>
+    <string name="not_read">无法读取文件。</string>
+    <string name="not_a_backup">此文件不是 clearhabits 的备份。</string>
+    <string name="too_new">此备份来自较新的版本。请先更新应用。</string>
+    <plurals name="read_question">
+        <item quantity="other">要恢复 %d 个习惯吗？</item>
+    </plurals>
+
+    <!-- Settings and info -->
+    <string name="evening_notice">晚间提醒</string>
+    <string name="evening_notice_hint">仅在还有未完成的习惯时出现。</string>
+    <string name="evening_time">晚间提醒时间</string>
+    <string name="info">关于</string>
+    <string name="version">版本 %1$s</string>
+    <string name="your_data">你的数据</string>
+    <string name="your_data_text">clearhabits 无法访问互联网。如果你的手机开启了 Google 备份，Android 会将应用数据备份到 Google。</string>
+    <string name="privacy_policy">隐私权政策（英文）</string>
+    <string name="license">许可</string>
+    <string name="license_statement">源代码可供查看，但并非开源。</string>
+    <string name="source_code">源代码</string>
+    <string name="libraries">库和图标</string>
+    <string name="license_apache">Apache 许可证 2.0</string>
+    <string name="license_bsd">BSD 三条款许可证</string>
+
+    <!-- Notifications -->
+    <string name="reminders_channel">提醒</string>
+    <string name="evening_channel">晚间提醒</string>
+    <string name="check_off">打卡</string>
+    <string name="open_today">今天还未完成</string>
+    <string name="week_progress">本周 %1$d/%2$d</string>
+    <plurals name="evening_open">
+        <item quantity="other">还有 %d 个习惯未完成</item>
+    </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">查看习惯并打卡</string>
+    <plurals name="widget_open">
+        <item quantity="other">%d 个未完成</item>
+    </plurals>
+    <string name="widget_all_done">全部完成</string>
+    <string name="widget_no_habits">点按此处添加习惯。</string>
+
+    <!-- Symbols -->
+    <string name="symbol_check">对勾</string>
+    <string name="symbol_water">水</string>
+    <string name="symbol_run">跑步</string>
+    <string name="symbol_walk">步行</string>
+    <string name="symbol_bike">骑车</string>
+    <string name="symbol_strength">力量</string>
+    <string name="symbol_stretch">拉伸</string>
+    <string name="symbol_meditate">冥想</string>
+    <string name="symbol_sleep">睡眠</string>
+    <string name="symbol_wake">起床</string>
+    <string name="symbol_read">阅读</string>
+    <string name="symbol_write">写作</string>
+    <string name="symbol_learn">学习</string>
+    <string name="symbol_music">音乐</string>
+    <string name="symbol_food">饮食</string>
+    <string name="symbol_medicine">药物</string>
+    <string name="symbol_teeth">牙齿</string>
+    <string name="symbol_clean">打扫</string>
+    <string name="symbol_plant">植物</string>
+    <string name="symbol_heart">心</string>
+
+    <!-- Colours -->
+    <string name="color_blue">蓝色</string>
+    <string name="color_teal">青色</string>
+    <string name="color_green">绿色</string>
+    <string name="color_olive">橄榄色</string>
+    <string name="color_orange">橙色</string>
+    <string name="color_red">红色</string>
+    <string name="color_pink">粉色</string>
+    <string name="color_violet">紫色</string>
+</resources>

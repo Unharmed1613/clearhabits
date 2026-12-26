@@ -10,6 +10,7 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.TextStyle
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
@@ -29,9 +30,10 @@ fun periodText(res: Resources, from: LocalDate, to: LocalDate): String {
     return res.getString(R.string.period, start, dateFormat(res.locale, "yMMMd").format(to))
 }
 
-/** A date with the parts of [skeleton], in the order and with the signs of the language. */
+/** A date or time with the parts of [skeleton], in the order and with the signs and digits of the language. */
 internal fun dateFormat(locale: Locale, skeleton: String): DateTimeFormatter = formats.getOrPut(locale to skeleton) {
     DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
+        .withDecimalStyle(DecimalStyle.of(locale))
 }
 
 // Finding the pattern is slow, and a list has many days.
@@ -43,8 +45,15 @@ fun weekFrom(weekStart: DayOfWeek): List<DayOfWeek> = List(7) { weekStart.plus(i
 fun goalText(res: Resources, goal: Goal, weekStart: DayOfWeek): String = when (goal) {
     Goal.Daily -> res.getString(R.string.daily)
     is Goal.Weekdays -> weekFrom(weekStart).filter { it in goal.days }
-        .joinToString(", ") { it.getDisplayName(TextStyle.SHORT, res.locale) }
+        .joinToString(listComma(res.locale)) { it.getDisplayName(TextStyle.SHORT, res.locale) }
     is Goal.Weekly -> res.getQuantityString(R.plurals.times_a_week, goal.times, goal.times)
+}
+
+/** What stands between the parts of a list. */
+private fun listComma(locale: Locale): String = when (locale.language) {
+    "ar" -> "، "
+    "zh" -> "、"
+    else -> ", "
 }
 
 fun streakText(res: Resources, count: Int, unit: StreakUnit): String = res.getQuantityString(

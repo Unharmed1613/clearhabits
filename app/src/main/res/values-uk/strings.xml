@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="back">Назад</string>
+
+    <!-- Today -->
+    <string name="today">Сьогодні</string>
+    <string name="filter_all">Усі</string>
+    <string name="done">Виконано</string>
+    <string name="add_habit">Додати звичку</string>
+    <string name="settings">Налаштування</string>
+    <string name="progress">%1$d із %2$d</string>
+    <string name="checked">відмічено</string>
+    <string name="not_checked">не відмічено</string>
+    <string name="checked_extra">відмічено додатково</string>
+    <string name="not_due">не заплановано</string>
+    <string name="is_today">сьогодні</string>
+    <string name="no_habits">Торкніться +, щоб додати першу звичку.</string>
+    <string name="nothing_due">На сьогодні нічого не заплановано.</string>
+    <string name="all_done">На сьогодні все виконано.</string>
+    <string name="notifications_off">Сповіщення вимкнено. Нагадування не надходитимуть.</string>
+    <string name="turn_on">Увімкнути</string>
+    <string name="background_blocked">Android зупиняє clearhabits у фоні. Нагадування не надходять. Дозвольте роботу у фоні в розділі «Акумулятор».</string>
+    <string name="open">Відкрити</string>
+    <string name="reminders_late">Нагадування запізнюються?</string>
+    <string name="reminders_late_hint">Дозвольте роботу без обмежень у розділі «Акумулятор»</string>
+    <string name="move_up">Перемістити вгору</string>
+    <string name="move_down">Перемістити вниз</string>
+
+    <!-- Goals and streaks -->
+    <string name="daily">Щодня</string>
+    <plurals name="times_a_week">
+        <item quantity="one">%d раз на тиждень</item>
+        <item quantity="few">%d рази на тиждень</item>
+        <item quantity="many">%d разів на тиждень</item>
+        <item quantity="other">%d раза на тиждень</item>
+    </plurals>
+    <plurals name="days_in_a_row">
+        <item quantity="one">%d день поспіль</item>
+        <item quantity="few">%d дні поспіль</item>
+        <item quantity="many">%d днів поспіль</item>
+        <item quantity="other">%d дня поспіль</item>
+    </plurals>
+    <plurals name="weeks_in_a_row">
+        <item quantity="one">%d тиждень поспіль</item>
+        <item quantity="few">%d тижні поспіль</item>
+        <item quantity="many">%d тижнів поспіль</item>
+        <item quantity="other">%d тижня поспіль</item>
+    </plurals>
+
+    <!-- Add and edit -->
+    <string name="new_habit">Нова звичка</string>
+    <string name="edit_habit">Змінити звичку</string>
+    <string name="save">Зберегти</string>
+    <string name="ok">ОК</string>
+    <string name="cancel">Скасувати</string>
+    <string name="name">Назва</string>
+    <string name="goal">Мета</string>
+    <string name="choice_weekdays">Дні тижня</string>
+    <string name="choice_weekly">Разів на тиждень</string>
+    <string name="fewer_times">Менше</string>
+    <string name="more_times">Більше</string>
+    <string name="goal_from_today">Діє від сьогодні. Попередні дні залишаться як є.</string>
+    <string name="new_streak">Почнеться нова серія.</string>
+    <string name="reminder">Нагадування</string>
+    <string name="reminder_time">Час нагадування</string>
+    <string name="time">Час</string>
+    <string name="color">Колір</string>
+    <string name="symbol">Символ</string>
+    <string name="discard_question">Скасувати зміни?</string>
+    <string name="discard">Не зберігати</string>
+    <string name="keep_editing">Продовжити</string>
+
+    <!-- Details -->
+    <string name="edit">Змінити</string>
+    <string name="delete">Видалити</string>
+    <string name="more_options">Інші дії</string>
+    <string name="current_streak">Поточна серія</string>
+    <string name="longest_streak">Найдовша серія</string>
+    <!-- 6 weeks, earlier 40 days: before the goal changed, the streak was counted in days -->
+    <string name="earlier">%1$s, раніше %2$s</string>
+    <string name="off">Вимкнено</string>
+    <string name="delete_question">Видалити «%1$s»?</string>
+    <string name="delete_explanation">Усі позначки та серії цієї звички буде втрачено.</string>
+    <plurals name="days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дні</item>
+        <item quantity="many">%d днів</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d тиждень</item>
+        <item quantity="few">%d тижні</item>
+        <item quantity="many">%d тижнів</item>
+        <item quantity="other">%d тижня</item>
+    </plurals>
+
+    <!-- Undo -->
+    <string name="undo">Скасувати</string>
+    <string name="undo_checked">Відмічено</string>
+    <string name="undo_archived">В архіві</string>
+    <string name="undo_deleted">Видалено</string>
+
+    <!-- History and archive -->
+    <string name="previous_month">Попередній місяць</string>
+    <string name="next_month">Наступний місяць</string>
+    <string name="archive">Архів</string>
+    <string name="archive_verb">До архіву</string>
+    <string name="restore">Відновити</string>
+    <string name="archived_on">В архіві з %1$s</string>
+    <string name="archive_empty">Тут зберігаються завершені звички.</string>
+    <string name="longest_is">Найдовша серія: %1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="one">%d звичка</item>
+        <item quantity="few">%d звички</item>
+        <item quantity="many">%d звичок</item>
+        <item quantity="other">%d звички</item>
+    </plurals>
+
+    <!-- Export and import -->
+    <string name="data">Дані</string>
+    <string name="save_backup">Зберегти резервну копію</string>
+    <string name="save_backup_hint">Усі звички у файлі JSON</string>
+    <string name="read_backup">Відновити з копії</string>
+    <string name="read_backup_hint">Замінює всі звички в застосунку</string>
+    <string name="save_table">Зберегти як таблицю</string>
+    <string name="save_table_hint">CSV для перегляду, відновити з нього не можна</string>
+    <string name="read_explanation">Усе, що зараз є в застосунку, буде замінено.</string>
+    <string name="replace">Замінити</string>
+    <string name="date">Дата</string>
+    <string name="saved">Збережено.</string>
+    <string name="not_saved">Не вдалося зберегти файл.</string>
+    <string name="imported">Відновлено.</string>
+    <string name="not_read">Не вдалося прочитати файл.</string>
+    <string name="not_a_backup">Цей файл не є резервною копією clearhabits.</string>
+    <string name="too_new">Цю копію створено в новішій версії. Спершу оновіть застосунок.</string>
+    <plurals name="read_question">
+        <item quantity="one">Відновити %d звичку?</item>
+        <item quantity="few">Відновити %d звички?</item>
+        <item quantity="many">Відновити %d звичок?</item>
+        <item quantity="other">Відновити %d звички?</item>
+    </plurals>
+
+    <!-- Settings and info -->
+    <string name="evening_notice">Вечірнє нагадування</string>
+    <string name="evening_notice_hint">Надходить, лише якщо щось іще не виконано.</string>
+    <string name="evening_time">Час вечірнього нагадування</string>
+    <string name="info">Про застосунок</string>
+    <string name="version">Версія %1$s</string>
+    <string name="your_data">Ваші дані</string>
+    <string name="your_data_text">clearhabits не має доступу до інтернету. Якщо на телефоні ввімкнено резервне копіювання Google, Android зберігає дані застосунку в Google.</string>
+    <string name="privacy_policy">Політика конфіденційності (англійською)</string>
+    <string name="license">Ліцензія</string>
+    <string name="license_statement">Вихідний код відкритий для перегляду, але це не open source.</string>
+    <string name="source_code">Вихідний код</string>
+    <string name="libraries">Бібліотеки та символи</string>
+    <string name="license_apache">Ліцензія Apache 2.0</string>
+    <string name="license_bsd">Ліцензія BSD із 3 пунктів</string>
+
+    <!-- Notifications -->
+    <string name="reminders_channel">Нагадування</string>
+    <string name="evening_channel">Вечірнє нагадування</string>
+    <string name="check_off">Відмітити</string>
+    <string name="open_today">Залишилося на сьогодні</string>
+    <string name="week_progress">%1$d із %2$d цього тижня</string>
+    <plurals name="evening_open">
+        <item quantity="one">Залишилася %d звичка</item>
+        <item quantity="few">Залишилися %d звички</item>
+        <item quantity="many">Залишилося %d звичок</item>
+        <item quantity="other">Залишилося %d звички</item>
+    </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">Переглядати звички й відмічати їх</string>
+    <plurals name="widget_open">
+        <item quantity="one">Залишилося: %d</item>
+        <item quantity="few">Залишилося: %d</item>
+        <item quantity="many">Залишилося: %d</item>
+        <item quantity="other">Залишилося: %d</item>
+    </plurals>
+    <string name="widget_all_done">Усе виконано</string>
+    <string name="widget_no_habits">Торкніться тут, щоб додати звичку.</string>
+
+    <!-- Symbols -->
+    <string name="symbol_check">Галочка</string>
+    <string name="symbol_water">Вода</string>
+    <string name="symbol_run">Біг</string>
+    <string name="symbol_walk">Ходьба</string>
+    <string name="symbol_bike">Велосипед</string>
+    <string name="symbol_strength">Сила</string>
+    <string name="symbol_stretch">Розтяжка</string>
+    <string name="symbol_meditate">Медитація</string>
+    <string name="symbol_sleep">Сон</string>
+    <string name="symbol_wake">Підйом</string>
+    <string name="symbol_read">Читання</string>
+    <string name="symbol_write">Письмо</string>
+    <string name="symbol_learn">Навчання</string>
+    <string name="symbol_music">Музика</string>
+    <string name="symbol_food">Їжа</string>
+    <string name="symbol_medicine">Ліки</string>
+    <string name="symbol_teeth">Зуби</string>
+    <string name="symbol_clean">Прибирання</string>
+    <string name="symbol_plant">Рослини</string>
+    <string name="symbol_heart">Серце</string>
+
+    <!-- Colours -->
+    <string name="color_blue">Синій</string>
+    <string name="color_teal">Бірюзовий</string>
+    <string name="color_green">Зелений</string>
+    <string name="color_olive">Оливковий</string>
+    <string name="color_orange">Помаранчевий</string>
+    <string name="color_red">Червоний</string>
+    <string name="color_pink">Рожевий</string>
+    <string name="color_violet">Фіолетовий</string>
+</resources>

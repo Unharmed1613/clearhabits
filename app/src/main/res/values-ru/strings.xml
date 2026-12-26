@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="back">Назад</string>
+
+    <!-- Today -->
+    <string name="today">Сегодня</string>
+    <string name="filter_all">Все</string>
+    <string name="done">Готово</string>
+    <string name="add_habit">Добавить привычку</string>
+    <string name="settings">Настройки</string>
+    <string name="progress">%1$d из %2$d</string>
+    <string name="checked">отмечено</string>
+    <string name="not_checked">не отмечено</string>
+    <string name="checked_extra">отмечено дополнительно</string>
+    <string name="not_due">не запланировано</string>
+    <string name="is_today">сегодня</string>
+    <string name="no_habits">Нажмите +, чтобы добавить первую привычку.</string>
+    <string name="nothing_due">На сегодня ничего не запланировано.</string>
+    <string name="all_done">На сегодня всё готово.</string>
+    <string name="notifications_off">Уведомления выключены. Напоминания не будут приходить.</string>
+    <string name="turn_on">Включить</string>
+    <string name="background_blocked">Android останавливает clearhabits в фоне. Напоминания не приходят. Разрешите работу в фоне в разделе «Батарея».</string>
+    <string name="open">Открыть</string>
+    <string name="reminders_late">Напоминания опаздывают?</string>
+    <string name="reminders_late_hint">Разрешите работу без ограничений в разделе «Батарея»</string>
+    <string name="move_up">Переместить вверх</string>
+    <string name="move_down">Переместить вниз</string>
+
+    <!-- Goals and streaks -->
+    <string name="daily">Ежедневно</string>
+    <plurals name="times_a_week">
+        <item quantity="one">%d раз в неделю</item>
+        <item quantity="few">%d раза в неделю</item>
+        <item quantity="many">%d раз в неделю</item>
+        <item quantity="other">%d раза в неделю</item>
+    </plurals>
+    <plurals name="days_in_a_row">
+        <item quantity="one">%d день подряд</item>
+        <item quantity="few">%d дня подряд</item>
+        <item quantity="many">%d дней подряд</item>
+        <item quantity="other">%d дня подряд</item>
+    </plurals>
+    <plurals name="weeks_in_a_row">
+        <item quantity="one">%d неделя подряд</item>
+        <item quantity="few">%d недели подряд</item>
+        <item quantity="many">%d недель подряд</item>
+        <item quantity="other">%d недели подряд</item>
+    </plurals>
+
+    <!-- Add and edit -->
+    <string name="new_habit">Новая привычка</string>
+    <string name="edit_habit">Изменить привычку</string>
+    <string name="save">Сохранить</string>
+    <string name="ok">ОК</string>
+    <string name="cancel">Отмена</string>
+    <string name="name">Название</string>
+    <string name="goal">Цель</string>
+    <string name="choice_weekdays">Дни недели</string>
+    <string name="choice_weekly">Несколько раз</string>
+    <string name="fewer_times">Меньше</string>
+    <string name="more_times">Больше</string>
+    <string name="goal_from_today">Действует с сегодняшнего дня. Прошлые дни останутся как есть.</string>
+    <string name="new_streak">Начнётся новая серия.</string>
+    <string name="reminder">Напоминание</string>
+    <string name="reminder_time">Время напоминания</string>
+    <string name="time">Время</string>
+    <string name="color">Цвет</string>
+    <string name="symbol">Символ</string>
+    <string name="discard_question">Отменить изменения?</string>
+    <string name="discard">Не сохранять</string>
+    <string name="keep_editing">Продолжить</string>
+
+    <!-- Details -->
+    <string name="edit">Изменить</string>
+    <string name="delete">Удалить</string>
+    <string name="more_options">Другие действия</string>
+    <string name="current_streak">Текущая серия</string>
+    <string name="longest_streak">Самая длинная серия</string>
+    <!-- 6 weeks, earlier 40 days: before the goal changed, the streak was counted in days -->
+    <string name="earlier">%1$s, раньше %2$s</string>
+    <string name="off">Выключено</string>
+    <string name="delete_question">Удалить «%1$s»?</string>
+    <string name="delete_explanation">Все отметки и серии этой привычки будут потеряны.</string>
+    <plurals name="days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d неделя</item>
+        <item quantity="few">%d недели</item>
+        <item quantity="many">%d недель</item>
+        <item quantity="other">%d недели</item>
+    </plurals>
+
+    <!-- Undo -->
+    <string name="undo">Отменить</string>
+    <string name="undo_checked">Отмечено</string>
+    <string name="undo_archived">В архиве</string>
+    <string name="undo_deleted">Удалено</string>
+
+    <!-- History and archive -->
+    <string name="previous_month">Предыдущий месяц</string>
+    <string name="next_month">Следующий месяц</string>
+    <string name="archive">Архив</string>
+    <string name="archive_verb">В архив</string>
+    <string name="restore">Восстановить</string>
+    <string name="archived_on">В архиве с %1$s</string>
+    <string name="archive_empty">Здесь хранятся завершённые привычки.</string>
+    <string name="longest_is">Самая длинная серия: %1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="one">%d привычка</item>
+        <item quantity="few">%d привычки</item>
+        <item quantity="many">%d привычек</item>
+        <item quantity="other">%d привычки</item>
+    </plurals>
+
+    <!-- Export and import -->
+    <string name="data">Данные</string>
+    <string name="save_backup">Сохранить резервную копию</string>
+    <string name="save_backup_hint">Все привычки в файле JSON</string>
+    <string name="read_backup">Восстановить из копии</string>
+    <string name="read_backup_hint">Заменяет все привычки в приложении</string>
+    <string name="save_table">Сохранить как таблицу</string>
+    <string name="save_table_hint">CSV для просмотра, восстановить из него нельзя</string>
+    <string name="read_explanation">Всё, что сейчас есть в приложении, будет заменено.</string>
+    <string name="replace">Заменить</string>
+    <string name="date">Дата</string>
+    <string name="saved">Сохранено.</string>
+    <string name="not_saved">Не удалось сохранить файл.</string>
+    <string name="imported">Восстановлено.</string>
+    <string name="not_read">Не удалось прочитать файл.</string>
+    <string name="not_a_backup">Этот файл не является резервной копией clearhabits.</string>
+    <string name="too_new">Эта копия создана в более новой версии. Сначала обновите приложение.</string>
+    <plurals name="read_question">
+        <item quantity="one">Восстановить %d привычку?</item>
+        <item quantity="few">Восстановить %d привычки?</item>
+        <item quantity="many">Восстановить %d привычек?</item>
+        <item quantity="other">Восстановить %d привычки?</item>
+    </plurals>
+
+    <!-- Settings and info -->
+    <string name="evening_notice">Вечернее напоминание</string>
+    <string name="evening_notice_hint">Приходит, только если что-то ещё не сделано.</string>
+    <string name="evening_time">Время вечернего напоминания</string>
+    <string name="info">О приложении</string>
+    <string name="version">Версия %1$s</string>
+    <string name="your_data">Ваши данные</string>
+    <string name="your_data_text">У clearhabits нет доступа к интернету. Если на телефоне включено резервное копирование Google, Android сохраняет данные приложения в Google.</string>
+    <string name="privacy_policy">Политика конфиденциальности (на английском)</string>
+    <string name="license">Лицензия</string>
+    <string name="license_statement">Исходный код открыт для просмотра, но это не open source.</string>
+    <string name="source_code">Исходный код</string>
+    <string name="libraries">Библиотеки и символы</string>
+    <string name="license_apache">Лицензия Apache 2.0</string>
+    <string name="license_bsd">Лицензия BSD из 3 пунктов</string>
+
+    <!-- Notifications -->
+    <string name="reminders_channel">Напоминания</string>
+    <string name="evening_channel">Вечернее напоминание</string>
+    <string name="check_off">Отметить</string>
+    <string name="open_today">Осталось на сегодня</string>
+    <string name="week_progress">%1$d из %2$d на этой неделе</string>
+    <plurals name="evening_open">
+        <item quantity="one">Осталась %d привычка</item>
+        <item quantity="few">Остались %d привычки</item>
+        <item quantity="many">Осталось %d привычек</item>
+        <item quantity="other">Осталось %d привычки</item>
+    </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">Смотреть привычки и отмечать их</string>
+    <plurals name="widget_open">
+        <item quantity="one">Осталось: %d</item>
+        <item quantity="few">Осталось: %d</item>
+        <item quantity="many">Осталось: %d</item>
+        <item quantity="other">Осталось: %d</item>
+    </plurals>
+    <string name="widget_all_done">Всё готово</string>
+    <string name="widget_no_habits">Нажмите здесь, чтобы добавить привычку.</string>
+
+    <!-- Symbols -->
+    <string name="symbol_check">Галочка</string>
+    <string name="symbol_water">Вода</string>
+    <string name="symbol_run">Бег</string>
+    <string name="symbol_walk">Ходьба</string>
+    <string name="symbol_bike">Велосипед</string>
+    <string name="symbol_strength">Сила</string>
+    <string name="symbol_stretch">Растяжка</string>
+    <string name="symbol_meditate">Медитация</string>
+    <string name="symbol_sleep">Сон</string>
+    <string name="symbol_wake">Подъём</string>
+    <string name="symbol_read">Чтение</string>
+    <string name="symbol_write">Письмо</string>
+    <string name="symbol_learn">Учёба</string>
+    <string name="symbol_music">Музыка</string>
+    <string name="symbol_food">Еда</string>
+    <string name="symbol_medicine">Лекарства</string>
+    <string name="symbol_teeth">Зубы</string>
+    <string name="symbol_clean">Уборка</string>
+    <string name="symbol_plant">Растения</string>
+    <string name="symbol_heart">Сердце</string>
+
+    <!-- Colours -->
+    <string name="color_blue">Синий</string>
+    <string name="color_teal">Бирюзовый</string>
+    <string name="color_green">Зелёный</string>
+    <string name="color_olive">Оливковый</string>
+    <string name="color_orange">Оранжевый</string>
+    <string name="color_red">Красный</string>
+    <string name="color_pink">Розовый</string>
+    <string name="color_violet">Фиолетовый</string>
+</resources>

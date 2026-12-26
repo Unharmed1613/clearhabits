@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="back">Kembali</string>
+
+    <!-- Today -->
+    <string name="today">Hari ini</string>
+    <string name="filter_all">Semua</string>
+    <string name="done">Selesai</string>
+    <string name="add_habit">Tambah kebiasaan</string>
+    <string name="settings">Setelan</string>
+    <string name="progress">%1$d dari %2$d</string>
+    <string name="checked">dicentang</string>
+    <string name="not_checked">belum dicentang</string>
+    <string name="checked_extra">dicentang ekstra</string>
+    <string name="not_due">tidak dijadwalkan</string>
+    <string name="is_today">hari ini</string>
+    <string name="no_habits">Ketuk + untuk menambahkan kebiasaan pertama Anda.</string>
+    <string name="nothing_due">Tidak ada yang dijadwalkan hari ini.</string>
+    <string name="all_done">Semua selesai untuk hari ini.</string>
+    <string name="notifications_off">Notifikasi dinonaktifkan. Pengingat tidak akan sampai kepada Anda.</string>
+    <string name="turn_on">Aktifkan</string>
+    <string name="background_blocked">Android menghentikan clearhabits di latar belakang. Pengingat tidak sampai. Izinkan penggunaan di latar belakang di bagian “Baterai”.</string>
+    <string name="open">Buka</string>
+    <string name="reminders_late">Pengingat datang terlambat?</string>
+    <string name="reminders_late_hint">Izinkan penggunaan tanpa batasan di bagian “Baterai”</string>
+    <string name="move_up">Pindahkan ke atas</string>
+    <string name="move_down">Pindahkan ke bawah</string>
+
+    <!-- Goals and streaks -->
+    <string name="daily">Setiap hari</string>
+    <plurals name="times_a_week">
+        <item quantity="other">%d kali seminggu</item>
+    </plurals>
+    <plurals name="days_in_a_row">
+        <item quantity="other">%d hari berturut-turut</item>
+    </plurals>
+    <plurals name="weeks_in_a_row">
+        <item quantity="other">%d minggu berturut-turut</item>
+    </plurals>
+
+    <!-- Add and edit -->
+    <string name="new_habit">Kebiasaan baru</string>
+    <string name="edit_habit">Edit kebiasaan</string>
+    <string name="save">Simpan</string>
+    <string name="ok">Oke</string>
+    <string name="cancel">Batal</string>
+    <string name="name">Nama</string>
+    <string name="goal">Target</string>
+    <string name="choice_weekdays">Hari tertentu</string>
+    <string name="choice_weekly">Kali per minggu</string>
+    <string name="fewer_times">Kurangi</string>
+    <string name="more_times">Tambah</string>
+    <string name="goal_from_today">Berlaku mulai hari ini. Hari-hari sebelumnya tetap seperti semula.</string>
+    <string name="new_streak">Rentetan baru dimulai.</string>
+    <string name="reminder">Pengingat</string>
+    <string name="reminder_time">Waktu pengingat</string>
+    <string name="time">Waktu</string>
+    <string name="color">Warna</string>
+    <string name="symbol">Simbol</string>
+    <string name="discard_question">Buang perubahan?</string>
+    <string name="discard">Buang</string>
+    <string name="keep_editing">Lanjutkan mengedit</string>
+
+    <!-- Details -->
+    <string name="edit">Edit</string>
+    <string name="delete">Hapus</string>
+    <string name="more_options">Opsi lainnya</string>
+    <string name="current_streak">Rentetan saat ini</string>
+    <string name="longest_streak">Rentetan terpanjang</string>
+    <!-- 6 weeks, earlier 40 days: before the goal changed, the streak was counted in days -->
+    <string name="earlier">%1$s, sebelumnya %2$s</string>
+    <string name="off">Nonaktif</string>
+    <string name="delete_question">Hapus “%1$s”?</string>
+    <string name="delete_explanation">Semua centang dan rentetan kebiasaan ini akan hilang.</string>
+    <plurals name="days">
+        <item quantity="other">%d hari</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="other">%d minggu</item>
+    </plurals>
+
+    <!-- Undo -->
+    <string name="undo">Urungkan</string>
+    <string name="undo_checked">Dicentang</string>
+    <string name="undo_archived">Diarsipkan</string>
+    <string name="undo_deleted">Dihapus</string>
+
+    <!-- History and archive -->
+    <string name="previous_month">Bulan sebelumnya</string>
+    <string name="next_month">Bulan berikutnya</string>
+    <string name="archive">Arsip</string>
+    <string name="archive_verb">Arsipkan</string>
+    <string name="restore">Pulihkan</string>
+    <string name="archived_on">Diarsipkan pada %1$s</string>
+    <string name="archive_empty">Kebiasaan yang sudah Anda akhiri disimpan di sini.</string>
+    <string name="longest_is">Rentetan terpanjang: %1$s</string>
+    <string name="period">%1$s – %2$s</string>
+    <plurals name="habits">
+        <item quantity="other">%d kebiasaan</item>
+    </plurals>
+
+    <!-- Export and import -->
+    <string name="data">Data</string>
+    <string name="save_backup">Simpan cadangan</string>
+    <string name="save_backup_hint">Semua kebiasaan sebagai file JSON</string>
+    <string name="read_backup">Pulihkan cadangan</string>
+    <string name="read_backup_hint">Mengganti semua kebiasaan di aplikasi</string>
+    <string name="save_table">Simpan sebagai tabel</string>
+    <string name="save_table_hint">CSV untuk dilihat, tidak dapat dipulihkan</string>
+    <string name="read_explanation">Semua yang ada di aplikasi sekarang akan diganti.</string>
+    <string name="replace">Ganti</string>
+    <string name="date">Tanggal</string>
+    <string name="saved">Tersimpan.</string>
+    <string name="not_saved">File tidak dapat disimpan.</string>
+    <string name="imported">Dipulihkan.</string>
+    <string name="not_read">File tidak dapat dibaca.</string>
+    <string name="not_a_backup">File ini bukan cadangan clearhabits.</string>
+    <string name="too_new">Cadangan ini berasal dari versi yang lebih baru. Perbarui aplikasi terlebih dahulu.</string>
+    <plurals name="read_question">
+        <item quantity="other">Pulihkan %d kebiasaan?</item>
+    </plurals>
+
+    <!-- Settings and info -->
+    <string name="evening_notice">Pemberitahuan malam</string>
+    <string name="evening_notice_hint">Hanya muncul jika masih ada yang belum selesai.</string>
+    <string name="evening_time">Waktu pemberitahuan malam</string>
+    <string name="info">Info</string>
+    <string name="version">Versi %1$s</string>
+    <string name="your_data">Data Anda</string>
+    <string name="your_data_text">clearhabits tidak memiliki akses internet. Jika pencadangan Google aktif di ponsel Anda, Android mencadangkan data aplikasi ke Google.</string>
+    <string name="privacy_policy">Kebijakan privasi (bahasa Inggris)</string>
+    <string name="license">Lisensi</string>
+    <string name="license_statement">Kode sumber dapat dilihat, tetapi bukan open source.</string>
+    <string name="source_code">Kode sumber</string>
+    <string name="libraries">Pustaka dan simbol</string>
+    <string name="license_apache">Lisensi Apache 2.0</string>
+    <string name="license_bsd">Lisensi BSD 3-Klausul</string>
+
+    <!-- Notifications -->
+    <string name="reminders_channel">Pengingat</string>
+    <string name="evening_channel">Pemberitahuan malam</string>
+    <string name="check_off">Centang</string>
+    <string name="open_today">Belum selesai hari ini</string>
+    <string name="week_progress">%1$d dari %2$d minggu ini</string>
+    <plurals name="evening_open">
+        <item quantity="other">%d kebiasaan belum selesai</item>
+    </plurals>
+
+    <!-- Widget -->
+    <string name="widget_description">Lihat kebiasaan dan centang</string>
+    <plurals name="widget_open">
+        <item quantity="other">%d belum selesai</item>
+    </plurals>
+    <string name="widget_all_done">Semua selesai</string>
+    <string name="widget_no_habits">Ketuk di sini untuk menambahkan kebiasaan.</string>
+
+    <!-- Symbols -->
+    <string name="symbol_check">Tanda centang</string>
+    <string name="symbol_water">Air</string>
+    <string name="symbol_run">Lari</string>
+    <string name="symbol_walk">Jalan kaki</string>
+    <string name="symbol_bike">Bersepeda</string>
+    <string name="symbol_strength">Kekuatan</string>
+    <string name="symbol_stretch">Peregangan</string>
+    <string name="symbol_meditate">Meditasi</string>
+    <string name="symbol_sleep">Tidur</string>
+    <string name="symbol_wake">Bangun</string>
+    <string name="symbol_read">Membaca</string>
+    <string name="symbol_write">Menulis</string>
+    <string name="symbol_learn">Belajar</string>
+    <string name="symbol_music">Musik</string>
+    <string name="symbol_food">Makanan</string>
+    <string name="symbol_medicine">Obat</string>
+    <string name="symbol_teeth">Gigi</string>
+    <string name="symbol_clean">Bersih-bersih</string>
+    <string name="symbol_plant">Tanaman</string>
+    <string name="symbol_heart">Jantung</string>
+
+    <!-- Colours -->
+    <string name="color_blue">Biru</string>
+    <string name="color_teal">Biru toska</string>
+    <string name="color_green">Hijau</string>
+    <string name="color_olive">Hijau zaitun</string>
+    <string name="color_orange">Oranye</string>
+    <string name="color_red">Merah</string>
+    <string name="color_pink">Merah muda</string>
+    <string name="color_violet">Ungu</string>
+</resources>
