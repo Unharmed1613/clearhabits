@@ -32,8 +32,8 @@ data class CloudConfig(
         val REGISTERED = CloudConfig(
             koofrClientId = "TOFTYLYZSHQXXBBKADIEYTG2BKHJF4HQ",
             koofrClientSecret = "NCZT2TCQSQQUNLNUEAB3TRCO5ITAGCYYHOBW5GSSUPUCSRQE3NXTZUWXG2CCFRIG",
-            dropboxAppKey = "",
-            googleRegistered = false,
+            dropboxAppKey = "bhc4yyeq6qonu3i",
+            googleRegistered = true,
         )
     }
 }
