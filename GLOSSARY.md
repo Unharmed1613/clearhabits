@@ -79,7 +79,7 @@ A JSON file with everything, which can be read back and then replaces all **Habi
 _Avoid_: Sync
 
 **Google backup**:
-The backup Android makes of the app by itself. It is on unless switched off in the settings.
+The backup Android makes of the app by itself. It is off until switched on in the settings.
 
 **Cloud backup**:
 An **Export** the app puts into the person's own account at a cloud service by itself, one per day.

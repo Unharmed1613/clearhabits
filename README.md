@@ -16,7 +16,7 @@ Status: version 1.2 is built but not published yet.
 - Automatic backup to your own Koofr, Google Drive or Dropbox account ([why](docs/adr/0005-cloud-backup-with-internet.md), [registration](docs/cloud-registration.md))
 - 17 languages, light and dark, Android 8.0 and newer
 
-Android's own backup is on unless switched off in the settings, so the data may be stored with Google if backup is enabled on the phone ([why](docs/adr/0003-android-backup-stays-on.md)).
+Android's own backup, which stores the data with Google, is off until switched on in the settings ([why](docs/adr/0003-android-backup-stays-on.md)).
 
 ## Code
 

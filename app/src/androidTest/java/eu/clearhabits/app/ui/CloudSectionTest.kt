@@ -55,6 +55,12 @@ class CloudSectionTest {
     private fun tap(id: Int) = compose.onNodeWithText(app.text(id)).performScrollTo().performClick()
 
     @Test
+    fun googleBackupIsOffAtFirst() {
+        app.context.deleteSharedPreferences("google_backup")
+        assertFalse(GoogleBackup(app.context).on)
+    }
+
+    @Test
     fun googleBackupIsSwitched() {
         googleBackup.on = true
         show()

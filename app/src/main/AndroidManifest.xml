@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- Backup has no exclusions: the database and the settings both belong to it. The agent leaves
-         it out when people have switched it off (ADR 0003). -->
+         it out until people switch it on (ADR 0003). -->
     <application
         android:name=".App"
         android:allowBackup="true"

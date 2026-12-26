@@ -10,14 +10,14 @@ import android.os.ParcelFileDescriptor
 import androidx.core.content.edit
 
 /**
- * Whether Android may back up the app with Google. In preferences of its own, because the agent
+ * Whether Android may back up the app with Google; not until people switch it on. In preferences of its own, because the agent
  * runs without [eu.clearhabits.app.App] and has to know at once.
  */
 class GoogleBackup(context: Context) {
     private val preferences = context.getSharedPreferences("google_backup", Context.MODE_PRIVATE)
 
     var on: Boolean
-        get() = preferences.getBoolean("on", true)
+        get() = preferences.getBoolean("on", false)
         // At once: the next backup may run in another process.
         set(value) = preferences.edit(commit = true) { putBoolean("on", value) }
 }
