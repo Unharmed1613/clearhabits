@@ -103,7 +103,7 @@ class TodayScreenTest {
     }
 
     @Test
-    fun anUnfulfilledWeekStaysOpenWithItsCheck() {
+    fun aCheckTodayMovesAnUnfulfilledWeekToDone() {
         runBlocking { fixture.add("Laufen", Goal.Weekly(3)) }
         show()
         compose.waitFor(circle("Laufen"))
@@ -112,7 +112,7 @@ class TodayScreenTest {
 
         compose.waitFor(fixture.text(R.string.progress, 1, 3))
         compose.onNode(circle("Laufen")).assertIsOn()
-        assertEquals(listOf("Laufen") to emptyList<String>(), sections())
+        assertEquals(emptyList<String>() to listOf("Laufen"), sections())
     }
 
     @Test
