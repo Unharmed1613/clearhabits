@@ -141,6 +141,32 @@
         <item quantity="few">Obnovim %d navade?</item>
         <item quantity="other">Obnovim %d navad?</item>
     </plurals>
+    <string name="automatic_backup">Samodejno varnostno kopiranje</string>
+    <string name="google_backup">Varnostno kopiranje Google</string>
+    <string name="google_backup_hint">Android podatke aplikacije shrani pri Googlu, če je na telefonu vklopljeno varnostno kopiranje. Izklop obstoječe kopije ne izbriše takoj.</string>
+    <string name="cloud_backup">Varnostno kopiranje v oblak</string>
+    <string name="cloud_backup_hint">Po spremembah shrani kopijo v tvoj račun in ohrani zadnjih 7 dni. clearhabits datotek ne šifrira.</string>
+    <string name="cloud_connect">Poveži %1$s</string>
+    <string name="cloud_connected">Povezano: %1$s</string>
+    <string name="cloud_saved_at">Zadnja kopija: %1$s</string>
+    <string name="cloud_never_saved">Ni še nobene kopije</string>
+    <string name="cloud_failed">Zadnji poskus ni uspel. Aplikacija bo poskusila znova.</string>
+    <string name="cloud_signed_out">Povezava je potekla. Znova se prijavi.</string>
+    <string name="cloud_sign_in_again">Znova se prijavi</string>
+    <string name="cloud_save_now">Ustvari kopijo zdaj</string>
+    <string name="cloud_restore">Obnovi iz oblaka</string>
+    <string name="cloud_choose">Katera kopija?</string>
+    <string name="cloud_this_device">Ta naprava</string>
+    <string name="cloud_other_device">Druga naprava ali prejšnja namestitev</string>
+    <string name="cloud_disconnect">Prekini povezavo</string>
+    <string name="cloud_disconnect_hint">Kopije v oblaku se ohranijo</string>
+    <string name="cloud_now_connected">Povezano.</string>
+    <string name="cloud_not_connected">Povezava ni uspela.</string>
+    <string name="cloud_nothing_to_save">Ni še navad za shranjevanje.</string>
+    <string name="cloud_not_saved">Kopije ni bilo mogoče shraniti. Preveri internetno povezavo.</string>
+    <string name="cloud_no_backups">V oblaku še ni nobene kopije.</string>
+    <string name="cloud_not_read">Kopij ni bilo mogoče naložiti. Preveri internetno povezavo.</string>
+    <string name="cloud_no_play_services">Google Drive potrebuje storitve Google Play.</string>
 
     <!-- Settings and info -->
     <string name="evening_notice">Večerno obvestilo</string>
@@ -149,7 +175,7 @@
     <string name="info">Informacije</string>
     <string name="version">Različica %1$s</string>
     <string name="your_data">Tvoji podatki</string>
-    <string name="your_data_text">clearhabits nima dostopa do interneta. Če je na telefonu vklopljeno varnostno kopiranje Google, Android podatke aplikacije shrani pri Googlu.</string>
+    <string name="your_data_text">Tvoje navade so na tvojem telefonu. Zapustijo ga samo zaradi varnostnih kopij: h Googlu, če je varnostno kopiranje Google vklopljeno v nastavitvah in na telefonu, ter v storitev v oblaku, ki jo povežeš. Za nič drugega clearhabits ne uporablja interneta.</string>
     <string name="privacy_policy">Pravilnik o zasebnosti (v angleščini)</string>
     <string name="license">Licenca</string>
     <string name="license_statement">Izvorna koda je na vpogled, vendar ni odprtokodna.</string>

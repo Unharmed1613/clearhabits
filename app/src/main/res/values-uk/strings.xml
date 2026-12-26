@@ -141,6 +141,32 @@
         <item quantity="many">Відновити %d звичок?</item>
         <item quantity="other">Відновити %d звички?</item>
     </plurals>
+    <string name="automatic_backup">Автоматичне резервне копіювання</string>
+    <string name="google_backup">Резервне копіювання Google</string>
+    <string name="google_backup_hint">Android зберігає дані застосунку в Google, якщо на телефоні ввімкнено резервне копіювання. Після вимкнення наявна копія видаляється не одразу.</string>
+    <string name="cloud_backup">Копіювання в хмару</string>
+    <string name="cloud_backup_hint">Зберігає копію у ваш власний обліковий запис після змін і тримає останні 7 днів. clearhabits не шифрує файли.</string>
+    <string name="cloud_connect">Підключити %1$s</string>
+    <string name="cloud_connected">Підключено: %1$s</string>
+    <string name="cloud_saved_at">Остання копія: %1$s</string>
+    <string name="cloud_never_saved">Копій ще немає</string>
+    <string name="cloud_failed">Остання спроба не вдалася. Застосунок спробує ще раз.</string>
+    <string name="cloud_signed_out">Термін підключення минув. Увійдіть знову.</string>
+    <string name="cloud_sign_in_again">Увійти знову</string>
+    <string name="cloud_save_now">Створити копію зараз</string>
+    <string name="cloud_restore">Відновити з хмари</string>
+    <string name="cloud_choose">Яка копія?</string>
+    <string name="cloud_this_device">Цей пристрій</string>
+    <string name="cloud_other_device">Інший пристрій або попереднє встановлення</string>
+    <string name="cloud_disconnect">Відключити</string>
+    <string name="cloud_disconnect_hint">Копії в хмарі збережуться</string>
+    <string name="cloud_now_connected">Підключено.</string>
+    <string name="cloud_not_connected">Не вдалося підключитися.</string>
+    <string name="cloud_nothing_to_save">Ще немає звичок для збереження.</string>
+    <string name="cloud_not_saved">Не вдалося зберегти копію. Перевірте з’єднання з інтернетом.</string>
+    <string name="cloud_no_backups">У хмарі ще немає копій.</string>
+    <string name="cloud_not_read">Не вдалося завантажити копії. Перевірте з’єднання з інтернетом.</string>
+    <string name="cloud_no_play_services">Для Google Диска потрібні сервіси Google Play.</string>
 
     <!-- Settings and info -->
     <string name="evening_notice">Вечірнє нагадування</string>
@@ -149,7 +175,7 @@
     <string name="info">Про застосунок</string>
     <string name="version">Версія %1$s</string>
     <string name="your_data">Ваші дані</string>
-    <string name="your_data_text">clearhabits не має доступу до інтернету. Якщо на телефоні ввімкнено резервне копіювання Google, Android зберігає дані застосунку в Google.</string>
+    <string name="your_data_text">Ваші звички зберігаються на телефоні. Вони залишають його лише для резервного копіювання: до Google, якщо резервне копіювання Google увімкнено в налаштуваннях і на телефоні, та до хмарного сервісу, який ви підключите самі. Ні для чого іншого clearhabits не використовує інтернет.</string>
     <string name="privacy_policy">Політика конфіденційності (англійською)</string>
     <string name="license">Ліцензія</string>
     <string name="license_statement">Вихідний код відкритий для перегляду, але це не open source.</string>

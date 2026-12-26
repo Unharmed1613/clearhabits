@@ -134,6 +134,32 @@
         <item quantity="many">Restaurer %d habitudes ?</item>
         <item quantity="other">Restaurer %d habitudes ?</item>
     </plurals>
+    <string name="automatic_backup">Sauvegarde automatique</string>
+    <string name="google_backup">Sauvegarde Google</string>
+    <string name="google_backup_hint">Android sauvegarde les données de l’application chez Google si la sauvegarde est activée sur votre téléphone. La désactiver ne supprime pas immédiatement une copie existante.</string>
+    <string name="cloud_backup">Sauvegarde dans le cloud</string>
+    <string name="cloud_backup_hint">Sauvegarde sur votre propre compte après des modifications et conserve les 7 derniers jours. Les fichiers ne sont pas chiffrés par clearhabits.</string>
+    <string name="cloud_connect">Connecter %1$s</string>
+    <string name="cloud_connected">Connecté : %1$s</string>
+    <string name="cloud_saved_at">Dernière sauvegarde : %1$s</string>
+    <string name="cloud_never_saved">Aucune sauvegarde pour l’instant</string>
+    <string name="cloud_failed">La dernière tentative a échoué. L’application réessaiera.</string>
+    <string name="cloud_signed_out">La connexion a expiré. Reconnectez-vous.</string>
+    <string name="cloud_sign_in_again">Se reconnecter</string>
+    <string name="cloud_save_now">Sauvegarder maintenant</string>
+    <string name="cloud_restore">Restaurer depuis le cloud</string>
+    <string name="cloud_choose">Quelle sauvegarde ?</string>
+    <string name="cloud_this_device">Cet appareil</string>
+    <string name="cloud_other_device">Autre appareil ou installation précédente</string>
+    <string name="cloud_disconnect">Déconnecter</string>
+    <string name="cloud_disconnect_hint">Les sauvegardes dans le cloud sont conservées</string>
+    <string name="cloud_now_connected">Connecté.</string>
+    <string name="cloud_not_connected">La connexion a échoué.</string>
+    <string name="cloud_nothing_to_save">Il n’y a pas encore d’habitudes à sauvegarder.</string>
+    <string name="cloud_not_saved">La sauvegarde n’a pas pu être enregistrée. Vérifiez votre connexion Internet.</string>
+    <string name="cloud_no_backups">Il n’y a pas encore de sauvegarde dans le cloud.</string>
+    <string name="cloud_not_read">Les sauvegardes n’ont pas pu être chargées. Vérifiez votre connexion Internet.</string>
+    <string name="cloud_no_play_services">Google Drive nécessite les services Google Play.</string>
 
     <!-- Settings and info -->
     <string name="evening_notice">Rappel du soir</string>
@@ -142,7 +168,7 @@
     <string name="info">Infos</string>
     <string name="version">Version %1$s</string>
     <string name="your_data">Vos données</string>
-    <string name="your_data_text">clearhabits n’a pas accès à Internet. Si la sauvegarde Google est activée sur votre téléphone, Android sauvegarde les données de l’application chez Google.</string>
+    <string name="your_data_text">Vos habitudes sont sur votre téléphone. Elles ne le quittent que pour les sauvegardes : vers Google, si la sauvegarde Google est activée dans les paramètres et sur votre téléphone, et vers le service cloud que vous connectez vous-même. clearhabits n’utilise Internet pour rien d’autre.</string>
     <string name="privacy_policy">Politique de confidentialité (en anglais)</string>
     <string name="license">Licence</string>
     <string name="license_statement">Le code source est consultable, mais n’est pas open source.</string>

@@ -127,6 +127,32 @@
         <item quantity="one">%d आदत वापस लाएँ?</item>
         <item quantity="other">%d आदतें वापस लाएँ?</item>
     </plurals>
+    <string name="automatic_backup">अपने आप बैकअप</string>
+    <string name="google_backup">Google बैकअप</string>
+    <string name="google_backup_hint">अगर आपके फ़ोन पर बैकअप चालू है, तो Android ऐप के डेटा का बैकअप Google पर रखता है। इसे बंद करने पर मौजूदा कॉपी तुरंत नहीं मिटती।</string>
+    <string name="cloud_backup">क्लाउड बैकअप</string>
+    <string name="cloud_backup_hint">बदलाव के बाद आपके अपने खाते में बैकअप लेता है और पिछले 7 दिन के बैकअप रखता है। clearhabits इन फ़ाइलों को एन्क्रिप्ट नहीं करता।</string>
+    <string name="cloud_connect">%1$s कनेक्ट करें</string>
+    <string name="cloud_connected">कनेक्ट है: %1$s</string>
+    <string name="cloud_saved_at">पिछला बैकअप: %1$s</string>
+    <string name="cloud_never_saved">अभी कोई बैकअप नहीं है</string>
+    <string name="cloud_failed">पिछली कोशिश नाकाम रही। ऐप फिर से कोशिश करेगा।</string>
+    <string name="cloud_signed_out">कनेक्शन की समयसीमा खत्म हो गई है। फिर से साइन इन करें।</string>
+    <string name="cloud_sign_in_again">फिर से साइन इन करें</string>
+    <string name="cloud_save_now">अभी बैकअप लें</string>
+    <string name="cloud_restore">क्लाउड से वापस लाएँ</string>
+    <string name="cloud_choose">कौन-सा बैकअप?</string>
+    <string name="cloud_this_device">यह डिवाइस</string>
+    <string name="cloud_other_device">कोई दूसरा डिवाइस या पिछला इंस्टॉलेशन</string>
+    <string name="cloud_disconnect">डिसकनेक्ट करें</string>
+    <string name="cloud_disconnect_hint">क्लाउड में मौजूद बैकअप बने रहेंगे</string>
+    <string name="cloud_now_connected">कनेक्ट हो गया।</string>
+    <string name="cloud_not_connected">कनेक्ट नहीं हो सका।</string>
+    <string name="cloud_nothing_to_save">बैकअप लेने के लिए अभी कोई आदत नहीं है।</string>
+    <string name="cloud_not_saved">बैकअप सहेजा नहीं जा सका। अपना इंटरनेट कनेक्शन जाँचें।</string>
+    <string name="cloud_no_backups">क्लाउड में अभी कोई बैकअप नहीं है।</string>
+    <string name="cloud_not_read">बैकअप लोड नहीं हो सके। अपना इंटरनेट कनेक्शन जाँचें।</string>
+    <string name="cloud_no_play_services">Google Drive के लिए Google Play सेवाएँ ज़रूरी हैं।</string>
 
     <!-- Settings and info -->
     <string name="evening_notice">शाम की सूचना</string>
@@ -135,7 +161,7 @@
     <string name="info">जानकारी</string>
     <string name="version">वर्शन %1$s</string>
     <string name="your_data">आपका डेटा</string>
-    <string name="your_data_text">clearhabits के पास इंटरनेट ऐक्सेस नहीं है। अगर आपके फ़ोन पर Google बैकअप चालू है, तो Android ऐप के डेटा का बैकअप Google पर रखता है।</string>
+    <string name="your_data_text">आपकी आदतें आपके फ़ोन पर रहती हैं। वे सिर्फ़ बैकअप के लिए फ़ोन से बाहर जाती हैं: Google पर, अगर सेटिंग में और आपके फ़ोन पर Google बैकअप चालू है, और उस क्लाउड सेवा पर जिसे आप खुद कनेक्ट करते हैं। clearhabits किसी और काम के लिए इंटरनेट का इस्तेमाल नहीं करता।</string>
     <string name="privacy_policy">निजता नीति (अंग्रेज़ी में)</string>
     <string name="license">लाइसेंस</string>
     <string name="license_statement">सोर्स कोड देखा जा सकता है, लेकिन यह ओपन सोर्स नहीं है।</string>

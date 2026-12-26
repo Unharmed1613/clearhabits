@@ -120,6 +120,32 @@
     <plurals name="read_question">
         <item quantity="other">Pulihkan %d kebiasaan?</item>
     </plurals>
+    <string name="automatic_backup">Pencadangan otomatis</string>
+    <string name="google_backup">Pencadangan Google</string>
+    <string name="google_backup_hint">Android mencadangkan data aplikasi ke Google jika pencadangan aktif di ponsel Anda. Menonaktifkannya tidak langsung menghapus salinan yang sudah ada.</string>
+    <string name="cloud_backup">Pencadangan cloud</string>
+    <string name="cloud_backup_hint">Mencadangkan ke akun Anda sendiri setelah ada perubahan dan menyimpan 7 hari terakhir. File tidak dienkripsi oleh clearhabits.</string>
+    <string name="cloud_connect">Hubungkan %1$s</string>
+    <string name="cloud_connected">Terhubung: %1$s</string>
+    <string name="cloud_saved_at">Cadangan terakhir: %1$s</string>
+    <string name="cloud_never_saved">Belum ada cadangan</string>
+    <string name="cloud_failed">Percobaan terakhir gagal. Aplikasi akan mencoba lagi.</string>
+    <string name="cloud_signed_out">Koneksi telah kedaluwarsa. Login lagi.</string>
+    <string name="cloud_sign_in_again">Login lagi</string>
+    <string name="cloud_save_now">Cadangkan sekarang</string>
+    <string name="cloud_restore">Pulihkan dari cloud</string>
+    <string name="cloud_choose">Cadangan yang mana?</string>
+    <string name="cloud_this_device">Perangkat ini</string>
+    <string name="cloud_other_device">Perangkat lain atau instalasi sebelumnya</string>
+    <string name="cloud_disconnect">Putuskan koneksi</string>
+    <string name="cloud_disconnect_hint">Cadangan di cloud tetap disimpan</string>
+    <string name="cloud_now_connected">Terhubung.</string>
+    <string name="cloud_not_connected">Tidak dapat terhubung.</string>
+    <string name="cloud_nothing_to_save">Belum ada kebiasaan untuk dicadangkan.</string>
+    <string name="cloud_not_saved">Cadangan tidak dapat disimpan. Periksa koneksi internet Anda.</string>
+    <string name="cloud_no_backups">Belum ada cadangan di cloud.</string>
+    <string name="cloud_not_read">Cadangan tidak dapat dimuat. Periksa koneksi internet Anda.</string>
+    <string name="cloud_no_play_services">Google Drive memerlukan layanan Google Play.</string>
 
     <!-- Settings and info -->
     <string name="evening_notice">Pemberitahuan malam</string>
@@ -128,7 +154,7 @@
     <string name="info">Info</string>
     <string name="version">Versi %1$s</string>
     <string name="your_data">Data Anda</string>
-    <string name="your_data_text">clearhabits tidak memiliki akses internet. Jika pencadangan Google aktif di ponsel Anda, Android mencadangkan data aplikasi ke Google.</string>
+    <string name="your_data_text">Kebiasaan Anda tersimpan di ponsel. Data hanya keluar dari ponsel untuk pencadangan: ke Google, jika pencadangan Google aktif di setelan dan di ponsel Anda, dan ke layanan cloud yang Anda hubungkan sendiri. clearhabits tidak menggunakan internet untuk hal lain.</string>
     <string name="privacy_policy">Kebijakan privasi (bahasa Inggris)</string>
     <string name="license">Lisensi</string>
     <string name="license_statement">Kode sumber dapat dilihat, tetapi bukan open source.</string>

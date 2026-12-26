@@ -155,6 +155,32 @@
         <item quantity="many">هل تريد استعادة %d عادة؟</item>
         <item quantity="other">هل تريد استعادة %d عادة؟</item>
     </plurals>
+    <string name="automatic_backup">النسخ الاحتياطي التلقائي</string>
+    <string name="google_backup">النسخ الاحتياطي من Google</string>
+    <string name="google_backup_hint">يحفظ Android بيانات التطبيق لدى Google إذا كان النسخ الاحتياطي مفعّلًا على هاتفك. إيقافه لا يحذف النسخة الموجودة فورًا.</string>
+    <string name="cloud_backup">النسخ الاحتياطي السحابي</string>
+    <string name="cloud_backup_hint">يحفظ نسخة في حسابك الخاص بعد التغييرات ويحتفظ بآخر 7 أيام. لا يشفّر clearhabits هذه الملفات.</string>
+    <string name="cloud_connect">ربط %1$s</string>
+    <string name="cloud_connected">متصل: %1$s</string>
+    <string name="cloud_saved_at">آخر نسخة احتياطية: %1$s</string>
+    <string name="cloud_never_saved">لا توجد نسخة احتياطية بعد</string>
+    <string name="cloud_failed">فشلت المحاولة الأخيرة. سيحاول التطبيق مرة أخرى.</string>
+    <string name="cloud_signed_out">انتهت صلاحية الاتصال. سجّل الدخول من جديد.</string>
+    <string name="cloud_sign_in_again">تسجيل الدخول من جديد</string>
+    <string name="cloud_save_now">النسخ الآن</string>
+    <string name="cloud_restore">الاستعادة من السحابة</string>
+    <string name="cloud_choose">أي نسخة احتياطية؟</string>
+    <string name="cloud_this_device">هذا الجهاز</string>
+    <string name="cloud_other_device">جهاز آخر أو تثبيت سابق</string>
+    <string name="cloud_disconnect">قطع الاتصال</string>
+    <string name="cloud_disconnect_hint">تبقى النسخ الاحتياطية في السحابة محفوظة</string>
+    <string name="cloud_now_connected">تم الاتصال.</string>
+    <string name="cloud_not_connected">تعذّر الاتصال.</string>
+    <string name="cloud_nothing_to_save">لا توجد عادات لحفظها بعد.</string>
+    <string name="cloud_not_saved">تعذّر حفظ النسخة الاحتياطية. تحقّق من اتصالك بالإنترنت.</string>
+    <string name="cloud_no_backups">لا توجد نسخ احتياطية في السحابة بعد.</string>
+    <string name="cloud_not_read">تعذّر تحميل النسخ الاحتياطية. تحقّق من اتصالك بالإنترنت.</string>
+    <string name="cloud_no_play_services">يحتاج Google Drive إلى خدمات Google Play.</string>
 
     <!-- Settings and info -->
     <string name="evening_notice">إشعار المساء</string>
@@ -163,7 +189,7 @@
     <string name="info">معلومات</string>
     <string name="version">الإصدار %1$s</string>
     <string name="your_data">بياناتك</string>
-    <string name="your_data_text">لا يتصل clearhabits بالإنترنت. إذا كان النسخ الاحتياطي من Google مفعّلًا على هاتفك، يحفظ Android بيانات التطبيق لدى Google.</string>
+    <string name="your_data_text">عاداتك محفوظة على هاتفك. لا تغادره إلا للنسخ الاحتياطي: إلى Google إذا كان النسخ الاحتياطي من Google مفعّلًا في الإعدادات وعلى هاتفك، وإلى الخدمة السحابية التي تربطها بنفسك. لا يستخدم clearhabits الإنترنت لأي شيء آخر.</string>
     <string name="privacy_policy">سياسة الخصوصية (بالإنجليزية)</string>
     <string name="license">الترخيص</string>
     <string name="license_statement">الكود المصدري متاح للاطّلاع، لكنه ليس مفتوح المصدر.</string>

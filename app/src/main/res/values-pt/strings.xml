@@ -134,6 +134,32 @@
         <item quantity="many">Restaurar %d hábitos?</item>
         <item quantity="other">Restaurar %d hábitos?</item>
     </plurals>
+    <string name="automatic_backup">Backup automático</string>
+    <string name="google_backup">Backup do Google</string>
+    <string name="google_backup_hint">O Android salva os dados do app no Google se o backup estiver ativado no seu celular. Desativar não exclui imediatamente uma cópia existente.</string>
+    <string name="cloud_backup">Backup na nuvem</string>
+    <string name="cloud_backup_hint">Salva na sua própria conta após alterações e mantém os últimos 7 dias. Os arquivos não são criptografados pelo clearhabits.</string>
+    <string name="cloud_connect">Conectar %1$s</string>
+    <string name="cloud_connected">Conectado: %1$s</string>
+    <string name="cloud_saved_at">Último backup: %1$s</string>
+    <string name="cloud_never_saved">Ainda não há backup</string>
+    <string name="cloud_failed">A última tentativa falhou. O app tentará novamente.</string>
+    <string name="cloud_signed_out">A conexão expirou. Faça login novamente.</string>
+    <string name="cloud_sign_in_again">Fazer login novamente</string>
+    <string name="cloud_save_now">Fazer backup agora</string>
+    <string name="cloud_restore">Restaurar da nuvem</string>
+    <string name="cloud_choose">Qual backup?</string>
+    <string name="cloud_this_device">Este dispositivo</string>
+    <string name="cloud_other_device">Outro dispositivo ou uma instalação anterior</string>
+    <string name="cloud_disconnect">Desconectar</string>
+    <string name="cloud_disconnect_hint">Os backups na nuvem são mantidos</string>
+    <string name="cloud_now_connected">Conectado.</string>
+    <string name="cloud_not_connected">Não foi possível conectar.</string>
+    <string name="cloud_nothing_to_save">Ainda não há hábitos para salvar.</string>
+    <string name="cloud_not_saved">Não foi possível salvar o backup. Verifique sua conexão com a Internet.</string>
+    <string name="cloud_no_backups">Ainda não há backups na nuvem.</string>
+    <string name="cloud_not_read">Não foi possível carregar os backups. Verifique sua conexão com a Internet.</string>
+    <string name="cloud_no_play_services">O Google Drive precisa do Google Play Services.</string>
 
     <!-- Settings and info -->
     <string name="evening_notice">Aviso da noite</string>
@@ -142,7 +168,7 @@
     <string name="info">Informações</string>
     <string name="version">Versão %1$s</string>
     <string name="your_data">Seus dados</string>
-    <string name="your_data_text">O clearhabits não tem acesso à Internet. Se o backup do Google estiver ativado no seu celular, o Android salva os dados do app no Google.</string>
+    <string name="your_data_text">Seus hábitos ficam no seu celular. Eles só saem dele para backups: para o Google, se o backup do Google estiver ativado nas configurações e no celular, e para o serviço de nuvem que você mesmo conectar. O clearhabits não usa a Internet para mais nada.</string>
     <string name="privacy_policy">Política de privacidade (em inglês)</string>
     <string name="license">Licença</string>
     <string name="license_statement">O código-fonte pode ser consultado, mas não é open source.</string>

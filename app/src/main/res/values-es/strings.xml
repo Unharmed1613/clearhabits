@@ -134,6 +134,32 @@
         <item quantity="many">¿Restaurar %d hábitos?</item>
         <item quantity="other">¿Restaurar %d hábitos?</item>
     </plurals>
+    <string name="automatic_backup">Copia de seguridad automática</string>
+    <string name="google_backup">Copia de seguridad de Google</string>
+    <string name="google_backup_hint">Android guarda los datos de la app en Google si la copia de seguridad está activada en tu teléfono. Al desactivarla, una copia existente no se elimina de inmediato.</string>
+    <string name="cloud_backup">Copia de seguridad en la nube</string>
+    <string name="cloud_backup_hint">Guarda una copia en tu propia cuenta después de cada cambio y conserva los últimos 7 días. clearhabits no cifra los archivos.</string>
+    <string name="cloud_connect">Conectar %1$s</string>
+    <string name="cloud_connected">Conectado: %1$s</string>
+    <string name="cloud_saved_at">Última copia: %1$s</string>
+    <string name="cloud_never_saved">Todavía no hay ninguna copia</string>
+    <string name="cloud_failed">El último intento ha fallado. La app volverá a intentarlo.</string>
+    <string name="cloud_signed_out">La conexión ha caducado. Vuelve a iniciar sesión.</string>
+    <string name="cloud_sign_in_again">Volver a iniciar sesión</string>
+    <string name="cloud_save_now">Guardar copia ahora</string>
+    <string name="cloud_restore">Restaurar desde la nube</string>
+    <string name="cloud_choose">¿Qué copia?</string>
+    <string name="cloud_this_device">Este dispositivo</string>
+    <string name="cloud_other_device">Otro dispositivo o una instalación anterior</string>
+    <string name="cloud_disconnect">Desconectar</string>
+    <string name="cloud_disconnect_hint">Las copias en la nube se conservan</string>
+    <string name="cloud_now_connected">Conectado.</string>
+    <string name="cloud_not_connected">No se ha podido conectar.</string>
+    <string name="cloud_nothing_to_save">Todavía no hay hábitos que guardar.</string>
+    <string name="cloud_not_saved">No se ha podido guardar la copia. Comprueba la conexión a Internet.</string>
+    <string name="cloud_no_backups">Todavía no hay copias en la nube.</string>
+    <string name="cloud_not_read">No se han podido cargar las copias. Comprueba la conexión a Internet.</string>
+    <string name="cloud_no_play_services">Google Drive necesita los Servicios de Google Play.</string>
 
     <!-- Settings and info -->
     <string name="evening_notice">Aviso nocturno</string>
@@ -142,7 +168,7 @@
     <string name="info">Información</string>
     <string name="version">Versión %1$s</string>
     <string name="your_data">Tus datos</string>
-    <string name="your_data_text">clearhabits no tiene acceso a Internet. Si la copia de seguridad de Google está activada en tu teléfono, Android guarda los datos de la app en Google.</string>
+    <string name="your_data_text">Tus hábitos están en tu teléfono. Solo salen de él para las copias de seguridad: a Google, si la copia de seguridad de Google está activada en los ajustes y en tu teléfono, y al servicio en la nube que conectes tú. clearhabits no usa Internet para nada más.</string>
     <string name="privacy_policy">Política de privacidad (en inglés)</string>
     <string name="license">Licencia</string>
     <string name="license_statement">El código fuente se puede consultar, pero no es de código abierto.</string>

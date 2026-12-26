@@ -127,6 +127,32 @@
         <item quantity="one">%d alışkanlık geri yüklensin mi?</item>
         <item quantity="other">%d alışkanlık geri yüklensin mi?</item>
     </plurals>
+    <string name="automatic_backup">Otomatik yedekleme</string>
+    <string name="google_backup">Google yedeklemesi</string>
+    <string name="google_backup_hint">Telefonunuzda yedekleme açıksa Android, uygulamanın verilerini Google’da yedekler. Kapatmak, var olan bir kopyayı hemen silmez.</string>
+    <string name="cloud_backup">Bulut yedeklemesi</string>
+    <string name="cloud_backup_hint">Değişikliklerden sonra kendi hesabınıza yedekler ve son 7 günü saklar. Dosyalar clearhabits tarafından şifrelenmez.</string>
+    <string name="cloud_connect">%1$s hesabını bağla</string>
+    <string name="cloud_connected">Bağlı: %1$s</string>
+    <string name="cloud_saved_at">Son yedek: %1$s</string>
+    <string name="cloud_never_saved">Henüz yedek yok</string>
+    <string name="cloud_failed">Son deneme başarısız oldu. Uygulama yeniden deneyecek.</string>
+    <string name="cloud_signed_out">Bağlantının süresi doldu. Yeniden oturum açın.</string>
+    <string name="cloud_sign_in_again">Yeniden oturum aç</string>
+    <string name="cloud_save_now">Şimdi yedekle</string>
+    <string name="cloud_restore">Buluttan geri yükle</string>
+    <string name="cloud_choose">Hangi yedek?</string>
+    <string name="cloud_this_device">Bu cihaz</string>
+    <string name="cloud_other_device">Başka bir cihaz veya önceki bir yükleme</string>
+    <string name="cloud_disconnect">Bağlantıyı kes</string>
+    <string name="cloud_disconnect_hint">Buluttaki yedekler saklanır</string>
+    <string name="cloud_now_connected">Bağlandı.</string>
+    <string name="cloud_not_connected">Bağlanılamadı.</string>
+    <string name="cloud_nothing_to_save">Henüz yedeklenecek alışkanlık yok.</string>
+    <string name="cloud_not_saved">Yedek kaydedilemedi. İnternet bağlantınızı kontrol edin.</string>
+    <string name="cloud_no_backups">Bulutta henüz yedek yok.</string>
+    <string name="cloud_not_read">Yedekler yüklenemedi. İnternet bağlantınızı kontrol edin.</string>
+    <string name="cloud_no_play_services">Google Drive için Google Play hizmetleri gerekir.</string>
 
     <!-- Settings and info -->
     <string name="evening_notice">Akşam bildirimi</string>
@@ -135,7 +161,7 @@
     <string name="info">Bilgi</string>
     <string name="version">Sürüm %1$s</string>
     <string name="your_data">Verileriniz</string>
-    <string name="your_data_text">clearhabits uygulamasının internet erişimi yoktur. Telefonunuzda Google yedeklemesi açıksa Android, uygulamanın verilerini Google’da yedekler.</string>
+    <string name="your_data_text">Alışkanlıklarınız telefonunuzdadır. Yalnızca yedekleme için telefondan çıkar: Google yedeklemesi ayarlarda ve telefonunuzda açıksa Google’a ve kendi bağladığınız bulut hizmetine. clearhabits interneti başka hiçbir şey için kullanmaz.</string>
     <string name="privacy_policy">Gizlilik politikası (İngilizce)</string>
     <string name="license">Lisans</string>
     <string name="license_statement">Kaynak kodu incelemeye açıktır, ancak açık kaynak değildir.</string>

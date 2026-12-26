@@ -120,6 +120,32 @@
     <plurals name="read_question">
         <item quantity="other">要還原 %d 個習慣嗎？</item>
     </plurals>
+    <string name="automatic_backup">自動備份</string>
+    <string name="google_backup">Google 備份</string>
+    <string name="google_backup_hint">如果你的手機已開啟備份，Android 會將應用程式資料備份到 Google。關閉後，現有的副本不會立即刪除。</string>
+    <string name="cloud_backup">雲端備份</string>
+    <string name="cloud_backup_hint">變更後備份到你自己的帳戶，並保留最近 7 天的備份。clearhabits 不會加密這些檔案。</string>
+    <string name="cloud_connect">連結 %1$s</string>
+    <string name="cloud_connected">已連結：%1$s</string>
+    <string name="cloud_saved_at">上次備份：%1$s</string>
+    <string name="cloud_never_saved">尚無備份</string>
+    <string name="cloud_failed">上次嘗試失敗。應用程式會再試一次。</string>
+    <string name="cloud_signed_out">連結已過期。請重新登入。</string>
+    <string name="cloud_sign_in_again">重新登入</string>
+    <string name="cloud_save_now">立即備份</string>
+    <string name="cloud_restore">從雲端還原</string>
+    <string name="cloud_choose">選擇哪個備份？</string>
+    <string name="cloud_this_device">此裝置</string>
+    <string name="cloud_other_device">其他裝置或先前的安裝</string>
+    <string name="cloud_disconnect">中斷連結</string>
+    <string name="cloud_disconnect_hint">雲端的備份會保留</string>
+    <string name="cloud_now_connected">已連結。</string>
+    <string name="cloud_not_connected">無法連結。</string>
+    <string name="cloud_nothing_to_save">還沒有可備份的習慣。</string>
+    <string name="cloud_not_saved">無法儲存備份。請檢查網路連線。</string>
+    <string name="cloud_no_backups">雲端還沒有備份。</string>
+    <string name="cloud_not_read">無法載入備份。請檢查網路連線。</string>
+    <string name="cloud_no_play_services">Google 雲端硬碟需要 Google Play 服務。</string>
 
     <!-- Settings and info -->
     <string name="evening_notice">晚間提醒</string>
@@ -128,7 +154,7 @@
     <string name="info">關於</string>
     <string name="version">版本 %1$s</string>
     <string name="your_data">你的資料</string>
-    <string name="your_data_text">clearhabits 無法存取網際網路。如果你的手機已開啟 Google 備份，Android 會將應用程式資料備份到 Google。</string>
+    <string name="your_data_text">你的習慣儲存在你的手機上，只有備份時才會離開手機：在設定和手機中都開啟 Google 備份時會備份到 Google，以及備份到你自己連結的雲端服務。除此之外，clearhabits 不會使用網際網路。</string>
     <string name="privacy_policy">隱私權政策（英文）</string>
     <string name="license">授權</string>
     <string name="license_statement">原始碼可供檢視，但並非開放原始碼。</string>

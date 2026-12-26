@@ -141,6 +141,32 @@
         <item quantity="many">Przywrócić %d nawyków?</item>
         <item quantity="other">Przywrócić %d nawyku?</item>
     </plurals>
+    <string name="automatic_backup">Automatyczna kopia zapasowa</string>
+    <string name="google_backup">Kopia zapasowa Google</string>
+    <string name="google_backup_hint">Android zapisuje dane aplikacji w Google, jeśli na telefonie włączona jest kopia zapasowa. Wyłączenie nie usuwa od razu istniejącej kopii.</string>
+    <string name="cloud_backup">Kopia zapasowa w chmurze</string>
+    <string name="cloud_backup_hint">Zapisuje kopię na twoim własnym koncie po zmianach i zachowuje ostatnie 7 dni. clearhabits nie szyfruje tych plików.</string>
+    <string name="cloud_connect">Połącz z %1$s</string>
+    <string name="cloud_connected">Połączono: %1$s</string>
+    <string name="cloud_saved_at">Ostatnia kopia: %1$s</string>
+    <string name="cloud_never_saved">Nie ma jeszcze kopii</string>
+    <string name="cloud_failed">Ostatnia próba się nie powiodła. Aplikacja spróbuje ponownie.</string>
+    <string name="cloud_signed_out">Połączenie wygasło. Zaloguj się ponownie.</string>
+    <string name="cloud_sign_in_again">Zaloguj się ponownie</string>
+    <string name="cloud_save_now">Utwórz kopię teraz</string>
+    <string name="cloud_restore">Przywróć z chmury</string>
+    <string name="cloud_choose">Która kopia?</string>
+    <string name="cloud_this_device">To urządzenie</string>
+    <string name="cloud_other_device">Inne urządzenie lub wcześniejsza instalacja</string>
+    <string name="cloud_disconnect">Rozłącz</string>
+    <string name="cloud_disconnect_hint">Kopie w chmurze pozostaną</string>
+    <string name="cloud_now_connected">Połączono.</string>
+    <string name="cloud_not_connected">Nie udało się połączyć.</string>
+    <string name="cloud_nothing_to_save">Nie ma jeszcze nawyków do zapisania.</string>
+    <string name="cloud_not_saved">Nie udało się zapisać kopii. Sprawdź połączenie z internetem.</string>
+    <string name="cloud_no_backups">W chmurze nie ma jeszcze kopii.</string>
+    <string name="cloud_not_read">Nie udało się wczytać kopii. Sprawdź połączenie z internetem.</string>
+    <string name="cloud_no_play_services">Dysk Google wymaga Usług Google Play.</string>
 
     <!-- Settings and info -->
     <string name="evening_notice">Powiadomienie wieczorne</string>
@@ -149,7 +175,7 @@
     <string name="info">Informacje</string>
     <string name="version">Wersja %1$s</string>
     <string name="your_data">Twoje dane</string>
-    <string name="your_data_text">clearhabits nie ma dostępu do internetu. Jeśli na telefonie włączona jest kopia zapasowa Google, Android zapisuje dane aplikacji w Google.</string>
+    <string name="your_data_text">Twoje nawyki są na twoim telefonie. Opuszczają go tylko na potrzeby kopii zapasowych: do Google, jeśli kopia zapasowa Google jest włączona w ustawieniach i na telefonie, oraz do usługi w chmurze, którą połączysz. Do niczego innego clearhabits nie używa internetu.</string>
     <string name="privacy_policy">Polityka prywatności (po angielsku)</string>
     <string name="license">Licencja</string>
     <string name="license_statement">Kod źródłowy jest dostępny do wglądu, ale nie jest open source.</string>

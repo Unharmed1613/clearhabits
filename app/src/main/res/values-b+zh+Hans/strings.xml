@@ -120,6 +120,32 @@
     <plurals name="read_question">
         <item quantity="other">要恢复 %d 个习惯吗？</item>
     </plurals>
+    <string name="automatic_backup">自动备份</string>
+    <string name="google_backup">Google 备份</string>
+    <string name="google_backup_hint">如果你的手机开启了备份，Android 会将应用数据备份到 Google。关闭后，现有副本不会立即删除。</string>
+    <string name="cloud_backup">云备份</string>
+    <string name="cloud_backup_hint">更改后备份到你自己的账号，并保留最近 7 天的备份。clearhabits 不会加密这些文件。</string>
+    <string name="cloud_connect">连接 %1$s</string>
+    <string name="cloud_connected">已连接：%1$s</string>
+    <string name="cloud_saved_at">上次备份：%1$s</string>
+    <string name="cloud_never_saved">尚无备份</string>
+    <string name="cloud_failed">上次尝试失败。应用会再次尝试。</string>
+    <string name="cloud_signed_out">连接已过期。请重新登录。</string>
+    <string name="cloud_sign_in_again">重新登录</string>
+    <string name="cloud_save_now">立即备份</string>
+    <string name="cloud_restore">从云端恢复</string>
+    <string name="cloud_choose">选择哪个备份？</string>
+    <string name="cloud_this_device">此设备</string>
+    <string name="cloud_other_device">其他设备或之前的安装</string>
+    <string name="cloud_disconnect">断开连接</string>
+    <string name="cloud_disconnect_hint">云端的备份会保留</string>
+    <string name="cloud_now_connected">已连接。</string>
+    <string name="cloud_not_connected">无法连接。</string>
+    <string name="cloud_nothing_to_save">还没有可备份的习惯。</string>
+    <string name="cloud_not_saved">无法保存备份。请检查网络连接。</string>
+    <string name="cloud_no_backups">云端还没有备份。</string>
+    <string name="cloud_not_read">无法加载备份。请检查网络连接。</string>
+    <string name="cloud_no_play_services">Google 云端硬盘需要 Google Play 服务。</string>
 
     <!-- Settings and info -->
     <string name="evening_notice">晚间提醒</string>
@@ -128,7 +154,7 @@
     <string name="info">关于</string>
     <string name="version">版本 %1$s</string>
     <string name="your_data">你的数据</string>
-    <string name="your_data_text">clearhabits 无法访问互联网。如果你的手机开启了 Google 备份，Android 会将应用数据备份到 Google。</string>
+    <string name="your_data_text">你的习惯保存在你的手机上，只有备份时才会离开手机：在设置和手机中都开启了 Google 备份时会备份到 Google，以及备份到你自己连接的云服务。除此之外，clearhabits 不会使用互联网。</string>
     <string name="privacy_policy">隐私权政策（英文）</string>
     <string name="license">许可</string>
     <string name="license_statement">源代码可供查看，但并非开源。</string>
