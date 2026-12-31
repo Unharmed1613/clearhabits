@@ -10,6 +10,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -69,6 +71,8 @@ class ArchiveScreenTest {
         compose.waitFor(hasContentDescription(text(R.string.add_habit)))
         compose.onNodeWithText(text(R.string.filter_all)).performClick()
         scrollTo(text(R.string.archive))
+        // In a long list the row may be under the undo bar now, but it can be moved out from there.
+        compose.onNode(hasScrollToIndexAction()).performTouchInput { swipeUp() }
         compose.onNodeWithText(text(R.string.archive)).performClick()
         compose.waitFor(hasContentDescription(text(R.string.add_habit)), there = false)
         scrollTo(name)

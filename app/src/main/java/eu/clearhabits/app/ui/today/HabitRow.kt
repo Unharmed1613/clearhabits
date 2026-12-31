@@ -77,7 +77,7 @@ fun HabitRow(
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 3.dp),
         shape = RoundedCornerShape(12.dp),
-        color = clearColors.raised,
+        color = clearColors.card,
         shadowElevation = if (lifted) 6.dp else 0.dp,
         // A shadow alone does not show on the dark page.
         border = if (lifted) BorderStroke(1.dp, clearColors.line) else null,

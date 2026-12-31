@@ -107,7 +107,7 @@
     </plurals>
 
     <!-- Export and import -->
-    <string name="data">डेटा</string>
+    <string name="files">फ़ाइलें</string>
     <string name="save_backup">बैकअप सहेजें</string>
     <string name="save_backup_hint">सभी आदतें JSON फ़ाइल के रूप में</string>
     <string name="read_backup">बैकअप वापस लाएँ</string>
@@ -129,7 +129,7 @@
     </plurals>
     <string name="automatic_backup">अपने आप बैकअप</string>
     <string name="google_backup">Google बैकअप</string>
-    <string name="google_backup_hint">अगर आपके फ़ोन पर बैकअप चालू है, तो Android ऐप के डेटा का बैकअप Google पर रखता है। इसे बंद करने पर मौजूदा कॉपी तुरंत नहीं मिटती।</string>
+    <string name="google_backup_hint">फ़ोन पर बैकअप चालू हो, तो Google पर बैकअप रखता है। बंद करने पर मौजूदा कॉपी तुरंत नहीं मिटती।</string>
     <string name="cloud_backup">क्लाउड बैकअप</string>
     <string name="cloud_backup_hint">बदलाव के बाद आपके अपने खाते में बैकअप लेता है और पिछले 7 दिन के बैकअप रखता है। clearhabits इन फ़ाइलों को एन्क्रिप्ट नहीं करता।</string>
     <string name="cloud_connect">%1$s कनेक्ट करें</string>
@@ -140,12 +140,16 @@
     <string name="cloud_signed_out">कनेक्शन की समयसीमा खत्म हो गई है। फिर से साइन इन करें।</string>
     <string name="cloud_sign_in_again">फिर से साइन इन करें</string>
     <string name="cloud_save_now">अभी बैकअप लें</string>
-    <string name="cloud_restore">क्लाउड से वापस लाएँ</string>
+    <string name="cloud_restore">वापस लाएँ</string>
     <string name="cloud_choose">कौन-सा बैकअप?</string>
     <string name="cloud_this_device">यह डिवाइस</string>
     <string name="cloud_other_device">कोई दूसरा डिवाइस या पिछला इंस्टॉलेशन</string>
     <string name="cloud_disconnect">डिसकनेक्ट करें</string>
-    <string name="cloud_disconnect_hint">क्लाउड में मौजूद बैकअप बने रहेंगे</string>
+    <string name="cloud_saving">बैकअप लिया जा रहा है…</string>
+    <string name="cloud_connected_and_saved">कनेक्ट हो गया और बैकअप ले लिया गया।</string>
+    <string name="cloud_connected_without_habits">कनेक्ट हो गया। आपकी पहली आदत का बैकअप अपने आप लिया जाएगा।</string>
+    <string name="cloud_disconnect_question">%1$s को डिसकनेक्ट करें?</string>
+    <string name="cloud_disconnect_explanation">इसके बाद clearhabits वहाँ बैकअप नहीं लेगा। आपके खाते में मौजूद बैकअप बने रहेंगे।</string>
     <string name="cloud_now_connected">कनेक्ट हो गया।</string>
     <string name="cloud_not_connected">कनेक्ट नहीं हो सका।</string>
     <string name="cloud_nothing_to_save">बैकअप लेने के लिए अभी कोई आदत नहीं है।</string>
@@ -158,17 +162,6 @@
     <string name="evening_notice">शाम की सूचना</string>
     <string name="evening_notice_hint">तभी आती है जब कुछ बाकी हो।</string>
     <string name="evening_time">शाम की सूचना का समय</string>
-    <string name="info">जानकारी</string>
-    <string name="version">वर्शन %1$s</string>
-    <string name="your_data">आपका डेटा</string>
-    <string name="your_data_text">आपकी आदतें आपके फ़ोन पर रहती हैं। वे सिर्फ़ बैकअप के लिए फ़ोन से बाहर जाती हैं: Google पर, अगर सेटिंग में और आपके फ़ोन पर Google बैकअप चालू है, और उस क्लाउड सेवा पर जिसे आप खुद कनेक्ट करते हैं। clearhabits किसी और काम के लिए इंटरनेट का इस्तेमाल नहीं करता।</string>
-    <string name="privacy_policy">निजता नीति (अंग्रेज़ी में)</string>
-    <string name="license">लाइसेंस</string>
-    <string name="license_statement">सोर्स कोड देखा जा सकता है, लेकिन यह ओपन सोर्स नहीं है।</string>
-    <string name="source_code">सोर्स कोड</string>
-    <string name="libraries">लाइब्रेरी और चिह्न</string>
-    <string name="license_apache">Apache लाइसेंस 2.0</string>
-    <string name="license_bsd">BSD 3-क्लॉज़ लाइसेंस</string>
 
     <!-- Notifications -->
     <string name="reminders_channel">रिमाइंडर</string>

@@ -119,7 +119,7 @@
     </plurals>
 
     <!-- Export and import -->
-    <string name="data">Podatki</string>
+    <string name="files">Datoteke</string>
     <string name="save_backup">Shrani varnostno kopijo</string>
     <string name="save_backup_hint">Vse navade v datoteki JSON</string>
     <string name="read_backup">Obnovi varnostno kopijo</string>
@@ -143,7 +143,7 @@
     </plurals>
     <string name="automatic_backup">Samodejno varnostno kopiranje</string>
     <string name="google_backup">Varnostno kopiranje Google</string>
-    <string name="google_backup_hint">Android podatke aplikacije shrani pri Googlu, če je na telefonu vklopljeno varnostno kopiranje. Izklop obstoječe kopije ne izbriše takoj.</string>
+    <string name="google_backup_hint">Shranjuje pri Googlu, če je na telefonu vklopljeno varnostno kopiranje. Izklop obstoječe kopije ne izbriše takoj.</string>
     <string name="cloud_backup">Varnostno kopiranje v oblak</string>
     <string name="cloud_backup_hint">Po spremembah shrani kopijo v tvoj račun in ohrani zadnjih 7 dni. clearhabits datotek ne šifrira.</string>
     <string name="cloud_connect">Poveži %1$s</string>
@@ -154,12 +154,16 @@
     <string name="cloud_signed_out">Povezava je potekla. Znova se prijavi.</string>
     <string name="cloud_sign_in_again">Znova se prijavi</string>
     <string name="cloud_save_now">Ustvari kopijo zdaj</string>
-    <string name="cloud_restore">Obnovi iz oblaka</string>
+    <string name="cloud_restore">Obnovi</string>
     <string name="cloud_choose">Katera kopija?</string>
     <string name="cloud_this_device">Ta naprava</string>
     <string name="cloud_other_device">Druga naprava ali prejšnja namestitev</string>
-    <string name="cloud_disconnect">Prekini povezavo</string>
-    <string name="cloud_disconnect_hint">Kopije v oblaku se ohranijo</string>
+    <string name="cloud_disconnect">Odklopi</string>
+    <string name="cloud_saving">Ustvarjanje kopije …</string>
+    <string name="cloud_connected_and_saved">Povezano, kopija je ustvarjena.</string>
+    <string name="cloud_connected_without_habits">Povezano. Kopija tvoje prve navade bo ustvarjena samodejno.</string>
+    <string name="cloud_disconnect_question">Želiš odklopiti %1$s?</string>
+    <string name="cloud_disconnect_explanation">clearhabits tja ne bo več shranjeval kopij. Kopije v tvojem računu se ohranijo.</string>
     <string name="cloud_now_connected">Povezano.</string>
     <string name="cloud_not_connected">Povezava ni uspela.</string>
     <string name="cloud_nothing_to_save">Ni še navad za shranjevanje.</string>
@@ -172,17 +176,6 @@
     <string name="evening_notice">Večerno obvestilo</string>
     <string name="evening_notice_hint">Pride samo, če je še kaj odprto.</string>
     <string name="evening_time">Ura večernega obvestila</string>
-    <string name="info">Informacije</string>
-    <string name="version">Različica %1$s</string>
-    <string name="your_data">Tvoji podatki</string>
-    <string name="your_data_text">Tvoje navade so na tvojem telefonu. Zapustijo ga samo zaradi varnostnih kopij: h Googlu, če je varnostno kopiranje Google vklopljeno v nastavitvah in na telefonu, ter v storitev v oblaku, ki jo povežeš. Za nič drugega clearhabits ne uporablja interneta.</string>
-    <string name="privacy_policy">Pravilnik o zasebnosti (v angleščini)</string>
-    <string name="license">Licenca</string>
-    <string name="license_statement">Izvorna koda je na vpogled, vendar ni odprtokodna.</string>
-    <string name="source_code">Izvorna koda</string>
-    <string name="libraries">Knjižnice in simboli</string>
-    <string name="license_apache">Licenca Apache 2.0</string>
-    <string name="license_bsd">Licenca BSD s 3 členi</string>
 
     <!-- Notifications -->
     <string name="reminders_channel">Opomniki</string>

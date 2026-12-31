@@ -173,7 +173,7 @@ private fun ArchivedNote(day: LocalDate, onRestore: () -> Unit) {
 
 @Composable
 private fun Value(label: Int, value: String, modifier: Modifier) {
-    Surface(modifier, shape = RoundedCornerShape(12.dp), color = clearColors.raised) {
+    Surface(modifier, shape = RoundedCornerShape(12.dp), color = clearColors.card) {
         Column(Modifier.padding(16.dp).semantics(mergeDescendants = true) {}) {
             Text(stringResource(label), style = MaterialTheme.typography.bodyMedium, color = clearColors.body)
             Text(

@@ -11,6 +11,7 @@ People can connect Koofr, Google Drive or Dropbox, and the app then keeps a back
 ## Consequences
 
 - The app speaks to the three services only (`HttpsTransport`), and only while one is connected or being connected. There is no server of clearhabits in between.
+- The first backup is made right when a service is connected, so that one can see that it works. If it fails, it is tried again like any other.
 - A backup is made about a minute after a change, once there is a network. There is one file per day and installation, and the last 7 days are kept. The app deletes only files of its own installation.
 - An app without habits never makes a backup: a new phone must not replace the backup it is about to restore.
 - Tokens are encrypted with a key of the Android keystore and lie outside of Android's backup. For Google, Play services keep them.

@@ -18,6 +18,9 @@ class FakeDropbox : Transport {
     val files = sortedMapOf<String, String>()
     var offline = false
     var signedOut = false
+
+    /** Signing in works, saving does not. */
+    var full = false
     var uploads = 0
 
     override fun send(request: HttpRequest): HttpResponse {
@@ -30,6 +33,7 @@ class FakeDropbox : Transport {
         return when (path) {
             "/oauth2/token" -> answer("""{"access_token":"a","refresh_token":"r","expires_in":14400}""")
             "/2/files/upload" -> {
+                if (full) throw IOException("No answer")
                 uploads++
                 files[name] = request.body!!.decodeToString()
                 answer("{}")

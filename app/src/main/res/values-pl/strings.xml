@@ -119,7 +119,7 @@
     </plurals>
 
     <!-- Export and import -->
-    <string name="data">Dane</string>
+    <string name="files">Pliki</string>
     <string name="save_backup">Zapisz kopię zapasową</string>
     <string name="save_backup_hint">Wszystkie nawyki w pliku JSON</string>
     <string name="read_backup">Przywróć kopię zapasową</string>
@@ -143,7 +143,7 @@
     </plurals>
     <string name="automatic_backup">Automatyczna kopia zapasowa</string>
     <string name="google_backup">Kopia zapasowa Google</string>
-    <string name="google_backup_hint">Android zapisuje dane aplikacji w Google, jeśli na telefonie włączona jest kopia zapasowa. Wyłączenie nie usuwa od razu istniejącej kopii.</string>
+    <string name="google_backup_hint">Zapisuje w Google, jeśli kopia zapasowa telefonu jest włączona. Wyłączenie nie usuwa od razu istniejącej kopii.</string>
     <string name="cloud_backup">Kopia zapasowa w chmurze</string>
     <string name="cloud_backup_hint">Zapisuje kopię na twoim własnym koncie po zmianach i zachowuje ostatnie 7 dni. clearhabits nie szyfruje tych plików.</string>
     <string name="cloud_connect">Połącz z %1$s</string>
@@ -154,12 +154,16 @@
     <string name="cloud_signed_out">Połączenie wygasło. Zaloguj się ponownie.</string>
     <string name="cloud_sign_in_again">Zaloguj się ponownie</string>
     <string name="cloud_save_now">Utwórz kopię teraz</string>
-    <string name="cloud_restore">Przywróć z chmury</string>
+    <string name="cloud_restore">Przywróć</string>
     <string name="cloud_choose">Która kopia?</string>
     <string name="cloud_this_device">To urządzenie</string>
     <string name="cloud_other_device">Inne urządzenie lub wcześniejsza instalacja</string>
     <string name="cloud_disconnect">Rozłącz</string>
-    <string name="cloud_disconnect_hint">Kopie w chmurze pozostaną</string>
+    <string name="cloud_saving">Tworzenie kopii…</string>
+    <string name="cloud_connected_and_saved">Połączono i utworzono kopię.</string>
+    <string name="cloud_connected_without_habits">Połączono. Kopia pierwszego nawyku powstanie automatycznie.</string>
+    <string name="cloud_disconnect_question">Rozłączyć %1$s?</string>
+    <string name="cloud_disconnect_explanation">clearhabits nie będzie już tworzyć tam kopii. Kopie na Twoim koncie pozostaną.</string>
     <string name="cloud_now_connected">Połączono.</string>
     <string name="cloud_not_connected">Nie udało się połączyć.</string>
     <string name="cloud_nothing_to_save">Nie ma jeszcze nawyków do zapisania.</string>
@@ -172,17 +176,6 @@
     <string name="evening_notice">Powiadomienie wieczorne</string>
     <string name="evening_notice_hint">Pojawia się tylko wtedy, gdy coś jeszcze zostało.</string>
     <string name="evening_time">Godzina powiadomienia wieczornego</string>
-    <string name="info">Informacje</string>
-    <string name="version">Wersja %1$s</string>
-    <string name="your_data">Twoje dane</string>
-    <string name="your_data_text">Twoje nawyki są na twoim telefonie. Opuszczają go tylko na potrzeby kopii zapasowych: do Google, jeśli kopia zapasowa Google jest włączona w ustawieniach i na telefonie, oraz do usługi w chmurze, którą połączysz. Do niczego innego clearhabits nie używa internetu.</string>
-    <string name="privacy_policy">Polityka prywatności (po angielsku)</string>
-    <string name="license">Licencja</string>
-    <string name="license_statement">Kod źródłowy jest dostępny do wglądu, ale nie jest open source.</string>
-    <string name="source_code">Kod źródłowy</string>
-    <string name="libraries">Biblioteki i symbole</string>
-    <string name="license_apache">Licencja Apache 2.0</string>
-    <string name="license_bsd">Licencja BSD (3 klauzule)</string>
 
     <!-- Notifications -->
     <string name="reminders_channel">Przypomnienia</string>

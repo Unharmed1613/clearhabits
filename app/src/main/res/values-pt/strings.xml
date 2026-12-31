@@ -113,7 +113,7 @@
     </plurals>
 
     <!-- Export and import -->
-    <string name="data">Dados</string>
+    <string name="files">Arquivos</string>
     <string name="save_backup">Salvar backup</string>
     <string name="save_backup_hint">Todos os hábitos em um arquivo JSON</string>
     <string name="read_backup">Restaurar backup</string>
@@ -136,7 +136,7 @@
     </plurals>
     <string name="automatic_backup">Backup automático</string>
     <string name="google_backup">Backup do Google</string>
-    <string name="google_backup_hint">O Android salva os dados do app no Google se o backup estiver ativado no seu celular. Desativar não exclui imediatamente uma cópia existente.</string>
+    <string name="google_backup_hint">Salva no Google se o backup do celular estiver ativado. Desativar não exclui imediatamente uma cópia existente.</string>
     <string name="cloud_backup">Backup na nuvem</string>
     <string name="cloud_backup_hint">Salva na sua própria conta após alterações e mantém os últimos 7 dias. Os arquivos não são criptografados pelo clearhabits.</string>
     <string name="cloud_connect">Conectar %1$s</string>
@@ -147,12 +147,16 @@
     <string name="cloud_signed_out">A conexão expirou. Faça login novamente.</string>
     <string name="cloud_sign_in_again">Fazer login novamente</string>
     <string name="cloud_save_now">Fazer backup agora</string>
-    <string name="cloud_restore">Restaurar da nuvem</string>
+    <string name="cloud_restore">Restaurar</string>
     <string name="cloud_choose">Qual backup?</string>
     <string name="cloud_this_device">Este dispositivo</string>
     <string name="cloud_other_device">Outro dispositivo ou uma instalação anterior</string>
     <string name="cloud_disconnect">Desconectar</string>
-    <string name="cloud_disconnect_hint">Os backups na nuvem são mantidos</string>
+    <string name="cloud_saving">Fazendo backup…</string>
+    <string name="cloud_connected_and_saved">Conectado e backup feito.</string>
+    <string name="cloud_connected_without_habits">Conectado. O backup do seu primeiro hábito será feito automaticamente.</string>
+    <string name="cloud_disconnect_question">Desconectar %1$s?</string>
+    <string name="cloud_disconnect_explanation">O clearhabits não fará mais backups lá. Os backups na sua conta são mantidos.</string>
     <string name="cloud_now_connected">Conectado.</string>
     <string name="cloud_not_connected">Não foi possível conectar.</string>
     <string name="cloud_nothing_to_save">Ainda não há hábitos para salvar.</string>
@@ -165,17 +169,6 @@
     <string name="evening_notice">Aviso da noite</string>
     <string name="evening_notice_hint">Só chega quando ainda há algo pendente.</string>
     <string name="evening_time">Horário do aviso da noite</string>
-    <string name="info">Informações</string>
-    <string name="version">Versão %1$s</string>
-    <string name="your_data">Seus dados</string>
-    <string name="your_data_text">Seus hábitos ficam no seu celular. Eles só saem dele para backups: para o Google, se o backup do Google estiver ativado nas configurações e no celular, e para o serviço de nuvem que você mesmo conectar. O clearhabits não usa a Internet para mais nada.</string>
-    <string name="privacy_policy">Política de privacidade (em inglês)</string>
-    <string name="license">Licença</string>
-    <string name="license_statement">O código-fonte pode ser consultado, mas não é open source.</string>
-    <string name="source_code">Código-fonte</string>
-    <string name="libraries">Bibliotecas e símbolos</string>
-    <string name="license_apache">Licença Apache 2.0</string>
-    <string name="license_bsd">Licença BSD de 3 cláusulas</string>
 
     <!-- Notifications -->
     <string name="reminders_channel">Lembretes</string>

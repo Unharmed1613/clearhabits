@@ -36,7 +36,7 @@ class BatteryRowTest {
 
     @Test
     fun theRowIsThereForAsLongAsAndroidHoldsBack() {
-        compose.setContent { ClearHabitsTheme(darkTheme = false) { SettingsScreen(model, onBack = {}, onInfo = {}) } }
+        compose.setContent { ClearHabitsTheme(darkTheme = false) { SettingsScreen(model, onBack = {}) } }
         val row = hasText(fixture.text(R.string.reminders_late))
         compose.waitFor(row)
 

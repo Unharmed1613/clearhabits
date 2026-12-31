@@ -18,6 +18,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import eu.clearhabits.app.App
 import eu.clearhabits.app.R
+import eu.clearhabits.app.info.InfoScreen
+import eu.clearhabits.app.info.ThisApp
 import eu.clearhabits.app.reminders.BatteryAccess
 import eu.clearhabits.app.reminders.NotificationAccess
 import eu.clearhabits.app.ui.archive.ArchiveScreen
@@ -27,8 +29,6 @@ import eu.clearhabits.app.ui.detail.DetailViewModel
 import eu.clearhabits.app.ui.edit.EditScreen
 import eu.clearhabits.app.ui.edit.EditViewModel
 import eu.clearhabits.app.ui.settings.CloudViewModel
-import eu.clearhabits.app.ui.settings.InfoScreen
-import eu.clearhabits.app.ui.settings.LicenseScreen
 import eu.clearhabits.app.ui.settings.SettingsScreen
 import eu.clearhabits.app.ui.settings.SettingsViewModel
 import eu.clearhabits.app.ui.today.TodayScreen
@@ -40,8 +40,6 @@ private const val DETAIL = "detail"
 private const val ARCHIVE = "archive"
 private const val SETTINGS = "settings"
 private const val INFO = "info"
-private const val APACHE_LICENSE = "license/apache"
-private const val BSD_LICENSE = "license/bsd"
 private const val ID = "id"
 
 private const val POP_MILLIS = 100
@@ -86,6 +84,7 @@ private fun Screens(app: App, nav: NavHostController, undo: UndoOffers) {
                 onOpen = { nav.open(entry, "$DETAIL/$it") },
                 onArchive = { nav.open(entry, ARCHIVE) },
                 onSettings = { nav.open(entry, SETTINGS) },
+                onInfo = { nav.open(entry, INFO) },
             )
         }
         composable("$DETAIL/{$ID}", listOf(navArgument(ID) { type = NavType.LongType })) { entry ->
@@ -130,21 +129,9 @@ private fun Screens(app: App, nav: NavHostController, undo: UndoOffers) {
                 )
             }
             val cloud = viewModel { CloudViewModel(app.cloud, app.googleAccess, app.googleBackup) }
-            SettingsScreen(model, onBack = { nav.close(entry) }, onInfo = { nav.open(entry, INFO) }, cloud = cloud)
+            SettingsScreen(model, onBack = { nav.close(entry) }, cloud = cloud)
         }
-        composable(INFO) { entry ->
-            InfoScreen(
-                onBack = { nav.close(entry) },
-                onApacheLicense = { nav.open(entry, APACHE_LICENSE) },
-                onBsdLicense = { nav.open(entry, BSD_LICENSE) },
-            )
-        }
-        composable(APACHE_LICENSE) { entry ->
-            LicenseScreen(R.string.license_apache, R.raw.apache_license_2_0, onBack = { nav.close(entry) })
-        }
-        composable(BSD_LICENSE) { entry ->
-            LicenseScreen(R.string.license_bsd, R.raw.bsd_3_clause_protobuf, onBack = { nav.close(entry) })
-        }
+        composable(INFO) { entry -> InfoScreen(ThisApp, onBack = { nav.close(entry) }) }
     }
 }
 

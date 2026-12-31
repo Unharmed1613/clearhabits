@@ -52,7 +52,7 @@ class UndoTest {
             key(generation) {
                 WithUndo(undo) {
                     when (val model = opened) {
-                        null -> TodayScreen(today, onAdd = {}, onOpen = ::open, onArchive = {}, onSettings = {})
+                        null -> TodayScreen(today, onAdd = {}, onOpen = ::open, onArchive = {}, onSettings = {}, onInfo = {})
                         else -> DetailScreen(model, onBack = { opened = null }, onEdit = {})
                     }
                 }

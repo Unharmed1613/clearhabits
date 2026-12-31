@@ -119,7 +119,7 @@
     </plurals>
 
     <!-- Export and import -->
-    <string name="data">Дані</string>
+    <string name="files">Файли</string>
     <string name="save_backup">Зберегти резервну копію</string>
     <string name="save_backup_hint">Усі звички у файлі JSON</string>
     <string name="read_backup">Відновити з копії</string>
@@ -143,7 +143,7 @@
     </plurals>
     <string name="automatic_backup">Автоматичне резервне копіювання</string>
     <string name="google_backup">Резервне копіювання Google</string>
-    <string name="google_backup_hint">Android зберігає дані застосунку в Google, якщо на телефоні ввімкнено резервне копіювання. Після вимкнення наявна копія видаляється не одразу.</string>
+    <string name="google_backup_hint">Зберігає в Google, якщо на телефоні ввімкнено резервне копіювання. Після вимкнення наявна копія видаляється не одразу.</string>
     <string name="cloud_backup">Копіювання в хмару</string>
     <string name="cloud_backup_hint">Зберігає копію у ваш власний обліковий запис після змін і тримає останні 7 днів. clearhabits не шифрує файли.</string>
     <string name="cloud_connect">Підключити %1$s</string>
@@ -154,12 +154,16 @@
     <string name="cloud_signed_out">Термін підключення минув. Увійдіть знову.</string>
     <string name="cloud_sign_in_again">Увійти знову</string>
     <string name="cloud_save_now">Створити копію зараз</string>
-    <string name="cloud_restore">Відновити з хмари</string>
+    <string name="cloud_restore">Відновити</string>
     <string name="cloud_choose">Яка копія?</string>
     <string name="cloud_this_device">Цей пристрій</string>
     <string name="cloud_other_device">Інший пристрій або попереднє встановлення</string>
     <string name="cloud_disconnect">Відключити</string>
-    <string name="cloud_disconnect_hint">Копії в хмарі збережуться</string>
+    <string name="cloud_saving">Створюється копія…</string>
+    <string name="cloud_connected_and_saved">Підключено, копію створено.</string>
+    <string name="cloud_connected_without_habits">Підключено. Копію першої звички буде створено автоматично.</string>
+    <string name="cloud_disconnect_question">Відключити %1$s?</string>
+    <string name="cloud_disconnect_explanation">clearhabits більше не зберігатиме туди копії. Копії у вашому обліковому записі збережуться.</string>
     <string name="cloud_now_connected">Підключено.</string>
     <string name="cloud_not_connected">Не вдалося підключитися.</string>
     <string name="cloud_nothing_to_save">Ще немає звичок для збереження.</string>
@@ -172,17 +176,6 @@
     <string name="evening_notice">Вечірнє нагадування</string>
     <string name="evening_notice_hint">Надходить, лише якщо щось іще не виконано.</string>
     <string name="evening_time">Час вечірнього нагадування</string>
-    <string name="info">Про застосунок</string>
-    <string name="version">Версія %1$s</string>
-    <string name="your_data">Ваші дані</string>
-    <string name="your_data_text">Ваші звички зберігаються на телефоні. Вони залишають його лише для резервного копіювання: до Google, якщо резервне копіювання Google увімкнено в налаштуваннях і на телефоні, та до хмарного сервісу, який ви підключите самі. Ні для чого іншого clearhabits не використовує інтернет.</string>
-    <string name="privacy_policy">Політика конфіденційності (англійською)</string>
-    <string name="license">Ліцензія</string>
-    <string name="license_statement">Вихідний код відкритий для перегляду, але це не open source.</string>
-    <string name="source_code">Вихідний код</string>
-    <string name="libraries">Бібліотеки та символи</string>
-    <string name="license_apache">Ліцензія Apache 2.0</string>
-    <string name="license_bsd">Ліцензія BSD із 3 пунктів</string>
 
     <!-- Notifications -->
     <string name="reminders_channel">Нагадування</string>

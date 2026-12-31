@@ -131,7 +131,7 @@
     </plurals>
 
     <!-- Export and import -->
-    <string name="data">البيانات</string>
+    <string name="files">الملفات</string>
     <string name="save_backup">حفظ نسخة احتياطية</string>
     <string name="save_backup_hint">كل العادات في ملف JSON</string>
     <string name="read_backup">استعادة نسخة احتياطية</string>
@@ -157,7 +157,7 @@
     </plurals>
     <string name="automatic_backup">النسخ الاحتياطي التلقائي</string>
     <string name="google_backup">النسخ الاحتياطي من Google</string>
-    <string name="google_backup_hint">يحفظ Android بيانات التطبيق لدى Google إذا كان النسخ الاحتياطي مفعّلًا على هاتفك. إيقافه لا يحذف النسخة الموجودة فورًا.</string>
+    <string name="google_backup_hint">يحفظ لدى Google إذا كان النسخ الاحتياطي مفعّلًا على هاتفك. إيقافه لا يحذف النسخة الموجودة فورًا.</string>
     <string name="cloud_backup">النسخ الاحتياطي السحابي</string>
     <string name="cloud_backup_hint">يحفظ نسخة في حسابك الخاص بعد التغييرات ويحتفظ بآخر 7 أيام. لا يشفّر clearhabits هذه الملفات.</string>
     <string name="cloud_connect">ربط %1$s</string>
@@ -168,12 +168,16 @@
     <string name="cloud_signed_out">انتهت صلاحية الاتصال. سجّل الدخول من جديد.</string>
     <string name="cloud_sign_in_again">تسجيل الدخول من جديد</string>
     <string name="cloud_save_now">النسخ الآن</string>
-    <string name="cloud_restore">الاستعادة من السحابة</string>
+    <string name="cloud_restore">استعادة</string>
     <string name="cloud_choose">أي نسخة احتياطية؟</string>
     <string name="cloud_this_device">هذا الجهاز</string>
     <string name="cloud_other_device">جهاز آخر أو تثبيت سابق</string>
     <string name="cloud_disconnect">قطع الاتصال</string>
-    <string name="cloud_disconnect_hint">تبقى النسخ الاحتياطية في السحابة محفوظة</string>
+    <string name="cloud_saving">جارٍ النسخ الاحتياطي…</string>
+    <string name="cloud_connected_and_saved">تم الاتصال وحفظ نسخة احتياطية.</string>
+    <string name="cloud_connected_without_habits">تم الاتصال. ستُنسخ عادتك الأولى احتياطيًا تلقائيًا.</string>
+    <string name="cloud_disconnect_question">هل تريد قطع الاتصال بـ %1$s؟</string>
+    <string name="cloud_disconnect_explanation">لن يحفظ clearhabits نسخًا احتياطية هناك بعد ذلك. تبقى النسخ الموجودة في حسابك محفوظة.</string>
     <string name="cloud_now_connected">تم الاتصال.</string>
     <string name="cloud_not_connected">تعذّر الاتصال.</string>
     <string name="cloud_nothing_to_save">لا توجد عادات لحفظها بعد.</string>
@@ -186,17 +190,6 @@
     <string name="evening_notice">إشعار المساء</string>
     <string name="evening_notice_hint">لا يصل إلا إذا بقي شيء لم يكتمل.</string>
     <string name="evening_time">وقت إشعار المساء</string>
-    <string name="info">معلومات</string>
-    <string name="version">الإصدار %1$s</string>
-    <string name="your_data">بياناتك</string>
-    <string name="your_data_text">عاداتك محفوظة على هاتفك. لا تغادره إلا للنسخ الاحتياطي: إلى Google إذا كان النسخ الاحتياطي من Google مفعّلًا في الإعدادات وعلى هاتفك، وإلى الخدمة السحابية التي تربطها بنفسك. لا يستخدم clearhabits الإنترنت لأي شيء آخر.</string>
-    <string name="privacy_policy">سياسة الخصوصية (بالإنجليزية)</string>
-    <string name="license">الترخيص</string>
-    <string name="license_statement">الكود المصدري متاح للاطّلاع، لكنه ليس مفتوح المصدر.</string>
-    <string name="source_code">الكود المصدري</string>
-    <string name="libraries">المكتبات والرموز</string>
-    <string name="license_apache">ترخيص Apache 2.0</string>
-    <string name="license_bsd">ترخيص BSD ثلاثي البنود</string>
 
     <!-- Notifications -->
     <string name="reminders_channel">التذكيرات</string>

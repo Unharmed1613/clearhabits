@@ -2,7 +2,7 @@
 
 A plain Android app for building habits: set up a habit, check it off day by day, see your streak. No ads, no account. It uses the internet only for a cloud backup you connect yourself.
 
-Status: version 1.2 is built but not published yet.
+Status: version 1.2 is in the closed test on Google Play, version 1.3 is being prepared.
 
 - Goals: daily, on certain weekdays, or a number of times per week
 - A widget with the habits of today, to check them off on the home screen

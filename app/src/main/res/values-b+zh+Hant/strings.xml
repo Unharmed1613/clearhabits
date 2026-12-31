@@ -101,7 +101,7 @@
     </plurals>
 
     <!-- Export and import -->
-    <string name="data">資料</string>
+    <string name="files">檔案</string>
     <string name="save_backup">儲存備份</string>
     <string name="save_backup_hint">將所有習慣存成 JSON 檔案</string>
     <string name="read_backup">還原備份</string>
@@ -122,7 +122,7 @@
     </plurals>
     <string name="automatic_backup">自動備份</string>
     <string name="google_backup">Google 備份</string>
-    <string name="google_backup_hint">如果你的手機已開啟備份，Android 會將應用程式資料備份到 Google。關閉後，現有的副本不會立即刪除。</string>
+    <string name="google_backup_hint">手機開啟備份時會備份到 Google。關閉後，現有的副本不會立即刪除。</string>
     <string name="cloud_backup">雲端備份</string>
     <string name="cloud_backup_hint">變更後備份到你自己的帳戶，並保留最近 7 天的備份。clearhabits 不會加密這些檔案。</string>
     <string name="cloud_connect">連結 %1$s</string>
@@ -133,12 +133,16 @@
     <string name="cloud_signed_out">連結已過期。請重新登入。</string>
     <string name="cloud_sign_in_again">重新登入</string>
     <string name="cloud_save_now">立即備份</string>
-    <string name="cloud_restore">從雲端還原</string>
+    <string name="cloud_restore">還原</string>
     <string name="cloud_choose">選擇哪個備份？</string>
     <string name="cloud_this_device">此裝置</string>
     <string name="cloud_other_device">其他裝置或先前的安裝</string>
     <string name="cloud_disconnect">中斷連結</string>
-    <string name="cloud_disconnect_hint">雲端的備份會保留</string>
+    <string name="cloud_saving">正在備份…</string>
+    <string name="cloud_connected_and_saved">已連結並完成備份。</string>
+    <string name="cloud_connected_without_habits">已連結。你的第一個習慣會自動備份。</string>
+    <string name="cloud_disconnect_question">要中斷 %1$s 的連結嗎？</string>
+    <string name="cloud_disconnect_explanation">clearhabits 將不再備份到那裡。你帳號中的備份會保留。</string>
     <string name="cloud_now_connected">已連結。</string>
     <string name="cloud_not_connected">無法連結。</string>
     <string name="cloud_nothing_to_save">還沒有可備份的習慣。</string>
@@ -151,17 +155,6 @@
     <string name="evening_notice">晚間提醒</string>
     <string name="evening_notice_hint">只在還有未完成的習慣時出現。</string>
     <string name="evening_time">晚間提醒時間</string>
-    <string name="info">關於</string>
-    <string name="version">版本 %1$s</string>
-    <string name="your_data">你的資料</string>
-    <string name="your_data_text">你的習慣儲存在你的手機上，只有備份時才會離開手機：在設定和手機中都開啟 Google 備份時會備份到 Google，以及備份到你自己連結的雲端服務。除此之外，clearhabits 不會使用網際網路。</string>
-    <string name="privacy_policy">隱私權政策（英文）</string>
-    <string name="license">授權</string>
-    <string name="license_statement">原始碼可供檢視，但並非開放原始碼。</string>
-    <string name="source_code">原始碼</string>
-    <string name="libraries">程式庫和圖示</string>
-    <string name="license_apache">Apache 授權 2.0</string>
-    <string name="license_bsd">BSD 三條款授權</string>
 
     <!-- Notifications -->
     <string name="reminders_channel">提醒</string>

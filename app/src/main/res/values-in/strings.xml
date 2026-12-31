@@ -101,7 +101,7 @@
     </plurals>
 
     <!-- Export and import -->
-    <string name="data">Data</string>
+    <string name="files">File</string>
     <string name="save_backup">Simpan cadangan</string>
     <string name="save_backup_hint">Semua kebiasaan sebagai file JSON</string>
     <string name="read_backup">Pulihkan cadangan</string>
@@ -122,7 +122,7 @@
     </plurals>
     <string name="automatic_backup">Pencadangan otomatis</string>
     <string name="google_backup">Pencadangan Google</string>
-    <string name="google_backup_hint">Android mencadangkan data aplikasi ke Google jika pencadangan aktif di ponsel Anda. Menonaktifkannya tidak langsung menghapus salinan yang sudah ada.</string>
+    <string name="google_backup_hint">Mencadangkan ke Google jika pencadangan ponsel aktif. Menonaktifkannya tidak langsung menghapus salinan yang sudah ada.</string>
     <string name="cloud_backup">Pencadangan cloud</string>
     <string name="cloud_backup_hint">Mencadangkan ke akun Anda sendiri setelah ada perubahan dan menyimpan 7 hari terakhir. File tidak dienkripsi oleh clearhabits.</string>
     <string name="cloud_connect">Hubungkan %1$s</string>
@@ -133,12 +133,16 @@
     <string name="cloud_signed_out">Koneksi telah kedaluwarsa. Login lagi.</string>
     <string name="cloud_sign_in_again">Login lagi</string>
     <string name="cloud_save_now">Cadangkan sekarang</string>
-    <string name="cloud_restore">Pulihkan dari cloud</string>
+    <string name="cloud_restore">Pulihkan</string>
     <string name="cloud_choose">Cadangan yang mana?</string>
     <string name="cloud_this_device">Perangkat ini</string>
     <string name="cloud_other_device">Perangkat lain atau instalasi sebelumnya</string>
-    <string name="cloud_disconnect">Putuskan koneksi</string>
-    <string name="cloud_disconnect_hint">Cadangan di cloud tetap disimpan</string>
+    <string name="cloud_disconnect">Putuskan</string>
+    <string name="cloud_saving">Mencadangkan…</string>
+    <string name="cloud_connected_and_saved">Terhubung dan sudah dicadangkan.</string>
+    <string name="cloud_connected_without_habits">Terhubung. Kebiasaan pertama Anda akan dicadangkan otomatis.</string>
+    <string name="cloud_disconnect_question">Putuskan %1$s?</string>
+    <string name="cloud_disconnect_explanation">clearhabits tidak akan mencadangkan ke sana lagi. Cadangan di akun Anda tetap disimpan.</string>
     <string name="cloud_now_connected">Terhubung.</string>
     <string name="cloud_not_connected">Tidak dapat terhubung.</string>
     <string name="cloud_nothing_to_save">Belum ada kebiasaan untuk dicadangkan.</string>
@@ -151,17 +155,6 @@
     <string name="evening_notice">Pemberitahuan malam</string>
     <string name="evening_notice_hint">Hanya muncul jika masih ada yang belum selesai.</string>
     <string name="evening_time">Waktu pemberitahuan malam</string>
-    <string name="info">Info</string>
-    <string name="version">Versi %1$s</string>
-    <string name="your_data">Data Anda</string>
-    <string name="your_data_text">Kebiasaan Anda tersimpan di ponsel. Data hanya keluar dari ponsel untuk pencadangan: ke Google, jika pencadangan Google aktif di setelan dan di ponsel Anda, dan ke layanan cloud yang Anda hubungkan sendiri. clearhabits tidak menggunakan internet untuk hal lain.</string>
-    <string name="privacy_policy">Kebijakan privasi (bahasa Inggris)</string>
-    <string name="license">Lisensi</string>
-    <string name="license_statement">Kode sumber dapat dilihat, tetapi bukan open source.</string>
-    <string name="source_code">Kode sumber</string>
-    <string name="libraries">Pustaka dan simbol</string>
-    <string name="license_apache">Lisensi Apache 2.0</string>
-    <string name="license_bsd">Lisensi BSD 3-Klausul</string>
 
     <!-- Notifications -->
     <string name="reminders_channel">Pengingat</string>

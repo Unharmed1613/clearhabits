@@ -1,10 +1,11 @@
 package eu.clearhabits.app.ui
 
 import android.app.NotificationManager
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.isToggleable
@@ -14,17 +15,14 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.clearhabits.app.App
-import eu.clearhabits.app.BuildConfig
 import eu.clearhabits.app.MainActivity
 import eu.clearhabits.app.R
+import eu.clearhabits.app.info.Apache2
 import eu.clearhabits.app.reminders.Notifier
-import eu.clearhabits.app.ui.settings.PRIVACY_URL
-import eu.clearhabits.app.ui.settings.SOURCE_URL
 import java.time.LocalTime
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -122,21 +120,27 @@ class SettingsScreenTest {
     private fun eveningShown() = manager.activeNotifications.any { it.tag == "evening" }
 
     @Test
-    fun infoTellsWhereTheDataIsAndHoldsTheLicences() {
+    fun infoIsOnTheFirstScreenAndHoldsTheLinksAndLicences() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            open()
-            compose.onNodeWithText(text(R.string.info)).performScrollTo().performClick()
-            compose.waitFor(text(R.string.version, BuildConfig.VERSION_NAME))
-            val list = compose.onNode(hasScrollToIndexAction())
-            list.performScrollToNode(hasText(text(R.string.your_data_text)))
-            list.performScrollToNode(hasText(PRIVACY_URL))
-            list.performScrollToNode(hasText(SOURCE_URL))
-            list.performScrollToNode(hasText(text(R.string.license_apache)))
-            compose.onNodeWithText(text(R.string.license_apache)).performClick()
+            compose.waitFor(hasContentDescription(text(R.string.info_page_title)))
+            compose.onNodeWithContentDescription(text(R.string.info_page_title)).performClick()
+            val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName!!
+            compose.waitFor(text(R.string.info_page_version, version))
+            for (link in listOf(R.string.info_page_privacy, R.string.info_page_terms, R.string.info_page_source)) {
+                compose.onNodeWithText(text(link)).performScrollTo().assertHasClickAction()
+            }
+            compose.onNodeWithText(text(R.string.info_page_libraries)).performScrollTo().performClick()
+            // The licence texts stand below the libraries, which name the licence as well.
+            compose.waitFor(hasText(Apache2.name) and hasClickAction())
+            compose.onNode(hasText(Apache2.name) and hasClickAction()).performScrollTo().performClick()
             compose.waitFor("TERMS AND CONDITIONS")
 
-            scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-            compose.waitFor(hasScrollToIndexAction())
+            // Licence, libraries, info page: back leads through all three to the first screen.
+            repeat(3) {
+                compose.waitForIdle()
+                scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            }
+            compose.waitFor(hasContentDescription(text(R.string.settings)))
         }
     }
 }

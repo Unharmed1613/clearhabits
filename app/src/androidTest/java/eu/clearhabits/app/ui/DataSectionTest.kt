@@ -49,7 +49,7 @@ class DataSectionTest {
         compose.setContent {
             // Before the screen shows and clears it.
             model.message?.let { if (messages.lastOrNull() != it) messages += it }
-            ClearHabitsTheme(darkTheme = false) { SettingsScreen(model, onBack = {}, onInfo = {}) }
+            ClearHabitsTheme(darkTheme = false) { SettingsScreen(model, onBack = {}) }
         }
         compose.onNodeWithText(fixture.text(R.string.save_backup)).performScrollTo().assertIsDisplayed()
     }

@@ -60,6 +60,7 @@ fun TodayScreen(
     onOpen: (Long) -> Unit,
     onArchive: () -> Unit,
     onSettings: () -> Unit,
+    onInfo: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -80,7 +81,7 @@ fun TodayScreen(
         containerColor = clearColors.page,
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { padding ->
-        HabitList(state, viewModel, padding, onOpen, onArchive, onSettings)
+        HabitList(state, viewModel, padding, onOpen, onArchive, onSettings, onInfo)
     }
 }
 
@@ -96,6 +97,7 @@ private fun HabitList(
     onOpen: (Long) -> Unit,
     onArchive: () -> Unit,
     onSettings: () -> Unit,
+    onInfo: () -> Unit,
 ) {
     val direction = LocalLayoutDirection.current
     val list = rememberLazyListState()
@@ -108,11 +110,11 @@ private fun HabitList(
         contentPadding = PaddingValues(
             start = padding.calculateStartPadding(direction),
             end = padding.calculateEndPadding(direction),
-            // So that the last circle can be scrolled out from under the button.
-            bottom = padding.calculateBottomPadding() + 96.dp,
+            // So that the last row can be scrolled out from under the button and the undo bar above it.
+            bottom = padding.calculateBottomPadding() + 160.dp,
         ),
     ) {
-        item(key = "header") { Header(state, viewModel::setFilter, onSettings) }
+        item(key = "header") { Header(state, viewModel::setFilter, onSettings, onInfo) }
         if (state.problem != null) {
             item(key = "blocked") {
                 ReminderHint(state.problem, Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp))
@@ -203,7 +205,7 @@ private fun LazyListScope.message(text: Int) = item(key = "message") {
 }
 
 @Composable
-private fun Header(state: TodayState, onFilter: (TodayFilter) -> Unit, onSettings: () -> Unit) {
+private fun Header(state: TodayState, onFilter: (TodayFilter) -> Unit, onSettings: () -> Unit, onInfo: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 4.dp)) {
         Row {
             Column(Modifier.weight(1f).padding(top = 4.dp)) {
@@ -220,6 +222,7 @@ private fun Header(state: TodayState, onFilter: (TodayFilter) -> Unit, onSetting
                 )
             }
             IconAction(R.drawable.ic_settings, stringResource(R.string.settings), onClick = onSettings)
+            IconAction(R.drawable.info_page_info, stringResource(R.string.info_page_title), onClick = onInfo)
         }
         Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChoice(R.string.today, state.filter == TodayFilter.DUE) { onFilter(TodayFilter.DUE) }

@@ -32,12 +32,36 @@ class CloudBackupTest {
         val state = fixture.beginSignIn()
         cloud.finishSignIn(answer("dropbox?code=c&state=$state"))
 
-        assertEquals(CloudMessage.CONNECTED, cloud.message.value)
-        assertEquals(1, fixture.scheduled)
+        assertEquals(CloudMessage.CONNECTED_WITHOUT_HABITS, cloud.message.value)
+        assertEquals(emptySet<String>(), dropbox.files.keys)
         // As after a restart of the app.
         assertEquals(cloud.link.value, LinkStore(fixture.file, KeystoreSealer).link.value)
         // On the disk it is encrypted.
         assertFalse(fixture.file.readBytes().decodeToString().contains("DROPBOX"))
+    }
+
+    private suspend fun signIn() = cloud.finishSignIn(answer("dropbox?code=c&state=${fixture.beginSignIn()}"))
+
+    @Test
+    fun connectingMakesABackupAtOnce() = runBlocking {
+        fixture.app.add("Run")
+        signIn()
+        assertEquals(CloudMessage.CONNECTED_AND_SAVED, cloud.message.value)
+        assertEquals(setOf("clearhabits-2026-12-22-00aa.json"), dropbox.files.keys)
+        assertNotNull(cloud.link.value!!.savedAt)
+        assertEquals(0, fixture.scheduled)
+        assertFalse(cloud.isSaving.value)
+    }
+
+    @Test
+    fun aFirstBackupThatFailsIsTriedAgain() = runBlocking {
+        fixture.app.add("Run")
+        dropbox.full = true
+        signIn()
+        assertEquals(CloudMessage.CONNECTED, cloud.message.value)
+        assertEquals(CloudProblem.NO_ANSWER, cloud.link.value!!.problem)
+        assertEquals(1, fixture.scheduled)
+        assertFalse(cloud.isSaving.value)
     }
 
     @Test
@@ -130,7 +154,9 @@ class CloudBackupTest {
 
         dropbox.signedOut = false
         fixture.connect()
-        assertEquals(SaveResult.SAVED, cloud.save())
+        assertNull(cloud.link.value!!.problem)
+        assertEquals(1, dropbox.uploads)
+        assertEquals(SaveResult.UNCHANGED, cloud.save())
     }
 
     @Test

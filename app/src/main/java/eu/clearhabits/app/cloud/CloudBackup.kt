@@ -16,7 +16,19 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /** What the person has to be told. */
-enum class CloudMessage { CONNECTED, NOT_CONNECTED, NOTHING_TO_SAVE, SAVED, NOT_SAVED, NO_BACKUPS, NOT_READ, NO_PLAY_SERVICES }
+enum class CloudMessage {
+    /** Without a backup, which is tried again on its own. */
+    CONNECTED,
+    CONNECTED_AND_SAVED,
+    CONNECTED_WITHOUT_HABITS,
+    NOT_CONNECTED,
+    NOTHING_TO_SAVE,
+    SAVED,
+    NOT_SAVED,
+    NO_BACKUPS,
+    NOT_READ,
+    NO_PLAY_SERVICES,
+}
 
 /** A backup at the service. [own] tells those of this installation from those of other devices. */
 data class SavedBackup(val file: CloudFile, val day: LocalDate, val own: Boolean)
@@ -43,6 +55,11 @@ class CloudBackup(
 
     val link: StateFlow<CloudLink?> = store.link
     val message: StateFlow<CloudMessage?> = messages.asStateFlow()
+
+    private val underWay = MutableStateFlow(false)
+
+    /** A backup is being made right now. */
+    val isSaving: StateFlow<Boolean> = underWay.asStateFlow()
 
     fun tell(message: CloudMessage) {
         messages.value = message
@@ -102,8 +119,18 @@ class CloudBackup(
             return
         }
         store.connect(link)
-        tell(CloudMessage.CONNECTED)
-        schedule()
+        // At once, as nobody thinks of it: whoever connects a service wants to see that it works.
+        when (save(always = true)) {
+            SaveResult.SAVED, SaveResult.UNCHANGED -> tell(CloudMessage.CONNECTED_AND_SAVED)
+            // The first habit has a backup made.
+            SaveResult.EMPTY -> tell(CloudMessage.CONNECTED_WITHOUT_HABITS)
+            SaveResult.FAILED -> {
+                tell(CloudMessage.CONNECTED)
+                schedule()
+            }
+            SaveResult.SIGN_IN_AGAIN -> tell(CloudMessage.NOT_CONNECTED)
+            SaveResult.NOT_LINKED -> Unit
+        }
     }
 
     /** Forgets the service. The backups there stay. */
@@ -119,6 +146,7 @@ class CloudBackup(
         val text = export() ?: return SaveResult.EMPTY
         val hash = hashOf(text)
         if (!always && hash == link.savedHash && link.problem == null) return SaveResult.UNCHANGED
+        underWay.value = true
         try {
             val files = filesOf(link)
             files.write(backupName(clock().toLocalDate(), installId()), text)
@@ -133,6 +161,8 @@ class CloudBackup(
         } catch (_: IOException) {
             store.update(link.id) { it.copy(problem = CloudProblem.NO_ANSWER) }
             SaveResult.FAILED
+        } finally {
+            underWay.value = false
         }
     }
 

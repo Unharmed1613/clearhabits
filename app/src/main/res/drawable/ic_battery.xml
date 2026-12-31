@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn for clearhabits, in the weight of the Material Symbols beside it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M8.5,5.5 H15.5 A1.5,1.5 0 0 1 17,7 V19 A1.5,1.5 0 0 1 15.5,20.5 H8.5 A1.5,1.5 0 0 1 7,19 V7 A1.5,1.5 0 0 1 8.5,5.5 Z M10.5,3.2 H13.5 M10,16.5 H14"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

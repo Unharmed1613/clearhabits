@@ -66,7 +66,7 @@ private fun ArchivedRow(item: ArchivedItem, weekStart: DayOfWeek, onOpen: () -> 
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 3.dp),
         shape = RoundedCornerShape(12.dp),
-        color = clearColors.raised,
+        color = clearColors.card,
     ) {
         Row(
             modifier = Modifier

@@ -13,9 +13,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import eu.clearhabits.app.R
-import eu.clearhabits.app.ui.LinkRow
 import eu.clearhabits.app.ui.Question
-import eu.clearhabits.app.ui.SectionHeading
 import eu.clearhabits.app.ui.locale
 
 /** Export and import, through the file dialogs of the system. */
@@ -37,16 +35,19 @@ fun DataSection(viewModel: SettingsViewModel) {
         viewModel.noFileDialog(otherwise)
     }
 
-    SectionHeading(stringResource(R.string.data))
-    LinkRow(stringResource(R.string.save_backup), stringResource(R.string.save_backup_hint)) {
-        json.open(viewModel.fileName("json"), DataMessage.NOT_SAVED)
-    }
-    LinkRow(stringResource(R.string.read_backup), stringResource(R.string.read_backup_hint)) {
-        // Any type, as some file managers do not know JSON.
-        import.open(arrayOf("*/*"), DataMessage.NOT_READ)
-    }
-    LinkRow(stringResource(R.string.save_table), stringResource(R.string.save_table_hint)) {
-        csv.open(viewModel.fileName("csv"), DataMessage.NOT_SAVED)
+    SettingsCard(stringResource(R.string.files)) {
+        CardRow(R.drawable.ic_save, stringResource(R.string.save_backup), stringResource(R.string.save_backup_hint), {
+            json.open(viewModel.fileName("json"), DataMessage.NOT_SAVED)
+        })
+        CardDivider()
+        CardRow(R.drawable.ic_open_file, stringResource(R.string.read_backup), stringResource(R.string.read_backup_hint), {
+            // Any type, as some file managers do not know JSON.
+            import.open(arrayOf("*/*"), DataMessage.NOT_READ)
+        })
+        CardDivider()
+        CardRow(R.drawable.ic_table, stringResource(R.string.save_table), stringResource(R.string.save_table_hint), {
+            csv.open(viewModel.fileName("csv"), DataMessage.NOT_SAVED)
+        })
     }
     viewModel.pendingImport?.let { file ->
         Question(

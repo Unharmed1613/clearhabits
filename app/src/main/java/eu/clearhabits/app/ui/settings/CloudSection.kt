@@ -7,12 +7,17 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts.StartIntentSenderForResult
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -20,10 +25,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -33,8 +42,7 @@ import eu.clearhabits.app.cloud.CloudMessage
 import eu.clearhabits.app.cloud.CloudProblem
 import eu.clearhabits.app.cloud.SavedBackup
 import eu.clearhabits.app.ui.LinkRow
-import eu.clearhabits.app.ui.SectionHeading
-import eu.clearhabits.app.ui.SwitchRow
+import eu.clearhabits.app.ui.Question
 import eu.clearhabits.app.ui.dayText
 import eu.clearhabits.app.ui.theme.clearColors
 
@@ -42,23 +50,37 @@ import eu.clearhabits.app.ui.theme.clearColors
 @Composable
 fun CloudSection(viewModel: CloudViewModel, onBackupRead: (String) -> Unit) {
     val link by viewModel.link.collectAsStateWithLifecycle()
-    SectionHeading(stringResource(R.string.automatic_backup))
-    SwitchRow(
-        label = stringResource(R.string.google_backup),
-        checked = viewModel.googleBackupOn,
-        hint = stringResource(R.string.google_backup_hint),
-        onChange = viewModel::switchGoogleBackup,
-    )
     if (viewModel.services.isNotEmpty() || link != null) {
-        SectionHeading(stringResource(R.string.cloud_backup))
-        Hint(stringResource(R.string.cloud_backup_hint))
-        if (viewModel.busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 20.dp))
-        when (val current = link) {
-            null -> viewModel.services.forEach { service ->
-                LinkRow(stringResource(R.string.cloud_connect, service.title)) { viewModel.connect(service) }
+        val saving by viewModel.isSaving.collectAsStateWithLifecycle()
+        SettingsCard(stringResource(R.string.cloud_backup)) {
+            when (val current = link) {
+                null -> viewModel.services.forEach { service ->
+                    CardRow(
+                        R.drawable.ic_cloud,
+                        stringResource(R.string.cloud_connect, service.title),
+                        onClick = { viewModel.connect(service) },
+                    )
+                    CardDivider()
+                }
+                else -> Connected(current, saving, viewModel)
             }
-            else -> Connected(current, viewModel)
+            if (viewModel.busy || saving) LinearProgressIndicator(Modifier.fillMaxWidth().padding(16.dp, 8.dp))
+            Text(
+                text = stringResource(R.string.cloud_backup_hint),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                style = MaterialTheme.typography.bodyMedium,
+                color = clearColors.body,
+            )
         }
+    }
+    SettingsCard(stringResource(R.string.google_backup)) {
+        CardSwitch(
+            R.drawable.ic_phone,
+            stringResource(R.string.automatic_backup),
+            stringResource(R.string.google_backup_hint),
+            viewModel.googleBackupOn,
+            viewModel::switchGoogleBackup,
+        )
     }
     viewModel.backups?.let { backups ->
         Choice(backups, onChoose = { viewModel.read(it, onBackupRead) }, onClose = viewModel::closeChoice)
@@ -68,24 +90,50 @@ fun CloudSection(viewModel: CloudViewModel, onBackupRead: (String) -> Unit) {
 }
 
 @Composable
-private fun Connected(link: CloudLink, viewModel: CloudViewModel) {
+private fun Connected(link: CloudLink, saving: Boolean, viewModel: CloudViewModel) {
+    var asking by rememberSaveable { mutableStateOf(false) }
     val name = link.account?.let { "${link.service.title} ($it)" } ?: link.service.title
-    Hint(stringResource(R.string.cloud_connected, name) + "\n" + statusOf(link))
-    if (link.problem == CloudProblem.SIGN_IN_AGAIN) {
-        LinkRow(stringResource(R.string.cloud_sign_in_again)) { viewModel.connect(link.service) }
-    } else {
-        LinkRow(stringResource(R.string.cloud_save_now), onClick = viewModel::saveNow)
-        LinkRow(
-            stringResource(R.string.cloud_restore),
-            stringResource(R.string.read_backup_hint),
-            onClick = viewModel::chooseBackup,
+    val status = if (saving) stringResource(R.string.cloud_saving) else statusOf(link)
+    CardRow(R.drawable.ic_cloud, stringResource(R.string.cloud_connected, name), status)
+    val signInAgain = link.problem == CloudProblem.SIGN_IN_AGAIN
+    val idle = !viewModel.busy && !saving
+    Column(Modifier.padding(horizontal = 16.dp)) {
+        Button(
+            onClick = { if (signInAgain) viewModel.connect(link.service) else viewModel.saveNow() },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = idle,
+        ) { Text(stringResource(if (signInAgain) R.string.cloud_sign_in_again else R.string.cloud_save_now)) }
+        // Side by side; one below the other when the words are too long for that.
+        FlowRow(
+            modifier = Modifier.padding(top = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            if (!signInAgain) SideButton(R.string.cloud_restore, idle, viewModel::chooseBackup)
+            SideButton(R.string.cloud_disconnect, idle) { asking = true }
+        }
+    }
+    if (asking) {
+        Question(
+            title = stringResource(R.string.cloud_disconnect_question, link.service.title),
+            text = stringResource(R.string.cloud_disconnect_explanation),
+            confirm = stringResource(R.string.cloud_disconnect),
+            onConfirm = {
+                asking = false
+                viewModel.disconnect()
+            },
+            onCancel = { asking = false },
+            // Nothing is lost.
+            confirmColor = clearColors.action,
         )
     }
-    LinkRow(
-        stringResource(R.string.cloud_disconnect),
-        stringResource(R.string.cloud_disconnect_hint),
-        onClick = viewModel::disconnect,
-    )
+}
+
+@Composable
+private fun FlowRowScope.SideButton(label: Int, enabled: Boolean, onClick: () -> Unit) {
+    FilledTonalButton(onClick, Modifier.weight(1f), enabled) {
+        Text(stringResource(label), textAlign = TextAlign.Center)
+    }
 }
 
 @Composable
@@ -101,16 +149,6 @@ private fun statusOf(link: CloudLink): String {
         null -> return saved
     }
     return "$saved\n$problem"
-}
-
-@Composable
-private fun Hint(text: String) {
-    Text(
-        text = text,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
-        style = MaterialTheme.typography.bodyMedium,
-        color = clearColors.body,
-    )
 }
 
 @Composable
@@ -159,6 +197,8 @@ private fun ShowMessage(viewModel: CloudViewModel) {
     val text = stringResource(
         when (message) {
             CloudMessage.CONNECTED -> R.string.cloud_now_connected
+            CloudMessage.CONNECTED_AND_SAVED -> R.string.cloud_connected_and_saved
+            CloudMessage.CONNECTED_WITHOUT_HABITS -> R.string.cloud_connected_without_habits
             CloudMessage.NOT_CONNECTED -> R.string.cloud_not_connected
             CloudMessage.NOTHING_TO_SAVE -> R.string.cloud_nothing_to_save
             CloudMessage.SAVED -> R.string.saved

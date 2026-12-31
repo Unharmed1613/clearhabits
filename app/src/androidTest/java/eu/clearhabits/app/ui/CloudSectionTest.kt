@@ -3,7 +3,9 @@ package eu.clearhabits.app.ui
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -24,6 +26,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -48,7 +51,7 @@ class CloudSectionTest {
         val settings = SettingsViewModel(app.settings, {}, fixture.backup, { true })
         val cloud = CloudViewModel(fixture.cloud, NoGoogle, googleBackup)
         compose.setContent {
-            ClearHabitsTheme(darkTheme = false) { SettingsScreen(settings, onBack = {}, onInfo = {}, cloud = cloud) }
+            ClearHabitsTheme(darkTheme = false) { SettingsScreen(settings, onBack = {}, cloud = cloud) }
         }
     }
 
@@ -64,7 +67,7 @@ class CloudSectionTest {
     fun googleBackupIsSwitched() {
         googleBackup.on = true
         show()
-        val switch = compose.onNode(isToggleable() and hasText(app.text(R.string.google_backup)))
+        val switch = compose.onNode(isToggleable() and hasText(app.text(R.string.automatic_backup)))
         switch.performScrollTo().assertIsOn().performClick()
         switch.assertIsOff()
         assertFalse(GoogleBackup(app.context).on)
@@ -114,6 +117,30 @@ class CloudSectionTest {
         compose.onNodeWithText(app.text(R.string.cloud_sign_in_again)).assertExists()
         compose.onNodeWithText(app.text(R.string.cloud_save_now)).assertDoesNotExist()
         tap(R.string.cloud_disconnect)
+        confirmDisconnect()
         compose.waitFor(app.text(R.string.cloud_connect, "Dropbox"))
+    }
+
+    private val question = app.text(R.string.cloud_disconnect_question, "Dropbox")
+
+    private fun confirmDisconnect() {
+        compose.waitFor(question)
+        compose.onNode(hasText(app.text(R.string.cloud_disconnect)) and hasAnyAncestor(isDialog())).performClick()
+    }
+
+    @Test
+    fun disconnectingAsksFirst() {
+        runBlocking { fixture.connect() }
+        show()
+        tap(R.string.cloud_disconnect)
+        compose.waitFor(question)
+        compose.onNodeWithText(app.text(R.string.cloud_disconnect_explanation)).assertExists()
+        compose.onNodeWithText(app.text(R.string.cancel)).performClick()
+        compose.waitFor(hasText(question), there = false)
+        assertNotNull(fixture.cloud.link.value)
+
+        tap(R.string.cloud_disconnect)
+        confirmDisconnect()
+        compose.waitUntil(20_000) { fixture.cloud.link.value == null }
     }
 }

@@ -35,6 +35,7 @@ class CloudViewModel(
     val services: List<CloudService> = cloud.config.services
     val link: StateFlow<CloudLink?> = cloud.link
     val message: StateFlow<CloudMessage?> = cloud.message
+    val isSaving: StateFlow<Boolean> = cloud.isSaving
 
     var googleBackupOn by mutableStateOf(googleBackup.on)
         private set

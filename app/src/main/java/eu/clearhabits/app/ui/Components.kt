@@ -115,7 +115,12 @@ fun ChoiceChip(selected: Boolean, onClick: () -> Unit, label: @Composable () -> 
         } else {
             null
         },
-        colors = FilterChipDefaults.filterChipColors(labelColor = clearColors.body),
+        colors = FilterChipDefaults.filterChipColors(
+            labelColor = clearColors.body,
+            selectedContainerColor = clearColors.tint,
+            selectedLabelColor = clearColors.heading,
+            selectedLeadingIconColor = clearColors.heading,
+        ),
     )
 }
 
@@ -158,9 +163,9 @@ fun LinkRow(title: String, value: String? = null, onClick: () -> Unit) {
     }
 }
 
-/** A switch with its label; [hint] says what it does. */
+/** A switch with its label. */
 @Composable
-fun SwitchRow(label: String, checked: Boolean, hint: String? = null, onChange: (Boolean) -> Unit) {
+fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -170,10 +175,12 @@ fun SwitchRow(label: String, checked: Boolean, hint: String? = null, onChange: (
             .padding(horizontal = 20.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f).padding(end = 16.dp)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge, color = clearColors.heading)
-            hint?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = clearColors.body) }
-        }
+        Text(
+            label,
+            Modifier.weight(1f).padding(end = 16.dp),
+            style = MaterialTheme.typography.bodyLarge,
+            color = clearColors.heading,
+        )
         Switch(checked, onCheckedChange = null)
     }
 }

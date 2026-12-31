@@ -60,7 +60,7 @@ class TodayScreenTest {
     fun tearDown() = fixture.close()
 
     private fun show() = compose.setContent {
-        ClearHabitsTheme(darkTheme = false) { TodayScreen(model, onAdd = {}, onOpen = { opened = it }, onArchive = { archiveOpened = true }, onSettings = {}) }
+        ClearHabitsTheme(darkTheme = false) { TodayScreen(model, onAdd = {}, onOpen = { opened = it }, onArchive = { archiveOpened = true }, onSettings = {}, onInfo = {}) }
     }
 
     private fun tap(name: String) = compose.onNode(circle(name)).performClick()
